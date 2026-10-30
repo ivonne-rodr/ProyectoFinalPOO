@@ -24,6 +24,7 @@ public class ProyectoFinalPOO {
                                         2.- opcion 2
                                         3.- opcion 3
                                         4.- OPCION 4
+                                     hola ivonne tqm
                                         """));
     }
 }
