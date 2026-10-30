@@ -1,4 +1,4 @@
-/*
+en/*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
  */
@@ -15,6 +15,7 @@ public class ProyectoFinalPOO {
      */
     public static void main(String[] args) {
         // TODO code application logic here
+<<<<<<< Updated upstream
         
     }
     
@@ -30,5 +31,10 @@ public class ProyectoFinalPOO {
                                         """));
     
     //hola lia 
+=======
+>>>>>>> Stashed changes
     }
+    
 }
+
+//hola lia
