@@ -17,6 +17,8 @@ public class ProyectoFinalPOO {
         // TODO code application logic here
         
     }
+    
+    //hola ivonne
 
     public static void menu(){
     System.out.println(String.format("""
@@ -25,6 +27,6 @@ public class ProyectoFinalPOO {
                                         3.- opcion 3
                                         4.- OPCION 4
                                      hola ivonne tqm
-                                        """));
+                                       """));
     }
 }
