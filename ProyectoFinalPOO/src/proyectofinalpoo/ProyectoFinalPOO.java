@@ -23,6 +23,7 @@ public class ProyectoFinalPOO {
                                         1.- opcion 1
                                         2.- opcion 2
                                         3.- opcion 3
+                                        4.- OPCION 4
                                         """));
     }
 }
