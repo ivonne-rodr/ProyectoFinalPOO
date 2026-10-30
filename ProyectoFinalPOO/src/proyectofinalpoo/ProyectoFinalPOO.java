@@ -19,6 +19,10 @@ public class ProyectoFinalPOO {
     }
 
     public static void menu(){
-    System.out.println(String.format("""""))
+    System.out.println(String.format("""
+                                        1.- opcion 1
+                                        2.- opcion 2
+                                        3.- opcion 3
+                                        """));
     }
 }
