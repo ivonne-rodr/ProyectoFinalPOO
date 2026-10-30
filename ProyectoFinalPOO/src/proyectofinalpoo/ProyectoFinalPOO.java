@@ -15,6 +15,10 @@ public class ProyectoFinalPOO {
      */
     public static void main(String[] args) {
         // TODO code application logic here
+        
     }
-    
+
+    public static void menu(){
+    System.out.println(String.format("""""))
+    }
 }
