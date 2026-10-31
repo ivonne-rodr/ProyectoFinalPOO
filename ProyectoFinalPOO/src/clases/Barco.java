@@ -67,7 +67,7 @@ public abstract class Barco {
     }
 
     
-    //public abstract boolean verificarMatricula();//se crearan automaticamente
+    //public abstract boolean verificarMatricula();/*se crearan automaticamente
     //es realmente necesario? seria mas viable obtenerTipoBarco()?
     
 
