@@ -19,7 +19,7 @@ public class Puerto {
     }
     
     public Puerto( String nombre, Integer cantidadBarcos, String ciudad, String pais){
-        this.codigo = codigo;
+        this.codigo = codigo;//el codigo se crea automaticamente
         this.nombre = nombre;
         this.cantidadBarcos = cantidadBarcos;
         this.ciudad = ciudad;
