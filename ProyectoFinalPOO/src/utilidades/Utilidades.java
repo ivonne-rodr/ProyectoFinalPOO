@@ -1,0 +1,28 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package utilidades;
+
+import java.io.PrintStream;
+import java.io.UnsupportedEncodingException;
+import java.text.SimpleDateFormat;
+import java.util.Scanner;
+
+/**
+ *
+ * @author jimiv
+ */
+public class Utilidades {
+    public static Scanner leer;
+    public static SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
+
+    static{
+    try{
+            System.setOut(new PrintStream(System.out, true, "UTF-8"));
+            //para poder poner  acentos
+        }catch (UnsupportedEncodingException ex){}
+        sdf.setLenient(false);
+        leer =new Scanner(System.in, "UTF-8");
+    }
+}
