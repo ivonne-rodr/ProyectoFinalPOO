@@ -8,6 +8,24 @@ package clases;
  *
  * @author jimiv
  */
-public class BarcoPesca {
+public class BarcoPesca extends Barco {
+    private float cantidadToneladas;
+    
+    public BarcoPesca(){
+        
+    }
+    
+    public BarcoPesca(float cantidadToneladas){
+        this.cantidadToneladas = cantidadToneladas;
+    }
+
+    public float getCantidadToneladas() {
+        return cantidadToneladas;
+    }
+
+    public void setCantidadToneladas(float cantidadToneladas) {
+        this.cantidadToneladas = cantidadToneladas;
+    }
+    
     
 }
