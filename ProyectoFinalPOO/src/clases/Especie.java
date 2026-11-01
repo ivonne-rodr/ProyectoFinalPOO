@@ -9,5 +9,22 @@ package clases;
  * @author jimiv
  */
 public class Especie {
+    private String nombreEspeciePez;
+    
+    public Especie(){
+        
+    }
+
+    public Especie(String nombreEspeciePez) {
+        this.nombreEspeciePez = nombreEspeciePez;
+    }
+
+    public String getNombreEspeciePez() {
+        return nombreEspeciePez;
+    }
+
+    public void setNombreEspeciePez(String nombreEspeciePez) {
+        this.nombreEspeciePez = nombreEspeciePez;
+    }
     
 }
