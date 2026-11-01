@@ -24,7 +24,8 @@ public class Transaccion {
 
     public Transaccion( Date fecha, String hora, String tipoTransaccion,
             Float cantidadElementosCarga, Float cantidadElementosDescarga) {
-        this.claveTransaccion = claveTransaccion;//el sistema lo crea automaticamente
+        this.claveTransaccion = GeneradorCodigo.generarClaveTransaccion();
+        //El sistema generará la claveTransacción automaticamente
         this.fecha = fecha;
         this.hora = hora;
         this.tipoTransaccion = tipoTransaccion;

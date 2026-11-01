@@ -22,7 +22,8 @@ public abstract class Barco {
     }
     
     public Barco(String bandera, String nombre, Float peso, Date botadura){
-        this.matricula = matricula;//la matricula se generara automaticamente
+        this.matricula = GeneradorCodigo.generarMatriculaBarco();
+        //La matricula se generara automaticamente
         this.bandera = bandera;
         this.nombre = nombre;
         this.peso = peso;

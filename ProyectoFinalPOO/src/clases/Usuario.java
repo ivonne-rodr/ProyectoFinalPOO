@@ -11,7 +11,7 @@ package clases;
 public class Usuario {
     private String idUsuario;
     private String username;
-    private String password
+    private String password;
     private String tipoUsuario;
     
     public Usuario(){
@@ -19,7 +19,8 @@ public class Usuario {
     }
 
     public Usuario( String username, String password, String tipoUsuario) {
-        this.idUsuario = idUsuario;//el sistema lo crea automaticamente
+        this.idUsuario = GeneradorCodigo.generarIdUsuario();
+        //El sistema generará el idUsuario automaticamente
         this.username = username;
         this.password = password;
         this.tipoUsuario = tipoUsuario;

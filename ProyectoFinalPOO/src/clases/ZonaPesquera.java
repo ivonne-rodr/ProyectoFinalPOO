@@ -19,8 +19,8 @@ public class ZonaPesquera {
     }
 
     public ZonaPesquera( String latitud, String longitud, Double radioKm) {
-        this.claveGeolocalizacion = claveGeolocalizacion;//el sistema lo genera 
-        //automaticamente
+        this.claveGeolocalizacion = GeneradorCodigo.generarClaveZonaPesquera();
+        //El sistema genera la claveGeolocalizacion automaticamente
         this.latitud = latitud;
         this.longitud = longitud;
         this.radioKm = radioKm;
