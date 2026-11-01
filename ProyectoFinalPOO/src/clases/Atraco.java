@@ -12,13 +12,15 @@ import java.util.Date;
  */
 public class Atraco {
     private Date fecha;
+    private Transaccion transaccion;
     
     public Atraco(){
         
     }
 
-    public Atraco(Date fecha) {
+    public Atraco(Date fecha, Transaccion transaccion) {
         this.fecha = fecha;
+        this.transaccion = transaccion;
     }
 
     public Date getFecha() {
@@ -27,6 +29,14 @@ public class Atraco {
 
     public void setFecha(Date fecha) {
         this.fecha = fecha;
+    }
+
+    public Transaccion getTransaccion() {
+        return transaccion;
+    }
+
+    public void setTransaccion(Transaccion transaccion) {
+        this.transaccion = transaccion;
     }
     
     
