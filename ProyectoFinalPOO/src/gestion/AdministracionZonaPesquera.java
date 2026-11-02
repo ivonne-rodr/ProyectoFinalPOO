@@ -9,5 +9,12 @@ package gestion;
  * @author jimiv
  */
 public class AdministracionZonaPesquera {
-
+    public static void mostrarMenu(){
+        Integer opcion;
+        do{
+        String menu = """
+                      ---- Administración de la Zona Pesquera ---
+                      1.- Registrar Zona Pesquera
+                      2.- Editar"""
+    }
 }
