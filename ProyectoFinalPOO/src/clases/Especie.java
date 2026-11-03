@@ -27,4 +27,8 @@ public class Especie {
         this.nombreEspeciePez = nombreEspeciePez;
     }
     
+    @Override
+    public String toString() {
+        return nombreEspeciePez;
+}
 }

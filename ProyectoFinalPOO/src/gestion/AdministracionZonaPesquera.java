@@ -38,11 +38,46 @@ public class AdministracionZonaPesquera {
                 default -> System.out.println("Error. opción elegida erronea.");
             }
     }while(opcion!=5);
-    }
+    }// Se cierra función mostrarMenú
+    
+    public void menuEdicionZona(){
+        String menu = """
+                      --- Ingrese el campo a alterar ---
+                      1.- Editar la altitud
+                      2.- Editar la longitud
+                      3.- Editar el radio
+                      4.- Editar la lista de especies
+                      5.- Salir
+                      > """;
+        System.out.println(menu);
+    }//Se cierra funcion menuEdicionZona
+
     
     public boolean hayRegistros(){
         return zonasPesqueras != null &&
            !zonasPesqueras.isEmpty(); 
+    }//Se cierra función hayRegistros
+    
+    public void mostrarRegistrosZonas(){
+        if( !hayRegistros() ){
+            System.out.println("No hay registros de zonas en el sistema");
+            return;
+        }
+        System.out.println("Zonas registradas: ");
+        int identificador = 1;
+        for( ZonaPesquera c : zonasPesqueras){
+            System.out.println(String.format("%d.- Clave de geolocalización: %s"
+                    + "\n   Latitud: %d \n  Longitud: %d \n Radio: %.2f"
+                    + "\nEspecies: %s ",
+            identificador,
+            c.getClaveGeolocalizacion(),
+            c.getLatitud(),
+            c.getLongitud(),
+            c.getRadioKm(),
+            c.getEspecies()));
+            identificador++;
+        }
+        System.out.println("...");
     }
     
     public void registrarZona(){
@@ -56,7 +91,7 @@ public class AdministracionZonaPesquera {
                 + "números: ");
         Integer altitud = Utilidades.leer.nextInt();
         Utilidades.leer.nextLine();
-            if( ( altitud > 90 ) ||( altitud < -180 )){
+            if( ( altitud > 90 ) ||( altitud < -90 )){
                 System.out.println("Error. Valor invalido intente de nuevo");
             }else{
                 bandAltitud = true;
@@ -92,5 +127,9 @@ public class AdministracionZonaPesquera {
         }
         }while( !especimen.isBlank() );
         zonasPesqueras.add(zona);
-}
+        System.out.println("Zona pesquera registrada con exito. La clave "
+                + "generada para esta zona es: " + 
+                zona.getClaveGeolocalizacion());
+    }//Se cierra funcion registrarZona
+    
 }
