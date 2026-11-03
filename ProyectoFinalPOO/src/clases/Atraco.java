@@ -18,9 +18,8 @@ public class Atraco {
         
     }
 
-    public Atraco(Date fecha, Transaccion transaccion) {
+    public Atraco(Date fecha ) {
         this.fecha = fecha;
-        this.transaccion = transaccion;
     }
 
     public Date getFecha() {
