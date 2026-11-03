@@ -7,6 +7,7 @@ package utilidades;
 import java.io.PrintStream;
 import java.io.UnsupportedEncodingException;
 import java.text.SimpleDateFormat;
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 /**
@@ -17,7 +18,7 @@ public class Utilidades {
     public static Scanner leer;
     public static SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
 
-    static void utilidades(){
+    public static void utilidades(){
     try{
             System.setOut(new PrintStream(System.out, true, "UTF-8"));
             //para poder poner  acentos
@@ -25,4 +26,29 @@ public class Utilidades {
         sdf.setLenient(false);
         leer =new Scanner(System.in, "UTF-8");
     }
+    
+    
+    //sirve para validar la entrada de numeros
+    public static Integer validaicionIntTry(Scanner leer){
+        boolean bandera;
+        Integer numIngresado = 0;
+        do{
+            bandera = false;
+            
+       try{
+           numIngresado =  leer.nextInt();
+       }catch(InputMismatchException ex){
+           System.out.println("Ingresa solamente numeros...");
+           bandera = true;
+           leer.nextLine();
+       }
+         
+        }while(bandera);
+        
+        return numIngresado;
+      
+    }
+    
+    
+    
 }

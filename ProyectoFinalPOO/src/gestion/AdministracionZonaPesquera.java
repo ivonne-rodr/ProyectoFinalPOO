@@ -8,6 +8,8 @@ import clases.Especie;
 import clases.ZonaPesquera;
 import utilidades.Utilidades;
 import java.util.ArrayList;
+import java.util.Scanner;
+import static utilidades.Utilidades.leer;
 
 /**
  *
@@ -79,7 +81,11 @@ public class AdministracionZonaPesquera {
         do{
         System.out.println("Ingrese latitud (90° - -90°) utilice unicamente "
                 + "números: ");
+<<<<<<< Updated upstream
         Integer latitud = Utilidades.leer.nextInt();
+=======
+        Integer altitud = Utilidades.validaicionIntTry(leer);
+>>>>>>> Stashed changes
         Utilidades.leer.nextLine();
             if( ( latitud > 90 ) ||( latitud < -90 )){
                 System.out.println("Error. Valor invalido intente de nuevo");
