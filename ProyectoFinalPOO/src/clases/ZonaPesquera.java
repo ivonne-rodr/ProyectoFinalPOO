@@ -12,8 +12,8 @@ import java.util.ArrayList;
  */
 public class ZonaPesquera {
     private String claveGeolocalizacion;
-    private String latitud;
-    private String longitud;
+    private Integer latitud;
+    private Integer longitud;
     private Double radioKm;
     private ArrayList<Especie> especies;
     
@@ -21,7 +21,7 @@ public class ZonaPesquera {
         especies = new ArrayList();
     }
 
-    public ZonaPesquera( String latitud, String longitud, Double radioKm, 
+    public ZonaPesquera( Integer latitud, Integer longitud, Double radioKm, 
             ArrayList<Especie> especies) {
         this.claveGeolocalizacion = GeneradorCodigo.generarClaveZonaPesquera();
         //El sistema genera la claveGeolocalizacion automaticamente
@@ -39,19 +39,19 @@ public class ZonaPesquera {
         this.claveGeolocalizacion = claveGeolocalizacion;
     }
 
-    public String getLatitud() {
+    public Integer getLatitud() {
         return latitud;
     }
 
-    public void setLatitud(String latitud) {
+    public void setLatitud(Integer latitud) {
         this.latitud = latitud;
     }
 
-    public String getLongitud() {
+    public Integer getLongitud() {
         return longitud;
     }
 
-    public void setLongitud(String longitud) {
+    public void setLongitud(Integer longitud) {
         this.longitud = longitud;
     }
 
