@@ -17,7 +17,7 @@ public class Utilidades {
     public static Scanner leer;
     public static SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
 
-    static{
+    static void utilidades(){
     try{
             System.setOut(new PrintStream(System.out, true, "UTF-8"));
             //para poder poner  acentos
