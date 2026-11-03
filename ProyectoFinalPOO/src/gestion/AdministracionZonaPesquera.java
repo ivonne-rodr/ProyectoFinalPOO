@@ -74,6 +74,7 @@ public class AdministracionZonaPesquera {
         ArrayList<Especie> especies = new ArrayList();
         boolean bandAltitud = false;
         boolean bandLongitud = false;
+        boolean bandRadio = false;
         System.out.println("Introduce los datos de la Zona Pesquera: ");
         do{
         System.out.println("Ingrese latitud (90° - -90°) utilice unicamente "
@@ -99,10 +100,18 @@ public class AdministracionZonaPesquera {
                 zona.setLongitud(longitud);
             }
         }while( !bandLongitud );
+        do{
         System.out.println("Ingrese el radio de la zona en Kilometros: ");
         Double radioKm = Utilidades.leer.nextDouble();
+        if(radioKm < 0 ){
+            System.out.println("Error. Dato ingresado invalido.");
+            return;
+        }else{
         zona.setRadioKm(radioKm);
         Utilidades.leer.nextLine();
+        bandRadio = true;
+        }
+        }while( bandRadio == false);
         Integer contador=1;
         System.out.println("Ingrese especies que habitan la zona pesquera (Deje "
                 + "un salto de linea para terminar): ");
