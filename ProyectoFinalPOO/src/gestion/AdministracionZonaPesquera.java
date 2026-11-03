@@ -40,18 +40,7 @@ public class AdministracionZonaPesquera {
     }while(opcion!=5);
     }// Se cierra función mostrarMenú
     
-    public void menuEdicionZona(){
-        String menu = """
-                      --- Ingrese el campo a alterar ---
-                      1.- Editar la altitud
-                      2.- Editar la longitud
-                      3.- Editar el radio
-                      4.- Editar la lista de especies
-                      5.- Salir
-                      > """;
-        System.out.println(menu);
-    }//Se cierra funcion menuEdicionZona
-
+   
     
     public boolean hayRegistros(){
         return zonasPesqueras != null &&
@@ -87,19 +76,19 @@ public class AdministracionZonaPesquera {
         boolean bandLongitud = false;
         System.out.println("Introduce los datos de la Zona Pesquera: ");
         do{
-        System.out.println("Ingrese altitud (90° - -90°) utilize unicamente "
+        System.out.println("Ingrese latitud (90° - -90°) utilice unicamente "
                 + "números: ");
-        Integer altitud = Utilidades.leer.nextInt();
+        Integer latitud = Utilidades.leer.nextInt();
         Utilidades.leer.nextLine();
-            if( ( altitud > 90 ) ||( altitud < -90 )){
+            if( ( latitud > 90 ) ||( latitud < -90 )){
                 System.out.println("Error. Valor invalido intente de nuevo");
             }else{
                 bandAltitud = true;
-                zona.setLatitud(altitud);
+                zona.setLatitud(latitud);
             }
         }while( !bandAltitud );
         do{
-        System.out.println("Ingrese longitud (180° - -180°) utilize unicamente "
+        System.out.println("Ingrese longitud (180° - -180°) utilice unicamente "
                 + "números: ");
         Integer longitud = Utilidades.leer.nextInt();
         Utilidades.leer.nextLine();
@@ -132,4 +121,78 @@ public class AdministracionZonaPesquera {
                 zona.getClaveGeolocalizacion());
     }//Se cierra funcion registrarZona
     
+    
+    public void edicionZona(){
+        if( !hayRegistros() ){
+            System.out.println("No hay zonas pesqueras registradas en el "
+                    + "sistema");
+            return;
+        }
+        Integer id;
+        mostrarRegistrosZonas();
+        System.out.println("Ingrese identificador de la zona a modificar: ");
+        id = Utilidades.leer.nextInt();
+        Utilidades.leer.nextLine();
+        id--;
+        if(id<0||id>=zonasPesqueras.size()){
+        System.out.println("Identificador no valido...");
+        return;
+    }
+        ZonaPesquera editar = zonasPesqueras.get(id);
+        String entrada;
+        System.out.println("Introduce los nuevos datos de la zona pesquera: ");
+        System.out.println("Si no deseas cambiar alguno de los datos, "
+                + "solo da Enter...");
+        System.out.println(editar.getClaveGeolocalizacion());
+        System.out.println(String.format( "Latitud: %d, Cambiar por "
+                + "(90 a -90): ",
+                editar.getLatitud() ));
+        entrada = Utilidades.leer.nextLine();
+         if(!entrada.isBlank()){
+            Integer valor = Integer.parseInt(entrada);
+            if(valor >= -90 && valor <= 90){
+            editar.setLatitud(valor);
+        }else{
+            System.out.println("Latitud inválida");
+        }
+        }
+        System.out.println(String.format( "Longitud: %d, Cambiar por"
+                + " (180 a -180): ",
+                editar.getLongitud()));
+        entrada = Utilidades.leer.nextLine();
+        if( !entrada.isBlank() ){
+            Integer valor = Integer.parseInt(entrada);
+            if(valor >= -180 && valor <= 180){
+            editar.setLongitud(valor);
+        }else{
+            System.out.println("Longitud inválida");
+        }
+        }
+        boolean band = false;
+        do{
+        System.out.println(String.format( "Radio: %.2f, Cambiar por (Km): ",
+                editar.getRadioKm()));
+        entrada = Utilidades.leer.nextLine();
+        if( !entrada.isBlank() ){
+            Double valor = Double.parseDouble(entrada);
+            if(valor>0){
+            editar.setRadioKm(valor);
+            band = true;
+            }else{
+                System.out.println("Valor de radio invalido");
+            }
+        }
+        }while( band == false );
+        
+        ArrayList<Especie> especies = new ArrayList();
+        System.out.println(String.format("Especies: %s, Cambiar por: ", 
+                editar.getEspecies()));
+        do{
+        entrada = Utilidades.leer.nextLine();
+        if( !entrada.isBlank() ){
+            especies.add(new Especie(entrada));
+            editar.setEspecies(especies);
+        }
+        }while( !entrada.isBlank() );
+    }
 }
