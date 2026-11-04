@@ -4,6 +4,9 @@
  */
 package proyectofinalpoo;
 
+import gestion.AdministracionZonaPesquera;
+import utilidades.Utilidades;
+
 /**
  *
  * @author jimiv
@@ -14,22 +17,28 @@ public class ProyectoFinalPOO {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-        // TODO code application logic here
+        AdministracionZonaPesquera adminZona = new AdministracionZonaPesquera();
+        Utilidades.utilidades();
         
+        Integer opcion;
+        menu();
+        opcion = Utilidades.leer.nextInt();
+        switch(opcion){
+            case 2 -> adminZona.mostrarMenu();
+            case 5 -> System.out.println("Saliendo....");
+            default -> System.out.println("Error. opción erronea...");
+        }
     }
     
-    //hola ivonne
 
     public static void menu(){
     System.out.println(String.format("""
-                                        1.- opcion 1
-                                        2.- opcion 2
-                                        3.- opcion 3
-                                        4.- OPCION 4
-                                     hola ivonne tqm
-                                        """));
-    
-  
-    
+                                        1.- Administrar Usuarios
+                                        1.- Administrar Zonas Pesqueras
+                                        2.- Administrar Barco de pesca
+                                        3.- Administrar Barco de pasajeros
+                                        4.- Administrar Barco de carga
+                                        5.- Salir
+                                        > """));
 }
 }

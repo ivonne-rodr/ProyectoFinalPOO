@@ -8,7 +8,6 @@ import clases.Especie;
 import clases.ZonaPesquera;
 import utilidades.Utilidades;
 import java.util.ArrayList;
-import java.util.Scanner;
 import static utilidades.Utilidades.leer;
 
 /**
@@ -36,6 +35,9 @@ public class AdministracionZonaPesquera {
             
             switch(opcion){
                 case 1 -> registrarZona();
+                case 2 -> edicionZona();
+                case 3 -> eliminarZona();
+                case 4 -> consultarZona();
                 case 5 -> System.out.println("Saliendo...");
                 default -> System.out.println("Error. opción elegida erronea.");
             }
@@ -58,7 +60,7 @@ public class AdministracionZonaPesquera {
         int identificador = 1;
         for( ZonaPesquera c : zonasPesqueras){
             System.out.println(String.format("%d.- Clave de geolocalización: %s"
-                    + "\n   Latitud: %d \n  Longitud: %d \n Radio: %.2f"
+                    + "\n   Latitud: %.2f \n  Longitud: %.2f \n Radio: %.2f"
                     + "\nEspecies: %s ",
             identificador,
             c.getClaveGeolocalizacion(),
@@ -74,29 +76,27 @@ public class AdministracionZonaPesquera {
     public void registrarZona(){
         ZonaPesquera zona = new ZonaPesquera();
         ArrayList<Especie> especies = new ArrayList();
-        boolean bandAltitud = false;
+        boolean bandLatitud = false;
         boolean bandLongitud = false;
         boolean bandRadio = false;
         System.out.println("Introduce los datos de la Zona Pesquera: ");
         do{
         System.out.println("Ingrese latitud (90° - -90°) utilice unicamente "
                 + "números: ");
-
-        Integer latitud = Utilidades.leer.nextInt();
-        Integer altitud = Utilidades.validaicionIntTry(leer);
-
+        Double latitud = Utilidades.validacionDoubleTry(leer);
         Utilidades.leer.nextLine();
             if( ( latitud > 90 ) ||( latitud < -90 )){
                 System.out.println("Error. Valor invalido intente de nuevo");
             }else{
-                bandAltitud = true;
+                bandLatitud = true;
                 zona.setLatitud(latitud);
             }
-        }while( !bandAltitud );
+        }while( !bandLatitud );
         do{
         System.out.println("Ingrese longitud (180° - -180°) utilice unicamente "
                 + "números: ");
-        Integer longitud = Utilidades.validaicionIntTry(leer);
+        Double longitud = Utilidades.validacionDoubleTry(leer);
+        Utilidades.leer.nextLine();
             if( ( longitud > 180 ) ||( longitud < -180 )){
                 System.out.println("Error. Valor invalido intente de nuevo");
             }else{
@@ -121,7 +121,7 @@ public class AdministracionZonaPesquera {
                 + "un salto de linea para terminar): ");
         String especimen;
         do{
-        System.out.println(contador++ + ".-" );
+        System.out.print(contador++ + ".-\n" );
         especimen = Utilidades.leer.nextLine();
         if( !especimen.isBlank() ){
         especies.add(new Especie(especimen));
@@ -157,24 +157,24 @@ public class AdministracionZonaPesquera {
         System.out.println("Si no deseas cambiar alguno de los datos, "
                 + "solo da Enter...");
         System.out.println(editar.getClaveGeolocalizacion());
-        System.out.println(String.format( "Latitud: %d, Cambiar por "
+        System.out.println(String.format( "Latitud: %.2f, Cambiar por "
                 + "(90 a -90): ",
                 editar.getLatitud() ));
         entrada = Utilidades.leer.nextLine();
          if(!entrada.isBlank()){
-            Integer valor = Integer.parseInt(entrada);
+            Double valor = Double.parseDouble(entrada);
             if(valor >= -90 && valor <= 90){
             editar.setLatitud(valor);
         }else{
             System.out.println("Latitud inválida");
         }
         }
-        System.out.println(String.format( "Longitud: %d, Cambiar por"
+        System.out.println(String.format( "Longitud: %.2f, Cambiar por"
                 + " (180 a -180): ",
                 editar.getLongitud()));
         entrada = Utilidades.leer.nextLine();
         if( !entrada.isBlank() ){
-            Integer valor = Integer.parseInt(entrada);
+            Double valor = Double.parseDouble(entrada);
             if(valor >= -180 && valor <= 180){
             editar.setLongitud(valor);
         }else{
@@ -186,7 +186,9 @@ public class AdministracionZonaPesquera {
         System.out.println(String.format( "Radio: %.2f, Cambiar por (Km): ",
                 editar.getRadioKm()));
         entrada = Utilidades.leer.nextLine();
-        if( !entrada.isBlank() ){
+        if( entrada.isBlank() ){
+            break;
+        }
             Double valor = Double.parseDouble(entrada);
             if(valor>0){
             editar.setRadioKm(valor);
@@ -194,7 +196,6 @@ public class AdministracionZonaPesquera {
             }else{
                 System.out.println("Valor de radio invalido");
             }
-        }
         }while( band == false );
         
         ArrayList<Especie> especies = new ArrayList();
@@ -209,9 +210,38 @@ public class AdministracionZonaPesquera {
         }while( !entrada.isBlank() );
     }
     
-    public void consultarZona(){{
-        
+    public void consultarZona(){
+        String id;
+        System.out.println("Ingrese la clave de geolocalización de la zona "
+                + "pesquera a buscar: ");
+        id = Utilidades.leer.nextLine();
+        for(ZonaPesquera zona : zonasPesqueras){
+        if(zona.getClaveGeolocalizacion().equalsIgnoreCase(id)){
+        System.out.println(zona);
+        return;
+        }
     }
+        System.out.println("Zona no encontrada.");                
+    }//Se cierra la función consultarZona()
     
-    
+    public void eliminarZona(){
+        if( !hayRegistros() ){
+            System.out.println("No hay zonas pesqueras registradas en el "
+                    + "sistema");
+            return;
+        }
+        Integer id;
+        mostrarRegistrosZonas();
+        System.out.println("Ingrese identificador de la zona a eliminar: ");
+        id = Utilidades.leer.nextInt();
+        Utilidades.leer.nextLine();
+        id--;
+        if(id<0||id>=zonasPesqueras.size()){
+        System.out.println("Identificador no valido...");
+        return;
+    }
+        zonasPesqueras.remove(id);
+        System.out.println("Elemento eliminado de manera correcta...");
 }
+}
+
