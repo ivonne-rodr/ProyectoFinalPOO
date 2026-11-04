@@ -81,11 +81,10 @@ public class AdministracionZonaPesquera {
         do{
         System.out.println("Ingrese latitud (90° - -90°) utilice unicamente "
                 + "números: ");
-<<<<<<< Updated upstream
+
         Integer latitud = Utilidades.leer.nextInt();
-=======
         Integer altitud = Utilidades.validaicionIntTry(leer);
->>>>>>> Stashed changes
+
         Utilidades.leer.nextLine();
             if( ( latitud > 90 ) ||( latitud < -90 )){
                 System.out.println("Error. Valor invalido intente de nuevo");
@@ -97,8 +96,7 @@ public class AdministracionZonaPesquera {
         do{
         System.out.println("Ingrese longitud (180° - -180°) utilice unicamente "
                 + "números: ");
-        Integer longitud = Utilidades.leer.nextInt();
-        Utilidades.leer.nextLine();
+        Integer longitud = Utilidades.validaicionIntTry(leer);
             if( ( longitud > 180 ) ||( longitud < -180 )){
                 System.out.println("Error. Valor invalido intente de nuevo");
             }else{
