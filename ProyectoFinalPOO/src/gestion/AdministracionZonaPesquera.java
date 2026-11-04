@@ -30,8 +30,7 @@ public class AdministracionZonaPesquera {
                       > """;
         
             System.out.println(menu);
-            opcion = Utilidades.leer.nextInt();
-            Utilidades.leer.nextLine();
+            opcion = Utilidades.validaicionIntTry(leer);
             
             switch(opcion){
                 case 1 -> registrarZona();
