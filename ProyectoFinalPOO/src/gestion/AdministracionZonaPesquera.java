@@ -46,21 +46,28 @@ public class AdministracionZonaPesquera {
    
     
     public boolean hayRegistros(){
-        return zonasPesqueras != null &&
-           !zonasPesqueras.isEmpty(); 
+        
+        return zonasPesqueras != null && !zonasPesqueras.isEmpty();
+        
     }//Se cierra función hayRegistros
     
     public void mostrarRegistrosZonas(){
+        
         if( !hayRegistros() ){
             System.out.println("No hay registros de zonas en el sistema");
             return;
         }
+        
         System.out.println("Zonas registradas: ");
+        
         int identificador = 1;
-        for( ZonaPesquera c : zonasPesqueras){
-            System.out.println(String.format("%d.- Clave de geolocalización: %s"
-                    + "\n   Latitud: %.2f \n  Longitud: %.2f \n Radio: %.2f"
-                    + "\nEspecies: %s ",
+        for( ZonaPesquera c : zonasPesqueras ){
+            System.out.println(String.format("""
+                                             %d.- Clave de geolocalizaci\u00f3n: %s
+                                                Latitud: %.2f 
+                                               Longitud: %.2f 
+                                              Radio: %.2f
+                                             Especies: %s """,
             identificador,
             c.getClaveGeolocalizacion(),
             c.getLatitud(),
@@ -73,6 +80,7 @@ public class AdministracionZonaPesquera {
     }
     
     public void registrarZona(){
+        
         ZonaPesquera zona = new ZonaPesquera();
         ArrayList<Especie> especies = new ArrayList();
         boolean bandLatitud = false;
@@ -86,13 +94,14 @@ public class AdministracionZonaPesquera {
                     + "números: ");
             Double latitud = Utilidades.validacionDoubleTry(leer);
             Utilidades.leer.nextLine();
-                if( ( latitud > 90 ) ||( latitud < -90 )){
+                if( ( latitud > 90 )||( latitud < -90 )){
                     System.out.println("Error. Valor invalido intente de nuevo");
                 }else{
                     bandLatitud = true;
                     zona.setLatitud(latitud);
                 }
         }while( !bandLatitud );
+        
         do{
             System.out.println("Ingrese longitud (180° - -180°) utilice "
                     + "unicamente números: ");
@@ -110,7 +119,7 @@ public class AdministracionZonaPesquera {
             
             System.out.println("Ingrese el radio de la zona en Kilometros: ");
             Double radioKm = Utilidades.validacionDoubleTry(leer);
-            if(radioKm < 0 ){
+            if( radioKm < 0 ){
                 System.out.println("Error. Dato ingresado invalido.");
                 bandRadio = false;
             }else{
@@ -119,12 +128,13 @@ public class AdministracionZonaPesquera {
                 bandRadio = true;
             }
             
-        }while( !bandRadio);
+        }while( !bandRadio );
         
         Integer contador=1;
         System.out.println("Ingrese especies que habitan la zona pesquera (Deje "
                 + "un salto de linea para terminar): ");
         String especimen;
+        
         do{
             System.out.print(contador++ + ".-\n" );
             especimen = Utilidades.leer.nextLine();
@@ -139,15 +149,17 @@ public class AdministracionZonaPesquera {
         System.out.println("Zona pesquera registrada con exito. La clave "
                 + "generada para esta zona es: " + 
                 zona.getClaveGeolocalizacion());
+        
     }//Se cierra funcion registrarZona
     
-    
     public void edicionZona(){
+        
         if( !hayRegistros() ){
             System.out.println("No hay zonas pesqueras registradas en el "
                     + "sistema");
             return;
         }
+        
         Integer id;
         mostrarRegistrosZonas();
         
@@ -155,7 +167,7 @@ public class AdministracionZonaPesquera {
         id = Utilidades.validaicionIntTry(leer);
         id--;
         
-        if(id<0||id>=zonasPesqueras.size()){
+        if( id < 0 || id >= zonasPesqueras.size() ){
             System.out.println("Identificador no valido...");
             return;
         }
@@ -171,10 +183,10 @@ public class AdministracionZonaPesquera {
                 + "(90 a -90): ",
                 editar.getLatitud() ));
         entrada = Utilidades.leer.nextLine();
-         if(!entrada.isBlank()){
+         if( !entrada.isBlank() ){
              
             Double valor = Double.valueOf(entrada);
-            if(valor >= -90 && valor <= 90){
+            if( valor >= -90 && valor <= 90 ){
                 editar.setLatitud(valor);
             }else{
                 System.out.println("Latitud inválida");
@@ -187,9 +199,9 @@ public class AdministracionZonaPesquera {
         entrada = Utilidades.leer.nextLine();
         
         if( !entrada.isBlank() ){
-            Double valor = Double.parseDouble(entrada);
+            Double valor = Double.valueOf(entrada);
             
-            if(valor >= -180 && valor <= 180){
+            if( valor >= -180 && valor <= 180 ){
                 editar.setLongitud(valor);
             }else{
                 System.out.println("Longitud inválida");
@@ -205,58 +217,78 @@ public class AdministracionZonaPesquera {
                 break;
             }
             Double valor = Double.valueOf(entrada);
-            if(valor>0){
+            if( valor > 0 ){
                 editar.setRadioKm(valor);
                 band = true;
             }else{
                 System.out.println("Valor de radio invalido");
             }
-        }while( band == false );
+        }while( !band );
         
         ArrayList<Especie> especies = new ArrayList();
         System.out.println(String.format("Especies: %s, Cambiar por: ", 
                 editar.getEspecies()));
+        
         do{
             entrada = Utilidades.leer.nextLine();
             if( !entrada.isBlank() ){
                 especies.add(new Especie(entrada));
                 editar.setEspecies(especies);
             }
+            
         }while( !entrada.isBlank() );
     }
     
     public void consultarZona(){
+        
         String id;
         System.out.println("Ingrese la clave de geolocalización de la zona "
                 + "pesquera a buscar: ");
         id = Utilidades.leer.nextLine();
+        
         for(ZonaPesquera zona : zonasPesqueras){
-        if(zona.getClaveGeolocalizacion().equalsIgnoreCase(id)){
-        System.out.println(zona);
-        return;
+            
+            if(zona.getClaveGeolocalizacion().equalsIgnoreCase(id)){
+                System.out.println(zona);
+                return;
+            }
+            
         }
-    }
-        System.out.println("Zona no encontrada.");                
+        System.out.println("Zona no encontrada.");  
+        
     }//Se cierra la función consultarZona()
     
     public void eliminarZona(){
+        
         if( !hayRegistros() ){
             System.out.println("No hay zonas pesqueras registradas en el "
                     + "sistema");
             return;
         }
+        
         Integer id;
         mostrarRegistrosZonas();
-        System.out.println("Ingrese identificador de la zona a eliminar: ");
-        id = Utilidades.leer.nextInt();
-        Utilidades.leer.nextLine();
-        id--;
-        if(id<0||id>=zonasPesqueras.size()){
-        System.out.println("Identificador no valido...");
-        return;
-    }
+     
+        boolean bandera;
+        do{
+            
+            bandera = true;
+            System.out.println("Ingrese identificador de la zona a eliminar: ");
+            id = Utilidades.validaicionIntTry(leer);
+            id--;
+            
+            if( id < 0 || id >= zonasPesqueras.size() ){
+                System.out.println("Identificador no valido...");
+                System.out.println("Intente de nuevo...");
+                bandera = false;
+            }
+            
+        }while(!bandera);
+        
         zonasPesqueras.remove(id);
+     
+        
         System.out.println("Elemento eliminado de manera correcta...");
-}
+    }
 }
 
