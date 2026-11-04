@@ -205,7 +205,7 @@ public class AdministracionZonaPesquera {
         }while( !entrada.isBlank() );
     }
     
-    public void consultarZona(){{
+    public void consultarZona(){
         
     }
     
