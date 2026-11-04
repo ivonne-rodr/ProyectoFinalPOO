@@ -74,26 +74,22 @@ public class AdministracionZonaPesquera {
     public void registrarZona(){
         ZonaPesquera zona = new ZonaPesquera();
         ArrayList<Especie> especies = new ArrayList();
-        boolean bandAltitud = false;
+        boolean bandLatitud = false;
         boolean bandLongitud = false;
         boolean bandRadio = false;
         System.out.println("Introduce los datos de la Zona Pesquera: ");
         do{
         System.out.println("Ingrese latitud (90° - -90°) utilice unicamente "
                 + "números: ");
-<<<<<<< Updated upstream
-        Integer latitud = Utilidades.leer.nextInt();
-=======
-        Integer altitud = Utilidades.validaicionIntTry(leer);
->>>>>>> Stashed changes
+        Integer latitud = Utilidades.validaicionIntTry(leer);
         Utilidades.leer.nextLine();
             if( ( latitud > 90 ) ||( latitud < -90 )){
                 System.out.println("Error. Valor invalido intente de nuevo");
             }else{
-                bandAltitud = true;
+                bandLatitud = true;
                 zona.setLatitud(latitud);
             }
-        }while( !bandAltitud );
+        }while( !bandLatitud );
         do{
         System.out.println("Ingrese longitud (180° - -180°) utilice unicamente "
                 + "números: ");
