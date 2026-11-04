@@ -244,25 +244,69 @@ public class AdministracionZonaPesquera {
         }while( !entrada.isBlank() );
     }
     
+    //aqui agregué que si mete una incorrecta o no existe le diga y no
+    //solo lo saque con un "no se encontró"
     public void consultarZona(){
         
-        String id;
-        System.out.println("Ingrese la clave de geolocalización de la zona "
-                + "pesquera a buscar: ");
-        id = Utilidades.leer.nextLine();
+        if(!hayRegistros()){
+            System.out.println("No hay zonas pesqueras registradas en el "
+                    + "sistema");
+            return;
+        }
         
-        for(ZonaPesquera zona : zonasPesqueras){
+        String idAbuscar;
+        ZonaPesquera imprimible;
+        boolean bandera;
+        
+        do{
+            imprimible = null;
+            bandera = false;
+            System.out.println("Ingrese la clave de geolocalización de la zona "
+                + "pesquera a buscar: ");
+            idAbuscar = Utilidades.leer.nextLine();
+        
+            for(ZonaPesquera zona : zonasPesqueras){
+
+                if(zona.getClaveGeolocalizacion().equalsIgnoreCase(idAbuscar)){
+                    imprimible = zona;
+                }
+            }
             
-            if(zona.getClaveGeolocalizacion().equalsIgnoreCase(id)){
-                System.out.println(zona);
-                return;
+            if(imprimible == null){
+                  bandera = true;
+                 System.out.println("La clave de geolocalizacion no se "
+                            + " encuentra / es invalida  ingresala de nuevo...");
+            }
+            
+        }while(bandera);
+       
+        if(imprimible != null ){
+            System.out.println(String.format("""
+                                        -Clave de geolocalizacion de la zona:%s
+                                        -Latitud de la zona: %s
+                                        -longitud de la zona: %s
+                                        -Radio (Km) de la zona: %s                                         
+                                         """,
+                                        imprimible.getClaveGeolocalizacion(),
+                                        imprimible.getLatitud(),
+                                        imprimible.getLongitud(),
+                                        imprimible.getRadioKm()
+                                        ));
+            
+            System.out.println("Especies de la zona: " );
+            for(Especie e : imprimible.getEspecies()){
+                System.out.println(String.format("""
+                                                 Nombre de especie:%s
+                                                 """,
+                                                 e.getNombreEspeciePez()));
             }
             
         }
-        System.out.println("Zona no encontrada.");  
         
     }//Se cierra la función consultarZona()
     
+    //aqui tambien si mete un id que no esté que no lo saque
+    //solo que se lo vuelva a pedir porque ps no esta bien que lo saque nada mas
     public void eliminarZona(){
         
         if( !hayRegistros() ){
@@ -290,7 +334,8 @@ public class AdministracionZonaPesquera {
             
         }while(!bandera);
         
-        zonasPesqueras.remove(id);
+        ZonaPesquera aeliminar = zonasPesqueras.get(id);
+        zonasPesqueras.remove(aeliminar);
      
         
         System.out.println("Elemento eliminado de manera correcta...");

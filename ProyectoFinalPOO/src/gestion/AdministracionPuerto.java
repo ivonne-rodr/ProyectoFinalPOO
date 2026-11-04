@@ -187,11 +187,82 @@ public class AdministracionPuerto {
     }
     
     public void eliminarPuerto(){
+         if( !hayPuertos() ){
+            System.out.println("No hay puertos registrados...");
+            return;
+        }
+        
+        mostrarPuertos();
+        Integer id;
+        boolean bandera;
+        do{
+            bandera = false;
+            System.out.println("Ingresa el indice del puerto a eliminar ");
+            id = Utilidades.validaicionIntTry(leer);
+            id--;
+            
+            if( id < 0 || id >= puertos.size()){
+                System.out.println("Identificador no valido...");
+                System.out.println("Intente de nuevo...");
+                bandera= true;
+            }
+            
+        }while(bandera);
+        
+        Puerto aeliminar = puertos.get(id);
+        puertos.remove(aeliminar);
+        
+        System.out.println("El puerto se ha eliminado correctamente...");
         
     }
     
     public void consultarPuerto(){
+        if( !hayPuertos() ){
+            System.out.println("No hay puertos registrados...");
+            return;
+        }
         
+        String codigoAbuscar;
+        Puerto imprimible;
+        boolean bandera;
+        do{
+            imprimible = null;
+            bandera = false;
+            System.out.println("Ingresa el codigo del puerto a consultar: ");
+            codigoAbuscar = Utilidades.leer.nextLine();
+            
+            for(Puerto c : puertos){
+                if(c.getCodigo().equalsIgnoreCase(codigoAbuscar)){
+                    imprimible = c;
+                }
+            }
+            
+            if(imprimible == null){
+                 bandera = true;
+                 System.out.println("El codigo no se encuentra ingresalo"
+                            + " de nuevo...");
+            }
+            
+        }while(bandera);
+    
+        if(imprimible != null ){
+             System.out.println(String.format("""
+                                        -Codigo del Puerto:%s
+                                        -Nombre del Puerto:%s
+                                        -Ciudad de Origen:%s
+                                        -Pais de Origen:%s
+                                        -Cantidad de Barcos:%s
+                                         
+                                         """,
+                                        imprimible.getCodigo(),
+                                        imprimible.getNombre(),
+                                        imprimible.getCiudad(),
+                                        imprimible.getPais(),
+                                        imprimible.getCantidadBarcos()));
+        }else{
+            System.out.println("¡ADVERTENCIA NO HAY PUERTO!!!");
+        }
+    
     }
     
 }
