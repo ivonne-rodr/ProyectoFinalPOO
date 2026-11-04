@@ -80,6 +80,7 @@ public class AdministracionPuerto {
         //Ingreso de los datos del puerto
         System.out.println("Ingresa el nombre del puerto: ");
         String nombre;
+        Integer opcion;
         
         do{
             nombre = Utilidades.leer.nextLine();
@@ -88,7 +89,7 @@ public class AdministracionPuerto {
                 System.out.println("Ingresa un nombre, el espacio no puede "
                         + "quedar vacio...");
             }
-        }while(!nombre.isBlank());
+        }while(nombre.isBlank());
         
         System.out.println("Ingrese la cantidad de barcos del puerto: ");
         Integer cantidadbarcos = Utilidades.validaicionIntTry(leer);
@@ -103,7 +104,7 @@ public class AdministracionPuerto {
                 System.out.println("Ingresa una ciudad, el espacio no puede "
                         + "quedar vacio...");
             }
-        }while(!ciudad.isBlank());
+        }while(ciudad.isBlank());
         
         System.out.println("Ingrese el país del barco: ");
         String pais;
@@ -112,15 +113,39 @@ public class AdministracionPuerto {
             pais = Utilidades.leer.nextLine();
             
             if(pais.isBlank()){
-                System.out.println("Ingresa una ciudad, el espacio no puede "
+                System.out.println("Ingresa un pais, el espacio no puede "
                         + "quedar vacio...");
             }
-        }while(!pais.isBlank());
+        }while(pais.isBlank());
         
         var puertonuevo = new Puerto(nombre, cantidadbarcos, ciudad,
                                         pais);
         
         puertos.add(puertonuevo);
+        
+        System.out.println("Tu puerto queda registrado asi: ");
+        System.out.println(String.format("""
+                                         -Codigo del Puerto:%s
+                                         -Nombre del Puerto:%s
+                                         -Ciudad de Origen:%s
+                                         -Pais de Origen:%s
+                                         -Cantidad de Barcos:%s
+                                         """, 
+                                         puertonuevo.getCodigo(),
+                                         puertonuevo.getNombre(),
+                                         puertonuevo.getCiudad(),
+                                         puertonuevo.getPais(),
+                                         puertonuevo.getCantidadBarcos()));
+        
+        System.out.println("Si un dato es incorrecto teclea 1 para editarlo"
+                + " sino, presiona cero 0");
+        
+        opcion = Utilidades.validaicionIntTry(leer);
+        if(opcion == 1){
+            edicionPuerto();
+        }else if(opcion == 0){
+            System.out.println("Registrado correctamente, saliendo...");
+        }
         
     }
     
@@ -178,8 +203,8 @@ public class AdministracionPuerto {
         
         System.out.print(String.format("Cantidad Barcos: %s, cambiar por: "
                                         ,editable.getCantidadBarcos()));
-        valorInt = Utilidades.validaicionIntTry(leer);
-        if(valor!= null && !valor.isEmpty()){
+        valorInt = Utilidades.leerInteger(leer);
+       if (valorInt >= 0){
             editable.setCantidadBarcos(valorInt);
         }
              

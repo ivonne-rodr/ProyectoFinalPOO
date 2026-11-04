@@ -44,6 +44,7 @@ public class Utilidades {
             }
         }while(bandera);
         
+        leer.nextLine();
         return numIngresado; 
     }
     
@@ -65,7 +66,32 @@ public class Utilidades {
 
         }while(bandera);
 
+        leer.nextLine();
         return numIngresado;
     }
+    
+    public static Integer leerInteger(Scanner leer){
+       boolean bandera1;
+       Integer dato1 =0;
+       String dato;
+       do{
+           bandera1 = false;
+            
+            try{
+                dato = leer.nextLine();
+                if(dato == null || dato.isBlank()){
+                    return -1;
+                }
+               dato1 = Integer.valueOf(dato);
+            }catch(NumberFormatException ex){
+                System.out.println("Ingresa un numero: ");
+                bandera1 = true;
+            }
+           
+       }while(bandera1);
+       
+       return dato1;
+   }
+    
     
 }
