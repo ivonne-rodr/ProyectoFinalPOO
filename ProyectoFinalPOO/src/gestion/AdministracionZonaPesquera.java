@@ -83,7 +83,7 @@ public class AdministracionZonaPesquera {
         do{
         System.out.println("Ingrese latitud (90° - -90°) utilice unicamente "
                 + "números: ");
-        Double latitud = Utilidades.validaicionIntTry(leer);
+        Double latitud = Utilidades.validacionDoubleTry(leer);
         Utilidades.leer.nextLine();
             if( ( latitud > 90 ) ||( latitud < -90 )){
                 System.out.println("Error. Valor invalido intente de nuevo");
@@ -121,7 +121,7 @@ public class AdministracionZonaPesquera {
                 + "un salto de linea para terminar): ");
         String especimen;
         do{
-        System.out.println(contador++ + ".-" );
+        System.out.print(contador++ + ".-\n" );
         especimen = Utilidades.leer.nextLine();
         if( !especimen.isBlank() ){
         especies.add(new Especie(especimen));
