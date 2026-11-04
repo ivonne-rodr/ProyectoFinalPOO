@@ -15,11 +15,12 @@ import java.util.Scanner;
  * @author jimiv
  */
 public class Utilidades {
+    
     public static Scanner leer;
     public static SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
 
     public static void utilidades(){
-    try{
+        try{
             System.setOut(new PrintStream(System.out, true, "UTF-8"));
             //para poder poner  acentos
         }catch (UnsupportedEncodingException ex){}
@@ -27,46 +28,44 @@ public class Utilidades {
         leer =new Scanner(System.in, "UTF-8");
     }
     
-    
-    //sirve para validar la entrada de numeros
+    //sirve para verificar que lo que ingrese sea exclusivamente numeros
     public static Integer validaicionIntTry(Scanner leer){
         boolean bandera;
         Integer numIngresado = 0;
         do{
             bandera = false;
-            
-       try{
-           numIngresado =  leer.nextInt();
-       }catch(InputMismatchException ex){
-           System.out.println("Ingresa solamente numeros...");
-           bandera = true;
-           leer.nextLine();
-       }
-         
+            try{
+                numIngresado =  leer.nextInt();
+            }catch(InputMismatchException ex){
+                
+                System.out.println("Ingresa solamente numeros...");
+                bandera = true;
+                leer.nextLine();
+            }
         }while(bandera);
         
-        return numIngresado;
-      
+        return numIngresado; 
     }
     
     public static Double validacionDoubleTry(Scanner leer){
-    boolean bandera;
-    Double numIngresado = 0.0;
+        
+        boolean bandera;
+        Double numIngresado = 0.0;
 
-    do{
-        bandera = false;
+        do{
+            bandera = false;
+            try{
+                numIngresado = leer.nextDouble();
+            }catch(InputMismatchException ex){
+                
+                System.out.println("Ingresa solamente números...");
+                bandera = true;
+                leer.nextLine();
+            }
 
-        try{
-            numIngresado = leer.nextDouble();
-        }catch(InputMismatchException ex){
-            System.out.println("Ingresa solamente números...");
-            bandera = true;
-            leer.nextLine();
-        }
+        }while(bandera);
 
-    }while(bandera);
-
-    return numIngresado;
-}
+        return numIngresado;
+    }
     
 }

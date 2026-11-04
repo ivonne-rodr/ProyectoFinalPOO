@@ -48,7 +48,6 @@ public class AdministracionZonaPesquera {
     public boolean hayRegistros(){
         
         return zonasPesqueras != null && !zonasPesqueras.isEmpty();
-        
     }//Se cierra función hayRegistros
     
     public void mostrarRegistrosZonas(){
@@ -162,15 +161,21 @@ public class AdministracionZonaPesquera {
         
         Integer id;
         mostrarRegistrosZonas();
+        boolean bandera;
+        //aqui habia un return pero no debe terminar, debe volver a pedir no?
+        do{
+            bandera = false;
+            System.out.println("Ingrese identificador de la zona a modificar: ");
+            id = Utilidades.validaicionIntTry(leer);
+            id--;
+            
+            if( id < 0 || id >= zonasPesqueras.size() ){
+                System.out.println("Identificador no valido...");
+                System.out.println("Intenta de nuevo...");
+                bandera = true;
+            }
+        }while(bandera);
         
-        System.out.println("Ingrese identificador de la zona a modificar: ");
-        id = Utilidades.validaicionIntTry(leer);
-        id--;
-        
-        if( id < 0 || id >= zonasPesqueras.size() ){
-            System.out.println("Identificador no valido...");
-            return;
-        }
         //PORQUE NO SE VE LA INDENTACION
         ZonaPesquera editar = zonasPesqueras.get(id);
         String entrada;
