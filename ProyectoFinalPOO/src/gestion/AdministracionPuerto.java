@@ -81,6 +81,7 @@ public class AdministracionPuerto {
         System.out.println("Ingresa el nombre del puerto: ");
         String nombre;
         Integer opcion;
+        boolean band;
         
         do{
             nombre = Utilidades.leer.nextLine();
@@ -137,15 +138,27 @@ public class AdministracionPuerto {
                                          puertonuevo.getPais(),
                                          puertonuevo.getCantidadBarcos()));
         
-        System.out.println("Si un dato es incorrecto teclea 1 para editarlo"
-                + " sino, presiona cero 0");
-        
-        opcion = Utilidades.validaicionIntTry(leer);
-        if(opcion == 1){
-            edicionPuerto();
-        }else if(opcion == 0){
-            System.out.println("Registrado correctamente, saliendo...");
-        }
+        do{
+            band = false;
+            System.out.println("Si un dato es incorrecto teclea 1 para editarlo"
+                    + " sino, presiona cero 0");
+
+            opcion = Utilidades.validaicionIntTry(leer);
+
+            if(opcion != 1 && opcion !=0){
+                System.out.println("Solo puedes ingresar 1 / 0");
+                band = true;
+            }
+            
+            if(opcion == 1){
+                edicionPuerto();
+            }
+            
+            if(opcion == 0){
+                System.out.println("Registrado correctamente, saliendo...");
+            }
+            
+        }while(band);
         
     }
     

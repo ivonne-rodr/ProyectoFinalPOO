@@ -42,6 +42,12 @@ public class Utilidades {
                 bandera = true;
                 leer.nextLine();
             }
+            
+            if(numIngresado < 0 ){
+                bandera = true;
+                System.out.println("Ingresa solamente numeros [positivos]...");
+            }
+            
         }while(bandera);
         
         leer.nextLine();
@@ -62,6 +68,11 @@ public class Utilidades {
                 System.out.println("Ingresa solamente números...");
                 bandera = true;
                 leer.nextLine();
+            }
+            
+            if(numIngresado < 0 ){
+                bandera = true;
+                System.out.println("Ingresa solamente numeros [positivos]...");
             }
 
         }while(bandera);
@@ -92,6 +103,8 @@ public class Utilidades {
        
        return dato1;
    }
+    
+
     
     
 }
