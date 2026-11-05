@@ -4,6 +4,7 @@
  */
 package clases;
 
+import java.time.LocalDateTime;
 import java.util.Date;
 
 /**
@@ -12,8 +13,7 @@ import java.util.Date;
  */
 public class Transaccion {
     private String claveTransaccion;
-    private Date fecha;
-    private String hora;
+    private LocalDateTime fecha;
     private String tipoTransaccion;
     private Float cantidadElementosCarga;
     private Float cantidadElementosDescarga;
@@ -22,12 +22,11 @@ public class Transaccion {
         
     }
 
-    public Transaccion( Date fecha, String hora, String tipoTransaccion,
+    public Transaccion( LocalDateTime fecha, String tipoTransaccion,
             Float cantidadElementosCarga, Float cantidadElementosDescarga) {
         this.claveTransaccion = GeneradorCodigo.generarClaveTransaccion();
         //El sistema generará la claveTransacción automaticamente
         this.fecha = fecha;
-        this.hora = hora;
         this.tipoTransaccion = tipoTransaccion;
         this.cantidadElementosCarga = cantidadElementosCarga;
         this.cantidadElementosDescarga = cantidadElementosDescarga;
@@ -37,20 +36,12 @@ public class Transaccion {
         return claveTransaccion;
     }
 
-    public Date getFecha() {
+    public LocalDateTime getFecha() {
         return fecha;
     }
 
-    public void setFecha(Date fecha) {
+    public void setFecha(LocalDateTime fecha) {
         this.fecha = fecha;
-    }
-
-    public String getHora() {
-        return hora;
-    }
-
-    public void setHora(String hora) {
-        this.hora = hora;
     }
 
     public String getTipoTransaccion() {
