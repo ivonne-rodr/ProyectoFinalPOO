@@ -81,7 +81,11 @@ public class AdministracionZonaPesquera {
     
     public void registrarZona(){
         
-        
+        if(Utilidades.abortarFuncion(leer)){
+            System.out.println("Saliendo...");
+            return;        
+        }
+           
         ArrayList<Especie> especies = new ArrayList();
         boolean bandLatitud = false;
         boolean bandLongitud = false;
@@ -156,6 +160,11 @@ public class AdministracionZonaPesquera {
             return;
         }
         
+           if(Utilidades.abortarFuncion(leer)){
+            System.out.println("Saliendo...");
+            return;        
+        }
+           
         Integer id;
         mostrarRegistrosZonas();
         boolean bandera;
@@ -268,6 +277,11 @@ public class AdministracionZonaPesquera {
             return;
         }
         
+           if(Utilidades.abortarFuncion(leer)){
+            System.out.println("Saliendo...");
+            return;        
+        }
+        
         String idAbuscar;
         ZonaPesquera imprimible;
         boolean bandera;
@@ -330,15 +344,17 @@ public class AdministracionZonaPesquera {
             return;
         }
         
+        if(Utilidades.abortarFuncion(leer)){
+            System.out.println("Saliendo...");
+            return;        
+        }
+        
         Integer id = 0;
         mostrarRegistrosZonas();
      
         boolean bandera;
         do{
-            if(Utilidades.abortarFuncion(leer)){
-                bandera = true;
-            }else{
-                bandera = true;
+                bandera = false;
                 System.out.println("Ingrese identificador de la zona a eliminar: ");
                 id = Utilidades.validaicionIntTry(leer);
                 id--;
@@ -346,11 +362,11 @@ public class AdministracionZonaPesquera {
                 if( id < 0 || id >= zonasPesqueras.size() ){
                     System.out.println("Identificador no valido...");
                     System.out.println("Intente de nuevo...");
-                    bandera = false;
+                    bandera = true;
                 }
-            }
             
-        }while(!bandera);
+            
+        }while(bandera);
         
         ZonaPesquera aeliminar = zonasPesqueras.get(id);
         zonasPesqueras.remove(aeliminar);

@@ -118,7 +118,7 @@ public class Utilidades {
                 }
                dato1 = Double.valueOf(dato);
             }catch(NumberFormatException ex){
-                System.out.println("Ingresa un numero: ");
+                System.out.println("Ingresa un numero...");
                 bandera1 = true;
             }
            

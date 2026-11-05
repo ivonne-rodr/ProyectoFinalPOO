@@ -77,6 +77,11 @@ public class AdministracionPuerto {
     
     public void registrarPuerto(){
         
+        if(Utilidades.abortarFuncion(leer)){
+            System.out.println("Saliendo...");
+            return;        
+        }
+        
         //Ingreso de los datos del puerto
         System.out.println("Ingresa el nombre del puerto: ");
         String nombre;
@@ -164,6 +169,11 @@ public class AdministracionPuerto {
     
     public void edicionPuerto(){
         
+        if(Utilidades.abortarFuncion(leer)){
+            System.out.println("Saliendo...");
+            return;        
+        }
+        
         if(!hayPuertos()){
             System.out.println("No hay puertos registrados...");
             return;
@@ -225,6 +235,12 @@ public class AdministracionPuerto {
     }
     
     public void eliminarPuerto(){
+        
+        if(Utilidades.abortarFuncion(leer)){
+            System.out.println("Saliendo...");
+            return;        
+        }
+        
          if( !hayPuertos() ){
             System.out.println("No hay puertos registrados...");
             return;
@@ -255,6 +271,12 @@ public class AdministracionPuerto {
     }
     
     public void consultarPuerto(){
+        
+        if(Utilidades.abortarFuncion(leer)){
+            System.out.println("Saliendo...");
+            return;        
+        }
+        
         if( !hayPuertos() ){
             System.out.println("No hay puertos registrados...");
             return;
