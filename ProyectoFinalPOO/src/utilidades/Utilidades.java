@@ -104,6 +104,29 @@ public class Utilidades {
        return dato1;
    }
     
+    public static Double leerDouble(Scanner leer){
+       boolean bandera1;
+       Double dato1 = 0.0;
+       String dato;
+       do{
+           bandera1 = false;
+            
+            try{
+                dato = leer.nextLine();
+                if(dato == null || dato.isBlank()){
+                    return -1.0;
+                }
+               dato1 = Double.valueOf(dato);
+            }catch(NumberFormatException ex){
+                System.out.println("Ingresa un numero: ");
+                bandera1 = true;
+            }
+           
+       }while(bandera1);
+       
+       return dato1;
+   }
+    
 
     
     

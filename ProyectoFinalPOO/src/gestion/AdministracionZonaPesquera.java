@@ -176,39 +176,56 @@ public class AdministracionZonaPesquera {
         //PORQUE NO SE VE LA INDENTACION
         ZonaPesquera editar = zonasPesqueras.get(id);
         String entrada;
+        boolean bandLatitud;
+        boolean bandLongitud;
         
         System.out.println("Introduce los nuevos datos de la zona pesquera: ");
         System.out.println("Si no deseas cambiar alguno de los datos, "
                 + "solo da Enter...");
+        
         System.out.println(editar.getClaveGeolocalizacion());
-        System.out.println(String.format( "Latitud: %.2f, Cambiar por "
-                + "(90 a -90): ",
-                editar.getLatitud() ));
-        entrada = Utilidades.leer.nextLine();
-         if( !entrada.isBlank() ){
-             
-            Double valor = Double.valueOf(entrada);
-            if( valor >= -90 && valor <= 90 ){
-                editar.setLatitud(valor);
-            }else{
-                System.out.println("Latitud inválida");
+        
+        do{
+            bandLatitud = false; 
+            System.out.println(String.format( "Latitud: %.2f, Cambiar por "
+                    + "(90 a -90): ",
+                    editar.getLatitud() ));
+            Double valor = Utilidades.leerDouble(leer);
+            
+            if( valor != -1.0 ){     
+                
+                    if( valor >= -90 && valor <= 90 ){
+                        editar.setLatitud(valor);
+                        bandLatitud = false;
+                    }else{
+                        System.out.println("Latitud inválida, intenta de nuevo...");
+                        bandLatitud = true;
+                    }
             }
-        }
-         
-        System.out.println(String.format( "Longitud: %.2f, Cambiar por"
+            
+        }while(bandLatitud);
+        
+        
+        
+        do{
+            bandLongitud = false;
+            System.out.println(String.format( "Longitud: %.2f, Cambiar por"
                 + " (180 a -180): ",
                 editar.getLongitud()));
-        entrada = Utilidades.leer.nextLine();
+            Double valor = Utilidades.leerDouble(leer);
         
-        if( !entrada.isBlank() ){
-            Double valor = Double.valueOf(entrada);
-            
-            if( valor >= -180 && valor <= 180 ){
-                editar.setLongitud(valor);
-            }else{
-                System.out.println("Longitud inválida");
+            if( valor != -1.0 ){
+               
+                if( valor >= -180 && valor <= 180 ){
+                    editar.setLongitud(valor);
+                    bandLongitud = false;
+                }else{
+                    System.out.println("Longitud inválida");
+                    bandLongitud = true;
+                }
             }
-        }
+            
+        }while(bandLongitud);
         
         boolean band = false;
         do{
