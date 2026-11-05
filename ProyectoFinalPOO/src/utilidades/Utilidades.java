@@ -42,6 +42,12 @@ public class Utilidades {
                 bandera = true;
                 leer.nextLine();
             }
+            
+            if(numIngresado < 0 ){
+                bandera = true;
+                System.out.println("Ingresa solamente numeros [positivos]...");
+            }
+            
         }while(bandera);
         
         leer.nextLine();
@@ -62,6 +68,11 @@ public class Utilidades {
                 System.out.println("Ingresa solamente números...");
                 bandera = true;
                 leer.nextLine();
+            }
+            
+            if(numIngresado < 0 ){
+                bandera = true;
+                System.out.println("Ingresa solamente numeros [positivos]...");
             }
 
         }while(bandera);
@@ -92,6 +103,54 @@ public class Utilidades {
        
        return dato1;
    }
+    
+    public static Double leerDouble(Scanner leer){
+       boolean bandera1;
+       Double dato1 = 0.0;
+       String dato;
+       do{
+           bandera1 = false;
+            
+            try{
+                dato = leer.nextLine();
+                if(dato == null || dato.isBlank()){
+                    return -1.0;
+                }
+               dato1 = Double.valueOf(dato);
+            }catch(NumberFormatException ex){
+                System.out.println("Ingresa un numero...");
+                bandera1 = true;
+            }
+           
+       }while(bandera1);
+       
+       return dato1;
+   }
+    
+   public static boolean abortarFuncion(Scanner leer){
+       
+       boolean band;
+       String respuesta;
+       do{
+           band = false;
+           System.out.println("Quieres salir de esta opcion? [ si / no ]");
+           respuesta = leer.nextLine();
+           
+           if(respuesta.isBlank() || (!respuesta.equalsIgnoreCase("no")  &&
+              !respuesta.equalsIgnoreCase("si"))){
+               System.out.println("Ingresa una respuesta [si/no]  porfavor...");
+               band = true;
+           }
+       }while(band);
+       
+       
+       
+       String si = "si";
+       return (respuesta.equalsIgnoreCase(si));
+       
+   }
+    
+
     
     
 }
