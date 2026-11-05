@@ -95,9 +95,8 @@ public class AdministracionZonaPesquera {
                     + "números: ");
             
             latitud = Utilidades.validacionDoubleTry(leer);
-            
-            Utilidades.leer.nextLine();
-                if( ( latitud > 90 )||( latitud < -90 )){
+          
+                if( ( latitud > 90 )||( latitud < -90 ) ){
                     System.out.println("Error. Valor invalido intente de nuevo");
                 }else{
                     bandLatitud = true;
@@ -112,19 +111,19 @@ public class AdministracionZonaPesquera {
                     + "unicamente números: ");
             longitud = Utilidades.validacionDoubleTry(leer);
             
-                if( ( longitud > 180 ) ||( longitud < -180 )){
-                    System.out.println("Error. Valor invalido intente de nuevo");
-                }else{
-                    bandLongitud = true;
-                  
-                }
+            if( ( longitud > 180 ) ||( longitud < -180 ) ){
+                System.out.println("Error. Valor invalido intente de nuevo");
+            }else{
+                bandLongitud = true;
+            }
+            
         }while( !bandLongitud );
         
         
         //lectura del radio 
-            System.out.println("Ingrese el radio de la zona en Kilometros: ");
-            Double radioKm = Utilidades.validacionDoubleTry(leer);
-  
+        System.out.println("Ingrese el radio de la zona en Kilometros: ");
+        Double radioKm = Utilidades.validacionDoubleTry(leer);
+
         Integer contador=1;
         System.out.println("Ingrese especies que habitan la zona pesquera (Deje "
                 + "un salto de linea para terminar): ");
@@ -147,6 +146,7 @@ public class AdministracionZonaPesquera {
                 zona.getClaveGeolocalizacion());
         
     }//Se cierra funcion registrarZona
+    
     
     public void edicionZona(){
         
@@ -321,6 +321,7 @@ public class AdministracionZonaPesquera {
     
     //aqui tambien si mete un id que no esté que no lo saque
     //solo que se lo vuelva a pedir porque ps no esta bien que lo saque nada mas
+    //pero también necesita que si se metió a la opcion por accidente lo regrese
     public void eliminarZona(){
         
         if( !hayRegistros() ){
@@ -329,21 +330,24 @@ public class AdministracionZonaPesquera {
             return;
         }
         
-        Integer id;
+        Integer id = 0;
         mostrarRegistrosZonas();
      
         boolean bandera;
         do{
-            
-            bandera = true;
-            System.out.println("Ingrese identificador de la zona a eliminar: ");
-            id = Utilidades.validaicionIntTry(leer);
-            id--;
-            
-            if( id < 0 || id >= zonasPesqueras.size() ){
-                System.out.println("Identificador no valido...");
-                System.out.println("Intente de nuevo...");
-                bandera = false;
+            if(Utilidades.abortarFuncion(leer)){
+                bandera = true;
+            }else{
+                bandera = true;
+                System.out.println("Ingrese identificador de la zona a eliminar: ");
+                id = Utilidades.validaicionIntTry(leer);
+                id--;
+
+                if( id < 0 || id >= zonasPesqueras.size() ){
+                    System.out.println("Identificador no valido...");
+                    System.out.println("Intente de nuevo...");
+                    bandera = false;
+                }
             }
             
         }while(!bandera);

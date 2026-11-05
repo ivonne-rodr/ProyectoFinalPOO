@@ -127,6 +127,29 @@ public class Utilidades {
        return dato1;
    }
     
+   public static boolean abortarFuncion(Scanner leer){
+       
+       boolean band;
+       String respuesta;
+       do{
+           band = false;
+           System.out.println("Quieres salir de esta opcion? [ si / no ]");
+           respuesta = leer.nextLine();
+           
+           if(respuesta.isBlank() || (!respuesta.equalsIgnoreCase("no")  &&
+              !respuesta.equalsIgnoreCase("si"))){
+               System.out.println("Ingresa una respuesta [si/no]  porfavor...");
+               band = true;
+           }
+       }while(band);
+       
+       
+       
+       String si = "si";
+       return (respuesta.equalsIgnoreCase(si));
+       
+   }
+    
 
     
     
