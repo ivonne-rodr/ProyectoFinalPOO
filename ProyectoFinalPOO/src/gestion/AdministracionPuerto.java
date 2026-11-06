@@ -165,8 +165,8 @@ public class AdministracionPuerto {
         
         do{
             band = false;
-            System.out.println("Si un dato es incorrecto teclea 1 para editarlo"
-                    + " sino, presiona cero 0");
+            System.out.println("Si un dato es incorrecto teclea si para editarlo"
+                                  + " sino, presiona no para continuar");
 
             opcion = Utilidades.leer.nextLine();
 

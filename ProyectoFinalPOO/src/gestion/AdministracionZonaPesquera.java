@@ -163,9 +163,50 @@ public class AdministracionZonaPesquera {
         ZonaPesquera zona = new ZonaPesquera(latitud, longitud, radioKm, especies);
         zonasPesqueras.add(zona);
         
-        System.out.println("Zona pesquera registrada con exito. La clave "
-                + "generada para esta zona es: " + 
-                zona.getClaveGeolocalizacion());
+        System.out.println("Tu puerto queda registrado asi: ");
+        System.out.println(String.format("""
+                                        -Clave de geolocalizacion de la zona:%s
+                                        -Latitud de la zona: %s
+                                        -longitud de la zona: %s
+                                        -Radio (Km) de la zona: %s                                         
+                                         """,
+                                        zona.getClaveGeolocalizacion(),
+                                        zona.getLatitud(),
+                                        zona.getLongitud(),
+                                        zona.getRadioKm()
+                                        ));
+            
+        System.out.println("Especies de la zona: " );
+        for(Especie e : zona.getEspecies()){
+            System.out.println(String.format("""
+                                              Nombre de especie:%s
+                                              """,
+                                              e.getNombreEspeciePez()));
+            }
+        
+        
+        String opcion;
+        boolean band;
+        do{
+            band = false;
+            System.out.println("Si un dato es incorrecto teclea si para editarlo"
+                    + " sino, presiona no para continuar");
+
+            opcion = Utilidades.leer.nextLine();
+
+            if(!opcion.equalsIgnoreCase("si") && !opcion.equalsIgnoreCase("no")){
+                System.out.println("Solo puedes ingresar si/no");
+                band = true;
+            }
+            
+            if(opcion.equalsIgnoreCase("si")){
+                edicionZona();
+            }   
+            if(opcion.equalsIgnoreCase("no")){
+                System.out.println("Registrado correctamente, saliendo...");
+            }
+            
+        }while(band);
         
     }//Se cierra funcion registrarZona
     
