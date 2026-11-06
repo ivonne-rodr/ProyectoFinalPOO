@@ -10,6 +10,8 @@ package gestion;
  */
 public class AdministrarBarco {
     
-    public void mostrarMenu()
+    public void mostrarMenu(){
+        
+    }
     
 }
