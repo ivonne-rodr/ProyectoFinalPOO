@@ -105,7 +105,7 @@ public class AdministracionPuerto {
         //Ingreso de los datos del puerto
         System.out.println("Ingresa el nombre del puerto: ");
         String nombre;
-        Integer opcion;
+        String opcion;
         boolean band;
         
         do{
@@ -168,18 +168,18 @@ public class AdministracionPuerto {
             System.out.println("Si un dato es incorrecto teclea 1 para editarlo"
                     + " sino, presiona cero 0");
 
-            opcion = Utilidades.validaicionIntTry(leer);
+            opcion = Utilidades.leer.nextLine();
 
-            if(opcion != 1 && opcion !=0){
-                System.out.println("Solo puedes ingresar 1 / 0");
+            if(!opcion.equalsIgnoreCase("si") && !opcion.equalsIgnoreCase("no")){
+                System.out.println("Solo puedes ingresar si/no");
                 band = true;
             }
             
-            if(opcion == 1){
+            if(opcion.equalsIgnoreCase("si")){
                 edicionPuerto();
             }
             
-            if(opcion == 0){
+            if(opcion.equalsIgnoreCase("no")){
                 System.out.println("Registrado correctamente, saliendo...");
             }
             
