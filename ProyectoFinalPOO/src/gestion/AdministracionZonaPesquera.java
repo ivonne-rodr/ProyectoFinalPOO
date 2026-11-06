@@ -134,7 +134,7 @@ public class AdministracionZonaPesquera {
         String especimen;
         
         do{
-            System.out.print(contador++ + ".-\n" );
+            System.out.print(contador++ + ".-" );
             especimen = Utilidades.leer.nextLine();
             if( !especimen.isBlank() ){
                 especies.add(new Especie(especimen));

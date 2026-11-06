@@ -54,4 +54,8 @@ public class ProyectoFinalPOO {
                                         20.- Salir
                                         > """));
     }
+    
+    public static void menuAdministrativo(){
+        
+    }
 }
