@@ -6,7 +6,9 @@ package utilidades;
 
 import java.io.PrintStream;
 import java.io.UnsupportedEncodingException;
+import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
@@ -148,6 +150,29 @@ public class Utilidades {
        String si = "si";
        return (respuesta.equalsIgnoreCase(si));
        
+   }
+   
+   public static Date verificarConvertirFecha(){
+       boolean band; 
+       Date fecha;
+       String fechastring;
+       do{
+           band = false;
+          fecha = null;
+          fechastring = leer.nextLine();
+        if(!fechastring.isBlank() && !fechastring.isEmpty()){
+            try{
+                fecha = sdf.parse(fechastring);   
+            }catch(ParseException ex){
+                System.out.println("Ingresa una fecha valida (MM/DD/AA)");
+                band = true;
+            }
+        }else{
+            System.out.println("Ingresa algo, no puede quedar en blanco");
+            band = true;
+        }
+       }while(band);
+            return fecha;
    }
     
 
