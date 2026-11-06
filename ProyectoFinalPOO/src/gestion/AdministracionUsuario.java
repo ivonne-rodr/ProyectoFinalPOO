@@ -209,7 +209,7 @@ public class AdministracionUsuario {
             }
             
             if(opcion == 0){
-                System.out.println("Registrado correctamente, saliendo...");
+                System.out.println("Ingresando...");
             }
             
         }while(band);   
