@@ -43,6 +43,26 @@ public class AdministracionPuerto {
             }while(opcion!=5);
     }
     
+    public void mostrarMenuGeneral(){
+            Integer opcion;
+            do{
+                String menu = """
+                              ---- Administración del Puerto ---
+                              1.- Consultar Puerto
+                              2.- Salir 
+                              > """;
+
+                    System.out.println(menu);
+                    opcion = Utilidades.validaicionIntTry(leer);
+
+                    switch(opcion){
+                        case 1 -> consultarPuerto();
+                        case 2 -> System.out.println("Saliendo...");
+                        default -> System.out.println("Error. opción elegida erronea.");
+                    }
+            }while(opcion!=5);
+    }
+    
     //Funciones auxiliares
     public boolean hayPuertos(){
         

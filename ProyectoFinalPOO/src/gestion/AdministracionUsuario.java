@@ -16,13 +16,12 @@ import static utilidades.Utilidades.leer;
 public class AdministracionUsuario {
     private ArrayList<Usuario> usuarios = new ArrayList();
     
-    public void mostrarMenuPrincipal(){
+    public void mostrarMenuGeneral(){
             Integer opcion;
             do{
                 String menu = """
                               ---- Administración de Usuarios ---
-                              1.- Registrar Usuario
-                              2.- Iniciar Sesión
+                              1.- Consultar usuario
                               3.- Salir 
                               > """;
 
@@ -30,9 +29,8 @@ public class AdministracionUsuario {
                     opcion = Utilidades.validaicionIntTry(leer);
 
                     switch(opcion){
-                        case 1 -> registrarUsuario();
-                        case 2 -> iniciarSesion();
-                        case 3 -> System.out.println("Saliendo...");
+                        case 1 -> consultarUsuario();
+                        case 2 -> System.out.println("Saliendo...");
                         default -> System.out.println("Error. opción elegida "
                                 + "erronea.");
                     }

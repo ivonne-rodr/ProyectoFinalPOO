@@ -56,7 +56,20 @@ public class ProyectoFinalPOO {
                     }
                     }while(opcion!=20);
                     }else if("GENERAL".equals(tipoUsuario)){
-                            //menuGeneral();
+                            do{
+                                menuGeneral();
+                                opcion = Utilidades.validaicionIntTry(leer);
+                                switch(opcion){
+                                    case 1 -> adminUsuario.mostrarMenuGeneral();
+                                    case 2 -> adminPuerto.mostrarMenuGeneral();
+                                    case 3 -> adminZona.mostrarMenuGeneral();
+                                    //case 4 ->
+                                    default -> System.out.println("Error."
+                                            + "opción erronea");
+                                    case 5 -> System.out.println("Hasta luego, "
+                                            + "saliendo del programa...");
+                                }
+                            }while(opcion != 5);
                         }
                 }
                 case 3 -> System.out.println("Hasta luego, saliendo del "
@@ -95,6 +108,15 @@ public class ProyectoFinalPOO {
                                         > """));
     }
     
+    public static void menuGeneral(){
+        System.out.println("""
+                                         1.- Administrar Usuarios
+                                         2.- Administrar Puerto
+                                         3.- Administrar Zonas Pesqueras
+                                         4.- Administrar barcos
+                                         5.- salir
+                                         > """);
+    }
     
     
     public static void mostrarMenuPrincipal(){

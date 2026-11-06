@@ -44,7 +44,25 @@ public class AdministracionZonaPesquera {
     }while(opcion!=5);
     }// Se cierra función mostrarMenú
     
-   
+   public void mostrarMenuGeneral(){
+        Integer opcion;
+        do{
+        String menu = """
+                      ---- Administración de la Zona Pesquera ---
+                      1.- Consultar Zona Pesquera
+                      2.- Salir 
+                      > """;
+        
+            System.out.println(menu);
+            opcion = Utilidades.validaicionIntTry(leer);
+            
+            switch(opcion){
+                case 1 -> consultarZona();
+                case 2 -> System.out.println("Saliendo...");
+                default -> System.out.println("Error. opción elegida erronea.");
+            }
+    }while(opcion!=5);
+    }// Se cierra función mostrarMenú
     
     public boolean hayRegistros(){
         
