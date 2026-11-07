@@ -25,12 +25,131 @@ public class AdministracionBarco {
    public final ArrayList <BarcoPasajero> barcosPasajeros = new ArrayList();
 
    
-   public static void menuTipoBarco(){
+   
+   public void mostrarMenuGeneral(){
+       Integer opcion;
+       do{
+           System.out.println("""
+                              1.-Mostrar todos los Barcos
+                              2.-Consultar un barco en especifico
+                              4.-salir
+                              """);
+           opcion = Utilidades.leerInteger(leer);
+           
+           switch(opcion){
+               case 1 -> mostrarBarcos();
+               case 2 -> consultarBarco();
+               case 4 ->System.out.println("Saliendo...");
+               default -> System.out.println("Opcion incorrecta...");
+           }
+           
+       }while(opcion!=4);
+   }
+   
+   public  void menuTipoBarco(){
+       
+       
+       Integer opc;
+       do{
+           
        System.out.println("""
                           1.-Barco Pesca
                           2.-Barco Carga
                           3.-Barco Pasajeros
+                          4.-Salir
                           """);
+       
+       System.out.println("Ingresa tu opcion: ");
+       opc = Utilidades.leerInteger(leer);
+       
+       switch(opc){
+           case 1-> menuPesca();
+           case 2-> menuCarga();
+           case 3->menuPasajeros();
+           case 4->System.out.println("Saliendo...");
+           default -> System.out.println("Opcion incorrecta...");
+       }
+       }while(opc!=4);
+   }
+   
+   public void menuPesca(){
+       Integer opc;
+       Integer opcionTipoBarco = 1;
+       do{
+       System.out.println("""
+                          1.-Registrar barco;
+                          2.-Editar Barco
+                          3.-Consultar Barco
+                          4.-Eliminar Barco
+                          5.-Salir
+                          """);
+       
+       System.out.println("Ingresa tu opcion: ");
+       opc = Utilidades.leerInteger(leer);
+       
+       switch(opc){
+           case 1 -> registrarBarcos(opcionTipoBarco);
+           case 2 -> edicionBarco();
+           case 3 -> consultarBarco();
+           case 4 -> eliminarBarco();
+           case 5->System.out.println("Saliendo....");
+           default-> System.out.println("Opcion incorrecta...");
+       }
+        }while(opc!=5);
+   }
+   
+   
+   public void menuCarga(){
+       Integer opc;
+       Integer opcionTipoBarco = 2;
+       do{
+       System.out.println("""
+                          1.-Registrar barco;
+                          2.-Editar Barco
+                          3.-Consultar Barco
+                          4.-Eliminar Barco
+                          5.-Salir
+                          """);
+       
+       System.out.println("Ingresa tu opcion: ");
+       opc = Utilidades.leerInteger(leer);
+       
+       switch(opc){
+           case 1 -> registrarBarcos(opcionTipoBarco);
+           case 2 -> edicionBarco();
+           case 3 -> consultarBarco();
+           case 4 -> eliminarBarco();
+           case 5->System.out.println("Saliendo....");
+           default-> System.out.println("Opcion incorrecta...");
+       }
+        }while(opc!=5);
+   }
+   
+   public void menuPasajeros(){
+       Integer opc;
+       Integer opcionTipoBarco = 3;
+       do{
+       System.out.println("""
+                          1.-Registrar barco;
+                          2.-Editar Barco
+                          3.-Consultar Barco
+                          4.-Eliminar Barco
+                          5.-Salir
+                          """);
+       
+       System.out.println("Ingresa tu opcion: ");
+       opc = Utilidades.leerInteger(leer);
+       
+       switch(opc){
+           case 1 -> registrarBarcos(opcionTipoBarco);
+           case 2 -> edicionBarco();
+           case 3 -> consultarBarco();
+           case 4 -> eliminarBarco();
+           case 5->System.out.println("Saliendo....");
+           default-> System.out.println("Opcion incorrecta...");
+       }
+        }while(opc!=5);
+       
    }
    
    public void mostrarBarcos(){

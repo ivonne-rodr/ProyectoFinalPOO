@@ -4,6 +4,7 @@
  */
 package proyectofinalpoo;
 
+import gestion.AdministracionBarco;
 import gestion.AdministracionPuerto;
 import gestion.AdministracionUsuario;
 import gestion.AdministracionZonaPesquera;
@@ -25,6 +26,7 @@ public class ProyectoFinalPOO {
         AdministracionZonaPesquera adminZona = new AdministracionZonaPesquera();
         AdministracionPuerto adminPuerto = new AdministracionPuerto();
         AdministracionUsuario adminUsuario = new AdministracionUsuario();
+        AdministracionBarco adminBarco = new AdministracionBarco();
 
         Utilidades.utilidades();
         
@@ -48,7 +50,7 @@ public class ProyectoFinalPOO {
                             case 1 -> adminUsuario.menuUsuarioAdministrativo();
                             case 2 -> adminPuerto.mostrarMenu();
                             case 3 -> adminZona.mostrarMenu();
-                            //case 4 ->
+                            case 4 ->adminBarco.menuTipoBarco();
                             default -> System.out.println("Error. "
                                    + "opción erronea...");
                             case 20 ->System.out.println("Hasta luego, "
@@ -63,6 +65,7 @@ public class ProyectoFinalPOO {
                                     case 1 -> adminUsuario.mostrarMenuGeneral();
                                     case 2 -> adminPuerto.mostrarMenuGeneral();
                                     case 3 -> adminZona.mostrarMenuGeneral();
+                                    case 4 -> adminBarco.mostrarMenuGeneral();
                                     //case 4 ->
                                     default -> System.out.println("Error."
                                             + "opción erronea");
@@ -100,9 +103,7 @@ public class ProyectoFinalPOO {
                                         1.- Administrar Usuarios
                                         2.- Administrar Puerto
                                         3.- Administrar Zonas Pesqueras
-                                        4.- Administrar Barco de pesca
-                                        5.- Administrar Barco de pasajeros
-                                        6.- Administrar Barco de carga
+                                        4.- Administrar Barcos
                                         
                                         20.- Salir
                                         > """));
