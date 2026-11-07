@@ -8,7 +8,6 @@ import clases.Barco;
 import clases.BarcoCarga;
 import clases.BarcoPasajero;
 import clases.BarcoPesca;
-import clases.Especie;
 import java.util.ArrayList;
 import java.util.Date;
 import utilidades.Utilidades;
@@ -114,8 +113,8 @@ public class AdministracionBarco {
             
             case 2 ->{
                 
-                BarcoCarga barcoCarga = new BarcoCarga(bandera, nombre, peso, botadura);
-                barcoCarga.registrarAtributosUnicos();
+               BarcoCarga barcoCarga = new BarcoCarga(bandera, nombre, peso, botadura);
+               barcoCarga.registrarAtributosUnicos();
                System.out.println("Así quedó registrado tu barco: ");
                System.out.println(String.format("""
                                                  
@@ -142,19 +141,10 @@ public class AdministracionBarco {
             }
             
             case 3 ->{
-                Integer cantidadPasajeros;
-                Integer numeroPisos;
-                String tipoViaje;
-                
-                System.out.println("Ingrese la cantidad de Pasajeros: ");
-                cantidadPasajeros = Utilidades.leerInteger(leer);
-                System.out.println("Ingrese la cantidad de pisos: ");
-                numeroPisos = Utilidades.leerInteger(leer);
-                System.out.println("Ingresa el tipo de viaje: ");
-                tipoViaje = Utilidades.leer.nextLine();
-                
+ 
             BarcoPasajero barcoPasajero = new BarcoPasajero(bandera,nombre,peso,
-                           botadura, cantidadPasajeros, numeroPisos,tipoViaje);
+                           botadura);
+            barcoPasajero.registrarAtributosUnicos();
             
             System.out.println("Así quedó registrado tu barco: ");
                 System.out.println(String.format("""
@@ -215,7 +205,7 @@ public class AdministracionBarco {
         Barco editable = barcos.get(id);
         String valor;
         Double valor1;
-        System.out.println("Introduce los nuevos datos de la zona pesquera: ");
+        System.out.println("Introduce los nuevos datos del barco: ");
         System.out.println("Si no deseas cambiar alguno de los datos, "
                 + "solo da Enter...");
         
@@ -239,12 +229,100 @@ public class AdministracionBarco {
             editable.setPeso(Double.NaN);
         }
         
+        editable.editarAtributosUnicos();
+
+    }
+ 
+    public void eliminarBarco(){
+        
+        if(!Utilidades.abortarFuncion(leer)){
+            System.out.println("Saliendo...");
+            return;
+        }
+        
+        if(barcos.isEmpty()){
+            System.out.println("No hay barcos registrados...");
+            return;
+        }
+        Integer id;
+        mostrarBarcos();
+        
+        boolean bandera;
+        do{
+                bandera = false;
+                System.out.println("Ingrese identificador de la zona a eliminar: ");
+                id = Utilidades.validaicionIntTry(leer);
+                id--;
+
+                if( id < 0 || id >= barcos.size() ){
+                    System.out.println("Identificador no valido...");
+                    System.out.println("Intente de nuevo...");
+                    bandera = true;
+                }
+            
+            
+        }while(bandera);
+        
+        Barco aeliminar = barcos.get(id);
+        barcos.remove(aeliminar);
+        System.out.println("Elemento eliminado de manera correcta...");
+            
+    }
+   
+    public void consultarBarco(){
+        
+        if(Utilidades.abortarFuncion(leer)){
+            System.out.println("Saliendo...");
+            return;
+        }
+        
+        if(barcos.isEmpty()){
+            System.out.println("No hay barcos regitrados...");
+            return;
+        }
+        
+        boolean band;
+        String matricula;
+        Barco imprimible;
+        do{
+            band = false;
+            imprimible = null;
+            System.out.println("Ingresa la matricula a buscar: ");
+            matricula = Utilidades.leer.nextLine();
+            
+            for(Barco b : barcos ){
+                if(b.getMatricula().equalsIgnoreCase(matricula)){
+                    imprimible = b;
+                    break;
+                }
+            }
+            
+            if(imprimible == null){
+                System.out.println("La matricula no se encuentra"
+                        + " ingresala de nuevo ...");
+                band = true;
+            }
+        }while(band);
+        
+        System.out.println(String.format("""
+                                                 
+                            Matricula del Barco: %s
+                            Bandera del Barco: %s
+                            Nombre del barco: %s
+                            Peso del Barco: %.2f 
+                            Botadura del Barco: %tD
+                            """,
+                            imprimible.getMatricula(),
+                            imprimible.getBandera(),
+                            imprimible.getNombre(),
+                            imprimible.getPeso(),
+                            imprimible.getBotadura()));
+        
+        imprimible.mostrarAtributosUnicos();
         
         
         
     }
- 
-   
    
    
    
