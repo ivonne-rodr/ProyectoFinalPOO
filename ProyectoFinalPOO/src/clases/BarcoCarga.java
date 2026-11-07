@@ -1,8 +1,10 @@
-/*
+ /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package clases;
+
+import java.util.Date;
 
 /**
  *
@@ -14,6 +16,14 @@ public class BarcoCarga extends Barco {
     public BarcoCarga(){
         
     }
+
+    public BarcoCarga(String bandera,String nombre, Double peso, Date botadura,
+            Integer cantidadContenedores) {
+        super(bandera, nombre, peso, botadura);
+        this.cantidadContenedores = cantidadContenedores;
+    }
+    
+    
     
     public BarcoCarga(Integer cantidadContenedores){
         this.cantidadContenedores = cantidadContenedores;

@@ -4,6 +4,8 @@
  */
 package clases;
 
+import java.util.Date;
+
 /**
  *
  * @author jimiv
@@ -15,12 +17,17 @@ public class BarcoPasajero extends Barco {
     
     public BarcoPasajero(){
     }
-    
-    public BarcoPasajero(Integer cantidadPasajeros, Integer numeroPisos, String tipoViaje){
+
+    public BarcoPasajero(String bandera, String nombre, Double peso, 
+            Date botadura,Integer cantidadPasajeros, Integer numeroPisos, 
+            String tipoViaje    ) {
+        super(bandera, nombre, peso, botadura);
         this.cantidadPasajeros = cantidadPasajeros;
         this.numeroPisos = numeroPisos;
         this.tipoViaje = tipoViaje;
     }
+    
+ 
 
     public Integer getCantidadPasajeros() {
         return cantidadPasajeros;

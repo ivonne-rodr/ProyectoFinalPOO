@@ -14,14 +14,14 @@ public abstract class Barco {
     private String matricula;
     private String bandera;
     private String nombre;
-    private Float peso;
+    private Double peso;
     private Date botadura;
     
     public Barco(){
         
     }
     
-    public Barco(String bandera, String nombre, Float peso, Date botadura){
+    public Barco(String bandera, String nombre, Double peso, Date botadura){
         this.matricula = GeneradorCodigo.generarMatriculaBarco();
         //La matricula se generara automaticamente
         this.bandera = bandera;
@@ -51,11 +51,11 @@ public abstract class Barco {
         this.nombre = nombre;
     }
 
-    public Float getPeso() {
+    public Double getPeso() {
         return peso;
     }
 
-    public void setPeso(Float peso) {
+    public void setPeso(Double peso) {
         this.peso = peso;
     }
 
