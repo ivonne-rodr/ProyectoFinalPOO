@@ -163,27 +163,13 @@ public class AdministracionPuerto {
                                          puertonuevo.getPais(),
                                          puertonuevo.getCantidadBarcos()));
         
-        do{
-            band = false;
-            System.out.println("Si un dato es incorrecto teclea si para editarlo"
-                                  + " sino, presiona no para continuar");
+        if(Utilidades.editarDatos()){
+            edicionPuerto();
+        }
 
-            opcion = Utilidades.leer.nextLine();
-
-            if(!opcion.equalsIgnoreCase("si") && !opcion.equalsIgnoreCase("no")){
-                System.out.println("Solo puedes ingresar si/no");
-                band = true;
-            }
+        System.out.println("El puerto se registro correctamente...");
             
-            if(opcion.equalsIgnoreCase("si")){
-                edicionPuerto();
-            }
-            
-            if(opcion.equalsIgnoreCase("no")){
-                System.out.println("Registrado correctamente, saliendo...");
-            }
-            
-        }while(band);
+    
         
     }
     

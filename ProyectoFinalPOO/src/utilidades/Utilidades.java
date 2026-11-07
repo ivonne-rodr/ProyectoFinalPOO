@@ -175,6 +175,36 @@ public class Utilidades {
             return fecha;
    }
     
+   public static boolean editarDatos(){
+        boolean band;
+        
+                String opcion;
+                do{
+                 band = false;
+                System.out.println("Si un dato es incorrecto teclea si para editarlo"
+                                      + " sino, presiona no para continuar");
+
+                opcion = leer.nextLine();
+
+                if(!opcion.equalsIgnoreCase("si") && !opcion.equalsIgnoreCase("no")){
+                    System.out.println("Solo puedes ingresar si/no");
+                    band = true;
+                }
+
+                if(opcion.equalsIgnoreCase("si")){
+                    return true;
+                }
+
+                if(opcion.equalsIgnoreCase("no")){
+                    System.out.println("Registrado correctamente, saliendo...");
+                    return false;
+                }
+
+            }while(band);
+                
+                
+    return false;
+   }
 
     
     

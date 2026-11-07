@@ -9,7 +9,6 @@ import clases.BarcoCarga;
 import clases.BarcoPasajero;
 import clases.BarcoPesca;
 import clases.Especie;
-import java.text.ParseException;
 import java.util.ArrayList;
 import java.util.Date;
 import utilidades.Utilidades;
@@ -26,6 +25,7 @@ public class AdministracionBarco {
    public final ArrayList <BarcoCarga> barcosCarga = new ArrayList();
    public final ArrayList <BarcoPasajero> barcosPasajeros = new ArrayList();
 
+   
    public static void menuTipoBarco(){
        System.out.println("""
                           1.-Barco Pesca
@@ -34,16 +34,36 @@ public class AdministracionBarco {
                           """);
    }
    
+   public void mostrarBarcos(){
+       
+       Integer identificador = 1;
+        for(Barco b : barcos){
+                System.out.println(String.format("""
+                                                 
+                            %d.- Matricula del Barco: %s
+                            Bandera del Barco: %s
+                            Nombre del barco: %s
+                            Peso del Barco: %.2f 
+                            Botadura del Barco: %tD
+                            """,
+                            identificador,
+                            b.getMatricula(),
+                            b.getBandera(),
+                            b.getNombre(),
+                            b.getPeso(),
+                            b.getBotadura()));
+
+        }
+   }
    
+   
+   //recibe la opcion que se lee en ProyectoFinalPOO
     public  void registrarBarcos(Integer opc){
 
         if(Utilidades.abortarFuncion(leer)){
             System.out.println("Saliendo...");
             return;
         }
-        
-        
-        
         
         System.out.println("Ingresa la bandera del barco (Pais): ");
             String bandera = Utilidades.leer.nextLine();
@@ -82,10 +102,42 @@ public class AdministracionBarco {
                      }
                  }while( !especimen.isBlank() );
 
-                Barco barcoPesca = new BarcoPesca(bandera, nombre, peso, botadura,
+                BarcoPesca barcoPesca = new BarcoPesca(bandera, nombre, peso, botadura,
                         cantidadToneladas, especies);
-
+                
+                System.out.println("Así quedó registrado tu barco: ");
+                System.out.println(String.format("""
+                                                 
+                            - Matricula del Barco: %s
+                            Bandera del Barco: %s
+                            Nombre del barco: %s
+                            Peso del Barco: %.2f 
+                            Botadura del Barco: %tD
+                            Cantidad de Toneladas: %s
+                            """,
+                            barcoPesca.getMatricula(),
+                            barcoPesca.getBandera(),
+                            barcoPesca.getNombre(),
+                            barcoPesca.getPeso(),
+                            barcoPesca.getBotadura(),
+                            barcoPesca.getCantidadToneladas()));
+                
+                System.out.println("Especies de la zona: " );
+                for(Especie e : barcoPesca.getEspecies()){
+                    System.out.println(String.format("""
+                                                      Nombre de especie:%s
+                                                      """,
+                                                      e.getNombreEspeciePez()));
+                    }
+            
+                
+            if(Utilidades.editarDatos()){
+                edicionBarco();
+            }
+            
                 barcos.add(barcoPesca);
+                barcosPesca.add(barcoPesca);
+                System.out.println("El barco fue registrado correctamente.");
             }
             
             case 2 ->{
@@ -94,10 +146,34 @@ public class AdministracionBarco {
                         + "del barco: ");
                 cantidadContenedores = Utilidades.leerInteger(leer);
                 
-                Barco barcoCarga = new BarcoCarga(bandera, nombre, peso, botadura,
+                BarcoCarga barcoCarga = new BarcoCarga(bandera, nombre, peso, botadura,
                                        cantidadContenedores);
                 
+                
+               System.out.println("Así quedó registrado tu barco: ");
+                System.out.println(String.format("""
+                                                 
+                            - Matricula del Barco: %s
+                            Bandera del Barco: %s
+                            Nombre del barco: %s
+                            Peso del Barco: %.2f 
+                            Botadura del Barco: %tD
+                            Cantidad de contenedores: %s
+                            """,
+                            barcoCarga.getMatricula(),
+                            barcoCarga.getBandera(),
+                            barcoCarga.getNombre(),
+                            barcoCarga.getPeso(),
+                            barcoCarga.getBotadura(),
+                            barcoCarga.getCantidadContenedores()));
+                
+                if(Utilidades.editarDatos()){
+                   edicionBarco();
+                }
+                
                 barcos.add(barcoCarga);
+                barcosCarga.add(barcoCarga);
+                System.out.println("El barco fue registrado correctamente.");
             }
             
             case 3 ->{
@@ -112,31 +188,56 @@ public class AdministracionBarco {
                 System.out.println("Ingresa el tipo de viaje: ");
                 tipoViaje = Utilidades.leer.nextLine();
                 
-            Barco barcoPasajero = new BarcoPasajero(bandera,nombre,peso,
+            BarcoPasajero barcoPasajero = new BarcoPasajero(bandera,nombre,peso,
                            botadura, cantidadPasajeros, numeroPisos,tipoViaje);
+            
+            System.out.println("Así quedó registrado tu barco: ");
+                System.out.println(String.format("""
+                                                 
+                            - Matricula del Barco: %s
+                            Bandera del Barco: %s
+                            Nombre del barco: %s
+                            Peso del Barco: %.2f 
+                            Botadura del Barco: %tD
+                            Cantidad de Pasajeros:%S
+                            Cantidad de Pisos:%S
+                            Tipo de viaje:%s
+                            
+                            """,
+                            barcoPasajero.getMatricula(),
+                            barcoPasajero.getBandera(),
+                            barcoPasajero.getNombre(),
+                            barcoPasajero.getPeso(),
+                            barcoPasajero.getBotadura(),
+                            barcoPasajero.getCantidadPasajeros(),
+                            barcoPasajero.getNumeroPisos(),
+                            barcoPasajero.getTipoViaje()));
+                
+            if(Utilidades.editarDatos()){
+                   edicionBarco();
+            }        
+            
             barcos.add(barcoPasajero);
+            barcosPasajeros.add(barcoPasajero);
+            System.out.println("El barco fue registrado correctamente.");
             
             }
-            
-            
-            
-                
+        }
+    }
+    
+    public void edicionBarco(){
+        
+        if(Utilidades.abortarFuncion(leer)){
+            System.out.println("Saliendo...");
+            return;
         }
         
-
-
-            
-
-
-
-
-
-
-
-       
-
-
-
+        if(barcos.isEmpty()){
+            System.out.println("No hay puertos regitrados...");
+            return;
+        }
+        
+        
     }
  
    
