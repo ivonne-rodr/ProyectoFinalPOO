@@ -115,7 +115,7 @@ public class AdministracionBarco {
             case 2 ->{
                 
                 BarcoCarga barcoCarga = new BarcoCarga(bandera, nombre, peso, botadura);
-
+                barcoCarga.registrarAtributosUnicos();
                System.out.println("Así quedó registrado tu barco: ");
                System.out.println(String.format("""
                                                  
