@@ -52,6 +52,8 @@ public class AdministracionBarco {
                             b.getNombre(),
                             b.getPeso(),
                             b.getBotadura()));
+                b.mostrarAtributosUnicos();
+        
 
         }
    }
@@ -81,30 +83,8 @@ public class AdministracionBarco {
         switch(opc){
             
             case 1 ->{
-                
-                Double cantidadToneladas;
-                ArrayList<Especie> especies = new ArrayList();
-
-                System.out.println("Ingresa la cantidad de toneladas del barco: ");
-                cantidadToneladas = Utilidades.leerDouble(leer);
-
-                Integer contador=1;
-                System.out.println("Ingresa especies que habitan la zona pesquera "
-                        + "(Deje un salto de linea para terminar): ");
-                 String especimen;
-
-                 do{
-                     System.out.print(contador++ + ".-" );
-                     especimen = Utilidades.leer.nextLine();
-                     if( !especimen.isBlank() ){
-                         especies.add(new Especie(especimen));
-
-                     }
-                 }while( !especimen.isBlank() );
-
-                BarcoPesca barcoPesca = new BarcoPesca(bandera, nombre, peso, botadura,
-                        cantidadToneladas, especies);
-                
+                BarcoPesca barcoPesca = new BarcoPesca(bandera,nombre,peso,botadura);
+                barcoPesca.registrarAtributosUnicos();
                 System.out.println("Así quedó registrado tu barco: ");
                 System.out.println(String.format("""
                                                  
@@ -121,15 +101,7 @@ public class AdministracionBarco {
                             barcoPesca.getPeso(),
                             barcoPesca.getBotadura(),
                             barcoPesca.getCantidadToneladas()));
-                
-                System.out.println("Especies de la zona: " );
-                for(Especie e : barcoPesca.getEspecies()){
-                    System.out.println(String.format("""
-                                                      Nombre de especie:%s
-                                                      """,
-                                                      e.getNombreEspeciePez()));
-                    }
-            
+                barcoPesca.mostrarAtributosUnicos();    
                 
             if(Utilidades.editarDatos()){
                 edicionBarco();
@@ -141,31 +113,24 @@ public class AdministracionBarco {
             }
             
             case 2 ->{
-                Integer cantidadContenedores;
-                System.out.println("Ingresa la cantidad de contenendores "
-                        + "del barco: ");
-                cantidadContenedores = Utilidades.leerInteger(leer);
                 
-                BarcoCarga barcoCarga = new BarcoCarga(bandera, nombre, peso, botadura,
-                                       cantidadContenedores);
-                
-                
+                BarcoCarga barcoCarga = new BarcoCarga(bandera, nombre, peso, botadura);
+
                System.out.println("Así quedó registrado tu barco: ");
-                System.out.println(String.format("""
+               System.out.println(String.format("""
                                                  
                             - Matricula del Barco: %s
                             Bandera del Barco: %s
                             Nombre del barco: %s
                             Peso del Barco: %.2f 
                             Botadura del Barco: %tD
-                            Cantidad de contenedores: %s
                             """,
                             barcoCarga.getMatricula(),
                             barcoCarga.getBandera(),
                             barcoCarga.getNombre(),
                             barcoCarga.getPeso(),
-                            barcoCarga.getBotadura(),
-                            barcoCarga.getCantidadContenedores()));
+                            barcoCarga.getBotadura()));
+                barcoCarga.mostrarAtributosUnicos();
                 
                 if(Utilidades.editarDatos()){
                    edicionBarco();
@@ -199,19 +164,13 @@ public class AdministracionBarco {
                             Nombre del barco: %s
                             Peso del Barco: %.2f 
                             Botadura del Barco: %tD
-                            Cantidad de Pasajeros:%S
-                            Cantidad de Pisos:%S
-                            Tipo de viaje:%s
-                            
                             """,
                             barcoPasajero.getMatricula(),
                             barcoPasajero.getBandera(),
                             barcoPasajero.getNombre(),
                             barcoPasajero.getPeso(),
-                            barcoPasajero.getBotadura(),
-                            barcoPasajero.getCantidadPasajeros(),
-                            barcoPasajero.getNumeroPisos(),
-                            barcoPasajero.getTipoViaje()));
+                            barcoPasajero.getBotadura()));
+                barcoPasajero.mostrarAtributosUnicos();
                 
             if(Utilidades.editarDatos()){
                    edicionBarco();
@@ -236,6 +195,51 @@ public class AdministracionBarco {
             System.out.println("No hay puertos regitrados...");
             return;
         }
+        
+        mostrarBarcos();
+        Integer id;
+        boolean bandera;
+        do{
+            bandera = false;
+            System.out.println("Ingresa el indice del barco a editar: ");
+            id = Utilidades.validaicionIntTry(leer);
+            id--;
+              if( id < 0 || id >= barcos.size()){
+                System.out.println("Identificador no valido...");
+                System.out.println("Intente de nuevo...");
+                bandera= true;
+            }
+              
+        }while(bandera);
+        
+        Barco editable = barcos.get(id);
+        String valor;
+        Double valor1;
+        System.out.println("Introduce los nuevos datos de la zona pesquera: ");
+        System.out.println("Si no deseas cambiar alguno de los datos, "
+                + "solo da Enter...");
+        
+        System.out.println(String.format("Bandera del barco:%s , Cambiar por: "
+                ,editable.getBandera()));
+        valor = Utilidades.leer.nextLine();
+        if(!valor.isBlank() && !valor.isEmpty()){
+            editable.setBandera(valor);
+        }
+        System.out.println(String.format("Nombre del barco:%s, Cambiar por: ",
+                            editable.getNombre()));
+        valor = Utilidades.leer.nextLine();
+        if(!valor.isBlank() && !valor.isEmpty()){
+            editable.setNombre(valor);
+        }
+        
+        System.out.println(String.format("Peso del barco:%s, Cambiar por: ",
+                                        editable.getPeso()));
+        valor1 = Utilidades.leerDouble(leer);
+        if(valor1 >=0){
+            editable.setPeso(Double.NaN);
+        }
+        
+        
         
         
     }

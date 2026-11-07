@@ -5,6 +5,8 @@
 package clases;
 
 import java.util.Date;
+import utilidades.Utilidades;
+import static utilidades.Utilidades.leer;
 
 /**
  *
@@ -17,10 +19,8 @@ public class BarcoCarga extends Barco {
         
     }
 
-    public BarcoCarga(String bandera,String nombre, Double peso, Date botadura,
-            Integer cantidadContenedores) {
+    public BarcoCarga(String bandera,String nombre, Double peso, Date botadura){
         super(bandera, nombre, peso, botadura);
-        this.cantidadContenedores = cantidadContenedores;
     }
     
     
@@ -35,6 +35,24 @@ public class BarcoCarga extends Barco {
 
     public void setCantidadContenedores(Integer cantidadContenedores) {
         this.cantidadContenedores = cantidadContenedores;
+    }
+
+    @Override
+    public void mostrarAtributosUnicos() {
+        System.out.println(String.format("Cantidad de contenedores:%s ",
+                                cantidadContenedores));
+    }
+
+    @Override
+    public void editarAtributosUnicos() {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    @Override
+    public void registrarAtributosUnicos() {
+       System.out.println("Ingresa la cantidad de contenendores "
+                        + "del barco: ");
+                this.cantidadContenedores = Utilidades.leerInteger(leer);
     }
     
     

@@ -52,6 +52,32 @@ public class BarcoPasajero extends Barco {
     public void setTipoViaje(String tipoViaje) {
         this.tipoViaje = tipoViaje;
     }
+
+    @Override
+    public void mostrarAtributosUnicos() {
+        System.out.println(String.format("""
+                                                 
+                            
+                            Cantidad de Pasajeros:%S
+                            Cantidad de Pisos:%S
+                            Tipo de viaje:%s
+                            
+                            """,
+
+                            getCantidadPasajeros(),
+                            getNumeroPisos(),
+                            getTipoViaje()));
+    }
+
+    @Override
+    public void editarAtributosUnicos() {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    @Override
+    public void registrarAtributosUnicos() {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
     
     
 }

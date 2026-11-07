@@ -67,9 +67,11 @@ public abstract class Barco {
         this.botadura = botadura;
     }
 
+    public abstract void mostrarAtributosUnicos();
+
+    public abstract void editarAtributosUnicos();
     
-    //public abstract boolean verificarMatricula();/*se crearan automaticamente
-    //es realmente necesario? seria mas viable obtenerTipoBarco()?
+    public abstract void registrarAtributosUnicos();
     
 
 }
