@@ -233,7 +233,7 @@ public class AdministracionBarco {
         }
         
         if(barcos.isEmpty()){
-            System.out.println("No hay puertos regitrados...");
+            System.out.println("No hay barcos regitrados...");
             return;
         }
         
