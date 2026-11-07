@@ -11,6 +11,7 @@ package clases;
 public class Especie {
     private String nombreEspeciePez;
     private String claveGeolocalizacion_FK;
+    private String matricula_FK;
 
     public Especie(){
         
@@ -34,6 +35,14 @@ public class Especie {
 
     public void setClaveGeolocalizacion_FK(String claveGeolocalizacion_FK) {
         this.claveGeolocalizacion_FK = claveGeolocalizacion_FK;
+    }
+
+    public String getMatricula_FK() {
+        return matricula_FK;
+    }
+
+    public void setMatricula_FK(String matricula_FK) {
+        this.matricula_FK = matricula_FK;
     }
     
     @Override
