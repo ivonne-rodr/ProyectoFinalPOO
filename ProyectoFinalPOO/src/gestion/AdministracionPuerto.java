@@ -14,6 +14,16 @@ import static utilidades.Utilidades.leer;
  *
  * @author Lía
  */
+
+/* =================================================================
+ * DESCRIPCIÓN DEL BLOQUE:
+ * La clase administración puerto se encarga de trabajar directamente con los  
+ * usuarios, mostrando en consola las opciones para trabajar con los puertos 
+ * actividades como registrar, editar, eliminar y consultar. dependiendo de 
+ * tipo de usuario, se tiene acceso a todas las opciones o solo a consulta
+ * ya está conectada a la base de datos mediante la clase PuertoDAO
+ * ================================================================= */
+
 public class AdministracionPuerto {
     
     private PuertoDAO puertoDAO = new PuertoDAO();
@@ -268,7 +278,7 @@ public class AdministracionPuerto {
             return;
         }
         
-         List<Puerto> puertos = puertoDAO.puertos();
+        List<Puerto> puertos = puertoDAO.puertos();
         mostrarPuertos();
         Integer id;
         boolean bandera;
