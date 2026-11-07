@@ -20,7 +20,7 @@ public class BarcoCargaDAO {
     
      public boolean insertar(BarcoCarga barco) {
         String sqlBarco = "INSERT INTO Barco(matricula, bandera, nombre, peso, botadura) VALUES(?, ?, ?, ?, ?)";
-        String sqlPasajero = "INSERT INTO BarcoCarga(matricula, "
+        String sqlCarga = "INSERT INTO BarcoCarga(matricula, "
                 + "cantidadContenedores) VALUES(?, ?)";
 
         try (Connection con = ConexionBD.conectar()) {
@@ -33,7 +33,7 @@ public class BarcoCargaDAO {
                 pstmt1.setDate(5, new java.sql.Date(barco.getBotadura().getTime()));
                 pstmt1.executeUpdate();
             }
-            try (PreparedStatement pstmt2 = con.prepareStatement(sqlPasajero)) {
+            try (PreparedStatement pstmt2 = con.prepareStatement(sqlCarga)) {
                 pstmt2.setString(1, barco.getMatricula());
                 pstmt2.setInt(2, barco.getCantidadContenedores());
                 pstmt2.executeUpdate();
@@ -51,8 +51,8 @@ public class BarcoCargaDAO {
     public java.util.List<BarcoCarga> listar() {
     java.util.List<BarcoCarga> lista = new java.util.ArrayList<>();
     String sql = "SELECT b.matricula, b.bandera, b.nombre, b.peso, "
-               + "b.botadura, p.cantidadPasajeros, c.cantidadContenedores "
-               + "FROM Barco b JOIN BarcoPasajero c ON b.matricula = c.matricula";
+               + "b.botadura, c.cantidadContenedores "
+               + "FROM Barco b JOIN BarcoCarga c ON b.matricula = c.matricula";
 
     try (Connection con = ConexionBD.conectar();
          PreparedStatement pstmt = con.prepareStatement(sql);
@@ -81,7 +81,7 @@ public class BarcoCargaDAO {
     public boolean actualizar(BarcoCarga barco) {
         String sqlBarco = "UPDATE Barco SET bandera = ?, nombre = ?, peso = ?, "
                 + "botadura = ? WHERE matricula = ?";
-        String sqlPasajero = "UPDATE BarcoPasajero SET cantidadContenedores = ? "
+        String sqlCarga = "UPDATE BarcoCarga SET cantidadContenedores = ? "
                 + "WHERE matricula = ?";
 
         try (Connection con = ConexionBD.conectar()) {
@@ -96,9 +96,9 @@ public class BarcoCargaDAO {
                 pstmt1.executeUpdate();
             }
 
-            try (PreparedStatement pstmt2 = con.prepareStatement(sqlPasajero)) {
+            try (PreparedStatement pstmt2 = con.prepareStatement(sqlCarga)) {
                 pstmt2.setInt(1, barco.getCantidadContenedores());
-                pstmt2.setString(4, barco.getMatricula());
+                pstmt2.setString(2, barco.getMatricula());
                 pstmt2.executeUpdate();
             }
 
@@ -113,13 +113,13 @@ public class BarcoCargaDAO {
     
     
    public boolean eliminar(String matricula) {
-    String sqlPasajero = "DELETE FROM BarcoCarga WHERE matricula = ?";
+    String sqlCarga = "DELETE FROM BarcoCarga WHERE matricula = ?";
     String sqlBarco = "DELETE FROM Barco WHERE matricula = ?";
 
     try (Connection con = ConexionBD.conectar()) {
         con.setAutoCommit(false);
 
-        try (PreparedStatement pstmt1 = con.prepareStatement(sqlPasajero)) {
+        try (PreparedStatement pstmt1 = con.prepareStatement(sqlCarga)) {
             pstmt1.setString(1, matricula);
             pstmt1.executeUpdate();
         }
@@ -133,16 +133,16 @@ public class BarcoCargaDAO {
         return true;
 
     } catch (SQLException e) {
-        System.err.println("Error al eliminar barco pasajero: " + e.getMessage());
+        System.err.println("Error al eliminar barco de carga: " + e.getMessage());
         return false;
     }
 } 
 
-    public Barco buscarPorId(String matricula) {
+    public BarcoCarga buscarPorId(String matricula) {
         String sql = "SELECT b.matricula, b.bandera, b.nombre, b.peso, "
-                + "b.botadura, p.cantidadPasajeros, p.numeroPisos, p.tipoViaje"
-                + " FROM Barco b JOIN BarcoPasajero p ON b.matricula = p.matricula"
-                + "WHERE b.matricula = ?";
+                + "b.botadura, c.cantidadContenedores"
+                + " FROM Barco b JOIN BarcoCarga c ON b.matricula = c.matricula"
+                + " WHERE b.matricula = ?";
         BarcoCarga barco = null;
 
         try (Connection con = ConexionBD.conectar(); PreparedStatement pstmt

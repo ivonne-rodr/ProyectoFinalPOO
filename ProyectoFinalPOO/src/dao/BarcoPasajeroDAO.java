@@ -141,11 +141,11 @@ public class BarcoPasajeroDAO extends BarcoDAO {
     }
 } 
 
-    public Barco buscarPorId(String matricula) {
+    public BarcoPasajero buscarPorId(String matricula) {
         String sql = "SELECT b.matricula, b.bandera, b.nombre, b.peso, "
                 + "b.botadura, p.cantidadPasajeros, p.numeroPisos, p.tipoViaje"
                 + " FROM Barco b JOIN BarcoPasajero p ON b.matricula = p.matricula"
-                + "WHERE b.matricula = ?";
+                + " WHERE b.matricula = ?";
         BarcoPasajero barco = null;
 
         try (Connection con = ConexionBD.conectar(); PreparedStatement pstmt = con.prepareStatement(sql)) {
