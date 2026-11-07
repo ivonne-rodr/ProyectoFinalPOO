@@ -114,6 +114,7 @@ public class BarcoPasajeroDAO extends BarcoDAO {
         }
     }
     
+   @Override
    public boolean eliminar(String matricula) {
     String sqlPasajero = "DELETE FROM BarcoPasajero WHERE matricula = ?";
     String sqlBarco = "DELETE FROM Barco WHERE matricula = ?";
@@ -121,13 +122,11 @@ public class BarcoPasajeroDAO extends BarcoDAO {
     try (Connection con = ConexionBD.conectar()) {
         con.setAutoCommit(false);
 
-        // 1. Borrar primero de la tabla hija (BarcoPasajero)
         try (PreparedStatement pstmt1 = con.prepareStatement(sqlPasajero)) {
             pstmt1.setString(1, matricula);
             pstmt1.executeUpdate();
         }
 
-        // 2. Borrar después de la tabla padre (Barco)
         try (PreparedStatement pstmt2 = con.prepareStatement(sqlBarco)) {
             pstmt2.setString(1, matricula);
             pstmt2.executeUpdate();
@@ -169,7 +168,7 @@ public class BarcoPasajeroDAO extends BarcoDAO {
             }
 
         } catch (SQLException e) {
-            System.err.println("Error al buscar barco por código: "
+            System.err.println("Error al buscar barco por matricula: "
                     + e.getMessage());
         }
 
