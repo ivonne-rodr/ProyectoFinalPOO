@@ -4,17 +4,26 @@
  */
 package gestion;
 
+import java.util.ArrayList;
+
 /**
  *
  * @author Lía
  */
 public class AdministrarBarco {
+<<<<<<< HEAD
     
     public void mostrarMenu(){
         System.out.println("""
                                     1.- Barco de Pesca
                                     2.- Barco de Carga
                                     3.- Basco de Pasajeros""");
+=======
+ 
+    public void mostrarMenu(){
+        
+ 
+>>>>>>> b655b514b2ef0970355bf9df53328d3d94ce8b37
     }
     
     
