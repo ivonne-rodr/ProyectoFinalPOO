@@ -145,9 +145,12 @@ public class AdministracionPuerto {
             }
         }while(pais.isBlank());
         
+        
         var puertonuevo = new Puerto(nombre, cantidadbarcos, ciudad,
                                         pais);
-        boolean exito = puertoDAO.insertar(puertonuevo);
+        
+         boolean exito = puertoDAO.insertar(puertonuevo);
+         
         if(exito){
             System.out.println("Puerto ingresado con exito...");
         }else{
@@ -173,8 +176,6 @@ public class AdministracionPuerto {
             edicionPuerto();
         }
 
-        System.out.println("El puerto se registro correctamente...");
-            
     
         
     }
@@ -240,13 +241,17 @@ public class AdministracionPuerto {
         System.out.print(String.format("Cantidad Barcos: %s, cambiar por: "
                                         ,editable.getCantidadBarcos()));
         valorInt = Utilidades.leerInteger(leer);
+        
        if (valorInt >= 0){
-        boolean actualizado = puertoDAO.actualizar(editable);
-        if(actualizado){
-            System.out.println("Puerto actualizado con exito...");
-        }else{
-            System.out.println("Error al editar puerto...");
-        }        }
+            editable.setCantidadBarcos(valorInt);
+       }
+       
+       boolean actualizado = puertoDAO.actualizar(editable);
+            if(actualizado){
+                System.out.println("Puerto actualizado con exito...");
+            }else{
+                System.out.println("Error al editar puerto...");
+            }  
              
         
     }

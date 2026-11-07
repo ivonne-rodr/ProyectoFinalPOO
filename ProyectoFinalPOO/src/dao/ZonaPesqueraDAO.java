@@ -15,6 +15,8 @@ import clases.ZonaPesquera;
  * @author jimiv
  */
 public class ZonaPesqueraDAO {
+    
+    
     public boolean insertar(ZonaPesquera zonaPesquera){
         String sql = "INSERT INTO ZonaPesquera(claveGeolocalizacion, latitud, "
                 + "longitud, radioKm)VALUES(?, ?, ?, ?)";
@@ -29,7 +31,7 @@ public class ZonaPesqueraDAO {
             int filasAfectadas = pstmt.executeUpdate();
             return filasAfectadas > 0;
     } catch (SQLException e) {
-            System.err.println("Error al insertar usuario: " + e.getMessage());
+            System.err.println("Error al insertar zona Pesquera: " + e.getMessage());
             return false;
         }
     }
@@ -61,7 +63,7 @@ public class ZonaPesqueraDAO {
     }
     // 3. MÉTODO PARA ACTUALIZAR UNA ZONA
     public boolean actualizar(ZonaPesquera zonaPesquera) {
-        String sql = "UPDATE Usuario SET zonaPesquera = ?, "
+        String sql = "UPDATE Zona Pesquera SET zonaPesquera = ?, "
                 + "latitud = ?, longitud = ?, radio = ? WHERE "
                 + "claveGeolocalizacion = ?";
 
