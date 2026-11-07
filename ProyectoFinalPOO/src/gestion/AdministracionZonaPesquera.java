@@ -163,7 +163,7 @@ public class AdministracionZonaPesquera {
         ZonaPesquera zona = new ZonaPesquera(latitud, longitud, radioKm, especies);
         zonasPesqueras.add(zona);
         
-        System.out.println("Tu puerto queda registrado asi: ");
+        System.out.println("Tu zona pesquera queda registrado asi: ");
         System.out.println(String.format("""
                                         -Clave de geolocalizacion de la zona:%s
                                         -Latitud de la zona: %s
