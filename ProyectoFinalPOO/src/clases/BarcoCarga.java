@@ -45,7 +45,14 @@ public class BarcoCarga extends Barco {
 
     @Override
     public void editarAtributosUnicos() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        Integer valor;
+        System.out.println(String.format("Cantidad de contenedores:%s Cambiar por:",
+                                    this.getCantidadContenedores()));
+        valor = Utilidades.leerInteger(leer);
+        if(valor>=0){
+            this.setCantidadContenedores(valor);
+        }
+        
     }
 
     @Override

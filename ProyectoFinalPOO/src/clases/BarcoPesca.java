@@ -60,7 +60,29 @@ public class BarcoPesca extends Barco {
 
     @Override
     public void editarAtributosUnicos() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+       String valor;
+       Double valorD;
+       
+       System.out.println(String.format("La cantidad de toneladas es: %s, Cambiar por: ", 
+                            this.cantidadToneladas));
+       valorD = Utilidades.leerDouble(leer);
+       if(valorD>=0){
+           this.setCantidadToneladas(valorD);
+       }
+       
+     
+       ArrayList<Especie> especies1 = new ArrayList();
+        System.out.println(String.format("Especies: %s, Cambiar por: ", 
+                this.getEspecies()));
+        
+        do{
+            valor = Utilidades.leer.nextLine();
+            if( !valor.isBlank() ){
+                especies1.add(new Especie(valor));
+                this.setEspecies(especies1);
+            }
+            
+        }while( !valor.isBlank() );
     }
 
     @Override
@@ -68,9 +90,9 @@ public class BarcoPesca extends Barco {
 
                 System.out.println("Ingresa la cantidad de toneladas del barco: ");
                 this.cantidadToneladas = Utilidades.leerDouble(leer);
-
+                
                 Integer contador=1;
-                System.out.println("Ingresa especies que habitan la zona pesquera "
+                System.out.println("Ingresa especies que tiene el barco "
                         + "(Deje un salto de linea para terminar): ");
                  String especimen;
 

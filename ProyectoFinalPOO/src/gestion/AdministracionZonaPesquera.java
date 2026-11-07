@@ -330,17 +330,17 @@ public class AdministracionZonaPesquera {
     //solo lo saque con un "no se encontró"
     public void consultarZona(){
         
+        if(Utilidades.abortarFuncion(leer)){
+            System.out.println("Saliendo...");
+            return;        
+        }
+        
         if(!hayRegistros()){
             System.out.println("No hay zonas pesqueras registradas en el "
                     + "sistema");
             return;
         }
-        
-           if(Utilidades.abortarFuncion(leer)){
-            System.out.println("Saliendo...");
-            return;        
-        }
-        
+  
         String idAbuscar;
         ZonaPesquera imprimible;
         boolean bandera;
@@ -356,6 +356,7 @@ public class AdministracionZonaPesquera {
 
                 if(zona.getClaveGeolocalizacion().equalsIgnoreCase(idAbuscar)){
                     imprimible = zona;
+                    break;
                 }
             }
             

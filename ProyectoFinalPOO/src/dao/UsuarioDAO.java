@@ -4,6 +4,7 @@
  */
 package dao;
 
+import clases.Puerto;
     import clases.Usuario;
     import conexion.ConexionBD;
     import java.sql.Connection;

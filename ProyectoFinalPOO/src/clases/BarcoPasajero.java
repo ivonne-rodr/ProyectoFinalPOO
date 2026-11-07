@@ -5,6 +5,8 @@
 package clases;
 
 import java.util.Date;
+import utilidades.Utilidades;
+import static utilidades.Utilidades.leer;
 
 /**
  *
@@ -19,12 +21,8 @@ public class BarcoPasajero extends Barco {
     }
 
     public BarcoPasajero(String bandera, String nombre, Double peso, 
-            Date botadura,Integer cantidadPasajeros, Integer numeroPisos, 
-            String tipoViaje    ) {
+            Date botadura ) {
         super(bandera, nombre, peso, botadura);
-        this.cantidadPasajeros = cantidadPasajeros;
-        this.numeroPisos = numeroPisos;
-        this.tipoViaje = tipoViaje;
     }
     
  
@@ -71,12 +69,42 @@ public class BarcoPasajero extends Barco {
 
     @Override
     public void editarAtributosUnicos() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+       
+        Integer valor;
+        String valor1;
+        System.out.println(String.format("Cantidad de pasajeros:%s Cambiar por:",
+                                    this.getCantidadPasajeros()));
+        valor = Utilidades.leerInteger(leer);
+        if( valor >= 0 ){
+            this.setCantidadPasajeros(valor);
+        }
+        
+        System.out.println(String.format("Numero de pisos:%s Cambiar por:  ",
+                                    this.getNumeroPisos()));
+        valor = Utilidades.leerInteger(leer);
+        if(valor >= 0){
+            this.setNumeroPisos(valor);
+        }
+        
+        System.out.println(String.format("Tipo de viaje: %s, Cambiar por: ",
+                                        this.getTipoViaje()));
+        valor1 = Utilidades.leer.nextLine();
+        if(!valor1.isBlank() && !valor1.isEmpty()){
+            this.setTipoViaje(valor1);
+        }
+        
     }
 
     @Override
     public void registrarAtributosUnicos() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+          
+                System.out.println("Ingrese la cantidad de Pasajeros: ");
+                this.cantidadPasajeros = Utilidades.leerInteger(leer);
+                System.out.println("Ingrese la cantidad de pisos: ");
+                this.numeroPisos = Utilidades.leerInteger(leer);
+                System.out.println("Ingresa el tipo de viaje: ");
+                this.tipoViaje = Utilidades.leer.nextLine();
+                
     }
     
     
