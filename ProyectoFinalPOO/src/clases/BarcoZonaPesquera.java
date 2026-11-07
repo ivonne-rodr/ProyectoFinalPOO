@@ -13,6 +13,9 @@ import java.time.LocalDateTime;
 public class BarcoZonaPesquera {
    private LocalDateTime fechaHoraEntrada;
    private LocalDateTime fechaHoaraSalida;
+   private String matricula_FK;
+   private String claveGeolocalizacion_FK;
+   private Integer idNavegacion;
    
    public BarcoZonaPesquera(){
        
@@ -37,6 +40,30 @@ public class BarcoZonaPesquera {
 
     public void setFechaHoaraSalida(LocalDateTime fechaHoaraSalida) {
         this.fechaHoaraSalida = fechaHoaraSalida;
+    }
+
+    public String getMatricula_FK() {
+        return matricula_FK;
+    }
+
+    public void setMatricula_FK(String matricula_FK) {
+        this.matricula_FK = matricula_FK;
+    }
+
+    public String getClaveGeolocalizacion_FK() {
+        return claveGeolocalizacion_FK;
+    }
+
+    public void setClaveGeolocalizacion_FK(String claveGeolocalizacion_FK) {
+        this.claveGeolocalizacion_FK = claveGeolocalizacion_FK;
+    }
+
+    public Integer getIdNavegacion() {
+        return idNavegacion;
+    }
+
+    public void setIdNavegacion(Integer idNavegacion) {
+        this.idNavegacion = idNavegacion;
     }
    
    

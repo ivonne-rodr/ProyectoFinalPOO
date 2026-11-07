@@ -12,6 +12,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -60,8 +61,8 @@ public class BarcoPescaDAO {
         }
     }
     
-    public java.util.List<BarcoPesca> listar() {
-    java.util.List<BarcoPesca> lista = new java.util.ArrayList<>();
+    public List<BarcoPesca> listar() {
+    List<BarcoPesca> lista = new java.util.ArrayList<>();
     String sql = "SELECT b.matricula, b.bandera, b.nombre, b.peso, "
                + "b.botadura, p.cantidadToneladas "
                + "FROM Barco b JOIN BarcoPesca p ON b.matricula = p.matricula";

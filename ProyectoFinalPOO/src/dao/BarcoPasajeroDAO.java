@@ -11,6 +11,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.List;
 
 /**
  *
@@ -49,8 +50,8 @@ public class BarcoPasajeroDAO extends BarcoDAO {
         }
     }
     
-    public java.util.List<BarcoPasajero> listar() {
-    java.util.List<BarcoPasajero> lista = new java.util.ArrayList<>();
+    public List<BarcoPasajero> listar() {
+    List<BarcoPasajero> lista = new java.util.ArrayList<>();
     String sql = "SELECT b.matricula, b.bandera, b.nombre, b.peso, "
                + "b.botadura, p.cantidadPasajeros, p.numeroPisos, p.tipoViaje "
                + "FROM Barco b JOIN BarcoPasajero p ON b.matricula = p.matricula";
