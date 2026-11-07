@@ -6,8 +6,10 @@ package gestion;
 
 import clases.Especie;
 import clases.ZonaPesquera;
+import dao.ZonaPesqueraDAO;
 import utilidades.Utilidades;
 import java.util.ArrayList;
+import java.util.List;
 import static utilidades.Utilidades.leer;
 
 /**
@@ -15,7 +17,7 @@ import static utilidades.Utilidades.leer;
  * @author jimiv
  */
 public class AdministracionZonaPesquera {
-    private ArrayList<ZonaPesquera> zonasPesqueras = new ArrayList();
+    private final ZonaPesqueraDAO zonaPesqueraDAO = new ZonaPesqueraDAO();
     
 
     public void mostrarMenu(){
@@ -65,6 +67,7 @@ public class AdministracionZonaPesquera {
     }// Se cierra función mostrarMenú
     
     public boolean hayRegistros(){
+        List zonasPesqueras = zonaPesqueraDAO.zonaPesquera();
         
         return zonasPesqueras != null && !zonasPesqueras.isEmpty();
     }//Se cierra función hayRegistros
@@ -79,7 +82,7 @@ public class AdministracionZonaPesquera {
         System.out.println("Zonas registradas: ");
         
         int identificador = 1;
-        for( ZonaPesquera c : zonasPesqueras ){
+        for( ZonaPesquera c : zonaPesqueraDAO.zonaPesquera() ){
             System.out.println(String.format("""
                                              %d.- Clave de geolocalizaci\u00f3n: %s
                                                 Latitud: %.2f 
@@ -161,7 +164,7 @@ public class AdministracionZonaPesquera {
         }while( !especimen.isBlank() );
         
         ZonaPesquera zona = new ZonaPesquera(latitud, longitud, radioKm, especies);
-        zonasPesqueras.add(zona);
+        zonaPesqueraDAO.insertar(zona);
         
         System.out.println("Tu zona pesquera queda registrado asi: ");
         System.out.println(String.format("""
@@ -223,9 +226,12 @@ public class AdministracionZonaPesquera {
             System.out.println("Saliendo...");
             return;        
         }
-           
+        
+        boolean actualizado;//?
+        do{
         Integer id;
         mostrarRegistrosZonas();
+        List <ZonaPesquera> zonas = zonaPesqueraDAO.zonaPesquera();
         boolean bandera;
         //aqui habia un return pero no debe terminar, debe volver a pedir no?
         do{
@@ -234,7 +240,7 @@ public class AdministracionZonaPesquera {
             id = Utilidades.validaicionIntTry(leer);
             id--;
             
-            if( id < 0 || id >= zonasPesqueras.size() ){
+            if( id < 0 || id >= zonaPesqueraDAO.zonaPesquera().size() ){
                 System.out.println("Identificador no valido...");
                 System.out.println("Intenta de nuevo...");
                 bandera = true;
@@ -242,7 +248,7 @@ public class AdministracionZonaPesquera {
         }while(bandera);
         
         //PORQUE NO SE VE LA INDENTACION
-        ZonaPesquera editar = zonasPesqueras.get(id);
+        ZonaPesquera editar = zonas.get(id);
         String entrada;
         boolean bandLatitud;
         boolean bandLongitud;
@@ -324,8 +330,17 @@ public class AdministracionZonaPesquera {
             }
             
         }while( !entrada.isBlank() );
-    }
     
+           actualizado = zonaPesqueraDAO.actualizar(editar);
+           if(actualizado){
+               System.out.println("Zona actualizada con exito...");
+           }else{
+               System.out.println("Error al actualizar la zona..."
+                       + "Intenta de nuevo...");
+           }
+        }while(!actualizado);
+    }
+
     //aqui agregué que si mete una incorrecta o no existe le diga y no
     //solo lo saque con un "no se encontró"
     public void consultarZona(){
@@ -352,7 +367,7 @@ public class AdministracionZonaPesquera {
                 + "pesquera a buscar: ");
             idAbuscar = Utilidades.leer.nextLine();
         
-            for(ZonaPesquera zona : zonasPesqueras){
+            for(ZonaPesquera zona : zonaPesqueraDAO.zonaPesquera()){
 
                 if(zona.getClaveGeolocalizacion().equalsIgnoreCase(idAbuscar)){
                     imprimible = zona;
@@ -411,9 +426,12 @@ public class AdministracionZonaPesquera {
         
         Integer id = 0;
         mostrarRegistrosZonas();
-     
         boolean bandera;
+        boolean borrado;
         do{
+            List <ZonaPesquera> zonasPesqueras = zonaPesqueraDAO.zonaPesquera();
+            mostrarRegistrosZonas();
+            do{
                 bandera = false;
                 System.out.println("Ingrese identificador de la zona a eliminar: ");
                 id = Utilidades.validaicionIntTry(leer);
@@ -424,12 +442,20 @@ public class AdministracionZonaPesquera {
                     System.out.println("Intente de nuevo...");
                     bandera = true;
                 }
-            
-            
-        }while(bandera);
+            }while(bandera);
+
+            ZonaPesquera aeliminar = zonasPesqueras.get(id);
+            borrado = zonaPesqueraDAO.eliminar(aeliminar.getClaveGeolocalizacion());
+            if(borrado){
+                 System.out.println("La zona se eliminó exitosamente");
+            }else{
+                System.out.println("La zona no se pudo eliminar..."
+                        + "Intenta de nuevo...");
+            }
+                
+        }while(borrado);
         
-        ZonaPesquera aeliminar = zonasPesqueras.get(id);
-        zonasPesqueras.remove(aeliminar);
+        
      
         
         System.out.println("Elemento eliminado de manera correcta...");
