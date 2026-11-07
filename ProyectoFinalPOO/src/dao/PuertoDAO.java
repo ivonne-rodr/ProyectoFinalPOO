@@ -9,6 +9,7 @@ import conexion.ConexionBD;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
+import java.sql.ResultSet;
 /**
  *
  * @author jimiv
@@ -29,7 +30,7 @@ public class PuertoDAO {
             int filasAfectadas = pstmt.executeUpdate();
             return filasAfectadas > 0;
     } catch (SQLException e) {
-            System.err.println("Error al insertar barco: " + e.getMessage());
+            System.err.println("Error al insertar puerto: " + e.getMessage());
             return false;
         }
     }
@@ -53,9 +54,76 @@ public class PuertoDAO {
             }
 
         } catch (SQLException e) {
-            System.err.println("Error al listar barcos: " + e.getMessage());
+            System.err.println("Error al listar puertos: " + e.getMessage());
         }
 
         return lista;
+    }
+    // 3. MÉTODO PARA ACTUALIZAR UN PUERTO
+    public boolean actualizar(Puerto puerto) {
+        String sql = "UPDATE Puerto SET codigo = ?, pais = ?, cantidadBarcos = "
+                + "?, ciudad = ?, nombre = ? WHERE codigo = ?";
+
+        try (Connection con = ConexionBD.conectar();
+             PreparedStatement pstmt = con.prepareStatement(sql)) {
+
+            pstmt.setString(1, puerto.getPais());
+            pstmt.setInt(2, puerto.getCantidadBarcos());
+            pstmt.setString(3, puerto.getCiudad());
+            pstmt.setString(4, puerto.getNombre());
+            pstmt.setString(5, puerto.getCodigo()); // El WHERE que identifica al puerto
+
+            int filasAfectadas = pstmt.executeUpdate();
+            return filasAfectadas > 0;
+
+        } catch (SQLException e) {
+            System.err.println("Error al actualizar puerto: " + e.getMessage());
+            return false;
+        }
+    }
+
+    // 4. MÉTODO PARA ELIMINAR UN PUERTO
+    public boolean eliminar(String codigo) {
+        String sql = "DELETE FROM Puerto WHERE codigo = ?";
+
+        try (Connection con = ConexionBD.conectar();
+             PreparedStatement pstmt = con.prepareStatement(sql)) {
+
+            pstmt.setString(1, codigo);
+
+            int filasAfectadas = pstmt.executeUpdate();
+            return filasAfectadas > 0;
+
+        } catch (SQLException e) {
+            System.err.println("Error al eliminar puerto: " + e.getMessage());
+            return false;
+        }
+    }
+
+    // 5. MÉTODO PARA BUSCAR UN PUERTO POR SU CÓDIGO
+    public Puerto buscarPorCodigo(String codigo) {
+        String sql = "SELECT * FROM Puerto WHERE codigo = ?";
+        Puerto puerto = null;
+
+        try (Connection con = ConexionBD.conectar();
+             PreparedStatement pstmt = con.prepareStatement(sql)) {
+
+            pstmt.setString(1, codigo);
+            
+            try (ResultSet rs = pstmt.executeQuery()) {
+                if (rs.next()) {
+                    puerto = new Puerto();
+                    puerto.setPais(rs.getString("pais"));
+                    puerto.setCantidadBarcos(rs.getInt("cantidadBarcos"));
+                    puerto.setCiudad(rs.getString("ciudad"));
+                    puerto.setNombre(rs.getString("nombre"));
+                }
+            }
+
+        } catch (SQLException e) {
+            System.err.println("Error al buscar puerto por código: " + e.getMessage());
+        }
+
+        return puerto; // Retorna el puerto encontrado o null si no existe
     }
 }
