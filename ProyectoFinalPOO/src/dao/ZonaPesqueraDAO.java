@@ -17,6 +17,8 @@ import java.util.ArrayList;
  * @author jimiv
  */
 public class ZonaPesqueraDAO {
+    
+    
     public boolean insertar(ZonaPesquera zonaPesquera){
         String sqlZona = "INSERT INTO ZonaPesquera(claveGeolocalizacion, latitud, "
                 + "longitud, radioKm)VALUES(?, ?, ?, ?)";
@@ -54,6 +56,8 @@ public class ZonaPesqueraDAO {
     } catch (SQLException e) {
             System.err.println("Error al insertar zona pesquera: " 
                     + e.getMessage());
+
+            System.err.println("Error al insertar zona Pesquera: " + e.getMessage());
             return false;
         }
     }

@@ -14,6 +14,16 @@ import static utilidades.Utilidades.leer;
  *
  * @author Lía
  */
+
+/* =================================================================
+ * DESCRIPCIÓN DEL BLOQUE:
+ * La clase administración puerto se encarga de trabajar directamente con los  
+ * usuarios, mostrando en consola las opciones para trabajar con los puertos 
+ * actividades como registrar, editar, eliminar y consultar. dependiendo de 
+ * tipo de usuario, se tiene acceso a todas las opciones o solo a consulta
+ * ya está conectada a la base de datos mediante la clase PuertoDAO
+ * ================================================================= */
+
 public class AdministracionPuerto {
     
     private PuertoDAO puertoDAO = new PuertoDAO();
@@ -145,9 +155,12 @@ public class AdministracionPuerto {
             }
         }while(pais.isBlank());
         
+        
         var puertonuevo = new Puerto(nombre, cantidadbarcos, ciudad,
                                         pais);
-        boolean exito = puertoDAO.insertar(puertonuevo);
+        
+         boolean exito = puertoDAO.insertar(puertonuevo);
+         
         if(exito){
             System.out.println("Puerto ingresado con exito...");
         }else{
@@ -173,8 +186,6 @@ public class AdministracionPuerto {
             edicionPuerto();
         }
 
-        System.out.println("El puerto se registro correctamente...");
-            
     
         
     }
@@ -240,13 +251,17 @@ public class AdministracionPuerto {
         System.out.print(String.format("Cantidad Barcos: %s, cambiar por: "
                                         ,editable.getCantidadBarcos()));
         valorInt = Utilidades.leerInteger(leer);
+        
        if (valorInt >= 0){
-        boolean actualizado = puertoDAO.actualizar(editable);
-        if(actualizado){
-            System.out.println("Puerto actualizado con exito...");
-        }else{
-            System.out.println("Error al editar puerto...");
-        }        }
+            editable.setCantidadBarcos(valorInt);
+       }
+       
+       boolean actualizado = puertoDAO.actualizar(editable);
+            if(actualizado){
+                System.out.println("Puerto actualizado con exito...");
+            }else{
+                System.out.println("Error al editar puerto...");
+            }  
              
         
     }
@@ -263,7 +278,7 @@ public class AdministracionPuerto {
             return;
         }
         
-         List<Puerto> puertos = puertoDAO.puertos();
+        List<Puerto> puertos = puertoDAO.puertos();
         mostrarPuertos();
         Integer id;
         boolean bandera;
