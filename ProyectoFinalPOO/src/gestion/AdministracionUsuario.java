@@ -6,7 +6,6 @@ package gestion;
 
 import clases.Usuario;
 import dao.UsuarioDAO;
-import java.util.ArrayList;
 import java.util.List;
 import utilidades.Utilidades;
 import static utilidades.Utilidades.leer;
@@ -242,9 +241,9 @@ public class AdministracionUsuario {
                         + " no puede quedar vacio...");
             }
         }while(contrasena.isBlank());
-        List<Usuario>usuarios = usuarioDAO({
+        List<Usuario>usuarios = usuarioDAO.usuario();
         
-    })
+
         for(Usuario u : usuarios){
         if(u.getUsername().equals(usuario)
                                  && u.getPassword().equals(contrasena)){
@@ -277,6 +276,7 @@ public class AdministracionUsuario {
         }
         
         mostrarUsuarios();
+        List<Usuario> usuarios = usuarioDAO.usuario();
         Integer id;
         boolean bandera;
         do{
@@ -327,6 +327,12 @@ public class AdministracionUsuario {
                 default -> System.out.println("Error. Opción elegida erronea ");
             }
         }while(opc != 1 && opc != 2);
+        boolean actualizado = usuarioDAO.actualizar(editable);
+        if(actualizado){
+            System.out.println("Usuario actualizado con exito...");
+        }else{
+            System.out.println("Error al editar usuario...");
+        }
     } //Se cierra la funcion editar Usuario     
         
     public void eliminarUsuario(){
@@ -342,6 +348,7 @@ public class AdministracionUsuario {
         }
         
         mostrarUsuarios();
+        List <Usuario> usuarios = usuarioDAO.usuario();
         Integer id;
         boolean bandera;
         do{
@@ -357,9 +364,14 @@ public class AdministracionUsuario {
             }
             
         }while(bandera);
-        
         Usuario aeliminar = usuarios.get(id);
-        usuarios.remove(aeliminar);
+        boolean borrado = usuarioDAO.eliminar(aeliminar.getIdUsuario());
+        if(borrado){
+            System.out.println("Usuario eliminado con exito...");
+        }else{
+            System.out.println("Error en la eliminacion...");
+        }
+        
         
         System.out.println("El usuario se ha eliminado correctamente...");
     }//Se cierra la funcion eliminarUsuario();
@@ -396,27 +408,16 @@ public class AdministracionUsuario {
             return;        
         }
         String id;
-        Usuario imprimible;
-        boolean bandera;
-        do{
-            imprimible = null;
-            bandera = false;
             System.out.println("Ingresa el ID del usuario a consultar: ");
             id = Utilidades.leer.nextLine();
-            
-            for(Usuario u : usuarios){
-                if(u.getIdUsuario().equals(id)){
-                    imprimible = u;
-                }
-            }
-            
+            Usuario imprimible= usuarioDAO.buscarPorId(id);
+
+        
             if(imprimible == null){
-                 bandera = true;
                  System.out.println("El id no se encuentra, ingresalo"
                             + " de nuevo...");
             }
             
-        }while(bandera);
     
         if(imprimible != null ){
              System.out.println(String.format("""
@@ -443,28 +444,16 @@ public class AdministracionUsuario {
             return;        
         }
         String usuario;
-        Usuario imprimible;
-        boolean bandera;
-        do{
-            imprimible = null;
-            bandera = false;
-            System.out.println("Ingresa el nombre de usuario a consultar: ");
-            usuario = Utilidades.leer.nextLine();
-            
-            for(Usuario u : usuarios){
-                if(u.getIdUsuario().equals(idusuario)){
-                    imprimible = u;
-                }
-            }
+        
+        System.out.println("Ingresa el nombre de usuario a consultar: ");
+        usuario = Utilidades.leer.nextLine();
+        Usuario imprimible = usuarioDAO.buscarPorUsuario(usuario);   
             
             if(imprimible == null){
-                 bandera = true;
                  System.out.println("El usuario no se encuentra, ingresalo"
                             + " de nuevo...");
             }
-            
-        }while(bandera);
-    
+                
         if(imprimible != null ){
              System.out.println(String.format("""
                                         -ID de usario:%s

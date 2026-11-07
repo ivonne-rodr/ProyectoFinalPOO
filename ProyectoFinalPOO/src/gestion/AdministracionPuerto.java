@@ -5,7 +5,8 @@
 package gestion;
 
 import clases.Puerto;
-import java.util.ArrayList;
+import dao.PuertoDAO;
+import java.util.List;
 import utilidades.Utilidades;
 import static utilidades.Utilidades.leer;
 
@@ -15,7 +16,7 @@ import static utilidades.Utilidades.leer;
  */
 public class AdministracionPuerto {
     
-    private ArrayList<Puerto> puertos = new ArrayList();
+    private PuertoDAO puertoDAO = new PuertoDAO();
     
     public void mostrarMenu(){
             Integer opcion;
@@ -60,13 +61,13 @@ public class AdministracionPuerto {
                         case 2 -> System.out.println("Saliendo...");
                         default -> System.out.println("Error. opción elegida erronea.");
                     }
-            }while(opcion!=5);
+            }while(opcion!=2);
     }
     
     //Funciones auxiliares
     public boolean hayPuertos(){
-        
-        return !puertos.isEmpty() && puertos != null;
+        List<Puerto> puertos = puertoDAO.puertos();
+        return  puertos != null && !puertos.isEmpty() ;
     }
     
     public void mostrarPuertos(){
@@ -75,7 +76,7 @@ public class AdministracionPuerto {
             System.out.println("No hay puertos registrados...");
             return;
         }
-        
+        List<Puerto> puertos = puertoDAO.puertos();
         Integer identificador = 1;
         for(Puerto p : puertos){
             System.out.println(String.format("""
@@ -146,8 +147,13 @@ public class AdministracionPuerto {
         
         var puertonuevo = new Puerto(nombre, cantidadbarcos, ciudad,
                                         pais);
+        boolean exito = puertoDAO.insertar(puertonuevo);
+        if(exito){
+            System.out.println("Puerto ingresado con exito...");
+        }else{
+            System.out.println("Error en el ingreso del puerto...");
+        }
         
-        puertos.add(puertonuevo);
         
         System.out.println("Tu puerto queda registrado asi: ");
         System.out.println(String.format("""
@@ -186,6 +192,7 @@ public class AdministracionPuerto {
         }
         
         mostrarPuertos();
+        List<Puerto>puertos = puertoDAO.puertos();
         Integer id;
         boolean bandera;
         do{
@@ -234,8 +241,12 @@ public class AdministracionPuerto {
                                         ,editable.getCantidadBarcos()));
         valorInt = Utilidades.leerInteger(leer);
        if (valorInt >= 0){
-            editable.setCantidadBarcos(valorInt);
-        }
+        boolean actualizado = puertoDAO.actualizar(editable);
+        if(actualizado){
+            System.out.println("Puerto actualizado con exito...");
+        }else{
+            System.out.println("Error al editar puerto...");
+        }        }
              
         
     }
@@ -252,6 +263,7 @@ public class AdministracionPuerto {
             return;
         }
         
+         List<Puerto> puertos = puertoDAO.puertos();
         mostrarPuertos();
         Integer id;
         boolean bandera;
@@ -270,9 +282,12 @@ public class AdministracionPuerto {
         }while(bandera);
         
         Puerto aeliminar = puertos.get(id);
-        puertos.remove(aeliminar);
-        
-        System.out.println("El puerto se ha eliminado correctamente...");
+        boolean borrado = puertoDAO.eliminar(aeliminar.getCodigo());
+        if(borrado){
+            System.out.println("Puerto eliminado correctamente...");
+        }else{
+            System.out.println("Error en la eliminacion del puerto...");
+        }
         
     }
     
@@ -289,28 +304,16 @@ public class AdministracionPuerto {
         }
         
         String codigoAbuscar;
-        Puerto imprimible;
-        boolean bandera;
-        do{
-            imprimible = null;
-            bandera = false;
             System.out.println("Ingresa el codigo del puerto a consultar: ");
             codigoAbuscar = Utilidades.leer.nextLine();
+            Puerto imprimible = puertoDAO.buscarPorCodigo(codigoAbuscar);
             
-            for(Puerto c : puertos){
-                if(c.getCodigo().equalsIgnoreCase(codigoAbuscar)){
-                    imprimible = c;
-                }
-            }
             
             if(imprimible == null){
-                 bandera = true;
                  System.out.println("El codigo no se encuentra ingresalo"
                             + " de nuevo...");
             }
-            
-        }while(bandera);
-    
+                
         if(imprimible != null ){
              System.out.println(String.format("""
                                         -Codigo del Puerto:%s

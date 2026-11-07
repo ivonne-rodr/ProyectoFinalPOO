@@ -35,6 +35,10 @@ public class ZonaPesquera {
         return claveGeolocalizacion;
     }
 
+    public void setClaveGeolocalizacion(String claveGeolocalizacion) {
+        this.claveGeolocalizacion = claveGeolocalizacion;
+    }
+
 
     public Double getLatitud() {
         return latitud;

@@ -4,7 +4,6 @@
  */
 package dao;
 
-import clases.Puerto;
     import clases.Usuario;
     import conexion.ConexionBD;
     import java.sql.Connection;
@@ -81,7 +80,7 @@ public class UsuarioDAO {
         }
     }
 
-    // 4. MÉTODO PARA ELIMINAR UN PUERTO
+    // 4. MÉTODO PARA ELIMINAR UN USUARIO
     public boolean eliminar(String idUsuario) {
         String sql = "DELETE FROM Usuario WHERE idUsuario = ?";
 
@@ -99,7 +98,7 @@ public class UsuarioDAO {
         }
     }
 
-    // 5. MÉTODO PARA BUSCAR UN PUERTO POR SU CÓDIGO
+    // 5. MÉTODO PARA BUSCAR UN USUARIO POR SU CÓDIGO
     public Usuario buscarPorId(String idUsuario) {
         String sql = "SELECT * FROM Usuario WHERE idUsuario = ?";
         Usuario usuario = null;
@@ -120,10 +119,37 @@ public class UsuarioDAO {
             }
 
         } catch (SQLException e) {
-            System.err.println("Error al buscar usuario por código: " + e.getMessage());
+            System.err.println("Error al buscar usuario por código: " + 
+                    e.getMessage());
         }
 
-        return usuario; // Retorna el puerto encontrado o null si no existe
+        return usuario; // Retorna el usuario encontrado o null si no existe
+    }
+      public Usuario buscarPorUsuario(String usuario) {
+        String sql = "SELECT * FROM Usuario WHERE usuario = ?";
+        Usuario user = null;
+
+        try (Connection con = ConexionBD.conectar();
+             PreparedStatement pstmt = con.prepareStatement(sql)) {
+
+            pstmt.setString(1, usuario);
+            
+            try (ResultSet rs = pstmt.executeQuery()) {
+                if (rs.next()) {
+                    user = new Usuario();
+                    user.setIdUsuario(rs.getString("idUsuario"));
+                    user.setUsername(rs.getString("usuario"));
+                    user.setPassword(rs.getString("contrasena"));
+                    user.setTipoUsuario(rs.getString("tipoUsuario"));
+                }
+            }
+
+        } catch (SQLException e) {
+            System.err.println("Error al buscar usuario por nombre de usuario: "
+                    + e.getMessage());
+        }
+
+        return user; // Retorna el usuario encontrado o null si no existe
     }
 }
 
