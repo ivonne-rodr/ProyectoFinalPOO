@@ -5,7 +5,9 @@
 package gestion;
 
 import clases.Usuario;
+import dao.UsuarioDAO;
 import java.util.ArrayList;
+import java.util.List;
 import utilidades.Utilidades;
 import static utilidades.Utilidades.leer;
 
@@ -14,8 +16,7 @@ import static utilidades.Utilidades.leer;
  * @author jimiv
  */
 public class AdministracionUsuario {
-    private ArrayList<Usuario> usuarios = new ArrayList();
-    
+    private UsuarioDAO usuarioDAO = new UsuarioDAO();
     public void mostrarMenuGeneral(){
             Integer opcion;
             do{
@@ -63,12 +64,13 @@ public class AdministracionUsuario {
     }
     
     public boolean hayUsuarios(){
-        
+        List<Usuario> usuarios = usuarioDAO.usuario();
         return usuarios != null && !usuarios.isEmpty();
     }//Se cierra la funcion hayUsuarios.
     
     
     public void mostrarUsuarios(){
+        List<Usuario> usuarios = usuarioDAO.usuario();
         
         if(!hayUsuarios()){
             System.out.println("No hay usuarios registrados...");
@@ -175,8 +177,12 @@ public class AdministracionUsuario {
         }while(opcionUsuario != 1 && opcionUsuario != 2);
                
         var usuarionuevo = new Usuario(usuario, contrasena, tipoUsuario);
-        
-        usuarios.add(usuarionuevo);
+        boolean exito = usuarioDAO.insertar(usuarionuevo);
+        if(exito){
+            System.out.println("Registro exitoso...");
+        }else{
+            System.out.println("Error en el registro...");
+        }
         
         System.out.println("Tu Usuario queda registrado asi: ");
         System.out.println(String.format("""
@@ -236,7 +242,9 @@ public class AdministracionUsuario {
                         + " no puede quedar vacio...");
             }
         }while(contrasena.isBlank());
+        List<Usuario>usuarios = usuarioDAO({
         
+    })
         for(Usuario u : usuarios){
         if(u.getUsername().equals(usuario)
                                  && u.getPassword().equals(contrasena)){
@@ -444,7 +452,7 @@ public class AdministracionUsuario {
             usuario = Utilidades.leer.nextLine();
             
             for(Usuario u : usuarios){
-                if(u.getUsername().equals(usuario)){
+                if(u.getIdUsuario().equals(idusuario)){
                     imprimible = u;
                 }
             }

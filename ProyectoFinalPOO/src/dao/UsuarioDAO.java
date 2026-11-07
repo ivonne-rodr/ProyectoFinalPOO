@@ -16,7 +16,7 @@ package dao;
  */
 public class UsuarioDAO {
     public boolean insertar(Usuario usuario){
-        String sql = "INSERT INTO usuario(idUsuario, usuario, contrasena, "
+        String sql = "INSERT INTO Usuario(idUsuario, usuario, contrasena, "
                 + "tipoUsuario)VALUES(?, ?, ?, ?)";
         // try-with-resources cierra automáticamente la conexión y el statement al terminar
         try (Connection con = ConexionBD.conectar();
@@ -33,7 +33,7 @@ public class UsuarioDAO {
             return false;
         }
     }
-    public java.util.List<Usuario> Usuario() {
+    public java.util.List<Usuario> usuario() {
         java.util.List<Usuario> lista = new java.util.ArrayList<>();
         String sql = "SELECT * FROM Usuario";
 
@@ -43,87 +43,88 @@ public class UsuarioDAO {
 
             while (rs.next()) {
                 Usuario usuario = new Usuario();
-                // Asegúrate de que los nombres entre comillas coincidan exactamente con tus columnas en SQL Server
-                puerto.setPais(rs.getString("pais"));
-                puerto.setCantidadBarcos(rs.getInt("cantidadBarcos"));
-                puerto.setCiudad("ciudad");
-                puerto.setNombre("nombre");
+                
+                usuario.setIdUsuario(rs.getString("idUsuario"));
+                usuario.setUsername(rs.getString("usuario"));
+                usuario.setPassword(rs.getString("contrasena"));
+                usuario.setTipoUsuario(rs.getString("tipoUsuario"));
 
-                lista.add(puerto);
+                lista.add(usuario);
             }
 
         } catch (SQLException e) {
-            System.err.println("Error al listar barcos: " + e.getMessage());
+            System.err.println("Error al listar usuarios: " + e.getMessage());
         }
 
         return lista;
     }
-    // 3. MÉTODO PARA ACTUALIZAR UN PUERTO
-    public boolean actualizar(Puerto puerto) {
-        String sql = "UPDATE Puerto SET pais = ?, cantidadBarcos = ?, ciudad = ?, nombre = ? WHERE codigo = ?";
+    // 3. MÉTODO PARA ACTUALIZAR UN USUARIO
+    public boolean actualizar(Usuario usuario) {
+        String sql = "UPDATE Usuario SET usuario = ?, "
+                + "contrasena = ?, tipoUsuario = ? WHERE idUsuario = ?";
 
         try (Connection con = ConexionBD.conectar();
              PreparedStatement pstmt = con.prepareStatement(sql)) {
 
-            pstmt.setString(1, puerto.getPais());
-            pstmt.setInt(2, puerto.getCantidadBarcos());
-            pstmt.setString(3, puerto.getCiudad());
-            pstmt.setString(4, puerto.getNombre());
-            pstmt.setString(5, puerto.getCodigo()); // El WHERE que identifica al puerto
+            pstmt.setString(1, usuario.getUsername());
+            pstmt.setString(2, usuario.getPassword());
+            pstmt.setString(3, usuario.getTipoUsuario());
+            pstmt.setString(4, usuario.getIdUsuario()); // El WHERE que identifica al usuario
 
             int filasAfectadas = pstmt.executeUpdate();
             return filasAfectadas > 0;
 
         } catch (SQLException e) {
-            System.err.println("Error al actualizar puerto: " + e.getMessage());
+            System.err.println("Error al actualizar usuario: " + e.getMessage());
             return false;
         }
     }
 
     // 4. MÉTODO PARA ELIMINAR UN PUERTO
-    public boolean eliminar(String codigo) {
-        String sql = "DELETE FROM Puerto WHERE codigo = ?";
+    public boolean eliminar(String idUsuario) {
+        String sql = "DELETE FROM Usuario WHERE idUsuario = ?";
 
         try (Connection con = ConexionBD.conectar();
              PreparedStatement pstmt = con.prepareStatement(sql)) {
 
-            pstmt.setString(1, codigo);
+            pstmt.setString(1, idUsuario);
 
             int filasAfectadas = pstmt.executeUpdate();
             return filasAfectadas > 0;
 
         } catch (SQLException e) {
-            System.err.println("Error al eliminar puerto: " + e.getMessage());
+            System.err.println("Error al eliminar usuario: " + e.getMessage());
             return false;
         }
     }
 
     // 5. MÉTODO PARA BUSCAR UN PUERTO POR SU CÓDIGO
-    public Puerto buscarPorCodigo(String codigo) {
-        String sql = "SELECT * FROM Puerto WHERE codigo = ?";
-        Puerto puerto = null;
+    public Usuario buscarPorId(String idUsuario) {
+        String sql = "SELECT * FROM Usuario WHERE idUsuario = ?";
+        Usuario usuario = null;
 
         try (Connection con = ConexionBD.conectar();
              PreparedStatement pstmt = con.prepareStatement(sql)) {
 
-            pstmt.setString(1, codigo);
+            pstmt.setString(1, idUsuario);
             
             try (ResultSet rs = pstmt.executeQuery()) {
                 if (rs.next()) {
-                    puerto = new Puerto();
-                    puerto.setPais(rs.getString("pais"));
-                    puerto.setCantidadBarcos(rs.getInt("cantidadBarcos"));
-                    puerto.setCiudad(rs.getString("ciudad"));
-                    puerto.setNombre(rs.getString("nombre"));
+                    usuario = new Usuario();
+                    usuario.setIdUsuario(rs.getString("idUsuario"));
+                    usuario.setUsername(rs.getString("usuario"));
+                    usuario.setPassword(rs.getString("contrasena"));
+                    usuario.setTipoUsuario(rs.getString("tipoUsuario"));
                 }
             }
 
         } catch (SQLException e) {
-            System.err.println("Error al buscar puerto por código: " + e.getMessage());
+            System.err.println("Error al buscar usuario por código: " + e.getMessage());
         }
 
-        return puerto; // Retorna el puerto encontrado o null si no existe
+        return usuario; // Retorna el puerto encontrado o null si no existe
     }
 }
+
 
 

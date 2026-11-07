@@ -44,7 +44,8 @@ public class PuertoDAO {
 
             while (rs.next()) {
                 Puerto puerto = new Puerto();
-                // Asegúrate de que los nombres entre comillas coincidan exactamente con tus columnas en SQL Server
+                
+                puerto.setCodigo(rs.getString("codigo"));
                 puerto.setPais(rs.getString("pais"));
                 puerto.setCantidadBarcos(rs.getInt("cantidadBarcos"));
                 puerto.setCiudad("ciudad");
@@ -67,6 +68,7 @@ public class PuertoDAO {
         try (Connection con = ConexionBD.conectar();
              PreparedStatement pstmt = con.prepareStatement(sql)) {
 
+                
             pstmt.setString(1, puerto.getPais());
             pstmt.setInt(2, puerto.getCantidadBarcos());
             pstmt.setString(3, puerto.getCiudad());
