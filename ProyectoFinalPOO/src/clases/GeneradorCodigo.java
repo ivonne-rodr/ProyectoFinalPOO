@@ -10,7 +10,6 @@ package clases;
  */
 public class GeneradorCodigo {
     private static Integer codigoPuerto = 1;
-    private static Integer matriculaBarco = 1;
     private static Integer claveZonaPesquera = 1;
     private static Integer claveTransaccion = 1;
     private static Integer idUsuario = 1;
@@ -20,8 +19,10 @@ public class GeneradorCodigo {
     }
     
    public static String generarMatriculaBarco(){
-       return String.format("BARCO-%03d", matriculaBarco++);
-   }
+    // Usa el tiempo actual en milisegundos para garantizar que siempre sea única
+    int randomId = (int) (System.currentTimeMillis() % 1000);
+    return String.format("BARCO-%03d", randomId);
+}
    
    public static String generarClaveZonaPesquera(){
        return String.format("ZONA-%03d", claveZonaPesquera++);

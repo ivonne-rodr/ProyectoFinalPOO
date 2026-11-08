@@ -212,10 +212,8 @@ public class AdministracionBarco {
                 barcoPesca.registrarAtributosUnicos();
                 System.out.println("Así quedó registrado tu barco: ");
                 
-                exito = barcosDAO.insertar(barcoPesca);
-                if(exito){
                     exito = barcospescaDAO.insertar(barcoPesca);
-                }
+                
                 
                 System.out.println(String.format("""
                                                  
@@ -245,10 +243,9 @@ public class AdministracionBarco {
                BarcoCarga barcoCarga = new BarcoCarga(bandera, nombre, peso, botadura);
                barcoCarga.registrarAtributosUnicos();
                
-               exito = barcosDAO.insertar(barcoCarga);
-                if(exito){
+               
                     exito = barcoscargaDAO.insertar(barcoCarga);
-                }
+                
                 
                System.out.println("Así quedó registrado tu barco: ");
                System.out.println(String.format("""
@@ -278,10 +275,9 @@ public class AdministracionBarco {
                 BarcoPasajero barcoPasajero = new BarcoPasajero(bandera,nombre,peso,
                                botadura);
                 barcoPasajero.registrarAtributosUnicos();
-                exito = barcosDAO.insertar(barcoPasajero);
-                  if(exito){
+               
                 exito = barcospasajerosDAO.insertar(barcoPasajero);
-                }
+                
 
                 System.out.println("Así quedó registrado tu barco: ");
                     System.out.println(String.format("""
