@@ -40,7 +40,7 @@ public class BarcoPesca extends Barco {
         return especies;
     }
 
-    public void setEspecies(ArrayList<Especie> especies) {
+    public void setEspecies(List<Especie> especies) {
         this.especies = especies;
     }
     
@@ -72,7 +72,7 @@ public class BarcoPesca extends Barco {
        }
        
      
-       ArrayList<Especie> especies1 = new ArrayList();
+       List<Especie> especies1 = new ArrayList();
         System.out.println(String.format("Especies: %s, Cambiar por: ", 
                 this.getEspecies()));
         
