@@ -10,6 +10,8 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 import java.sql.ResultSet;
+import java.util.ArrayList;
+import java.util.List;
 /**
  *
  * @author jimiv
@@ -34,8 +36,8 @@ public class PuertoDAO {
             return false;
         }
     }
-    public java.util.List<Puerto> puertos() {
-        java.util.List<Puerto> lista = new java.util.ArrayList<>();
+    public List<Puerto> listar() {
+        List<Puerto> lista = new ArrayList<>();
         String sql = "SELECT * FROM Puerto";
 
         try (Connection con = ConexionBD.conectar();

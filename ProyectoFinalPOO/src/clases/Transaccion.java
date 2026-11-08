@@ -17,6 +17,7 @@ public class Transaccion {
     private String tipoTransaccion;
     private Float cantidadElementosCarga;
     private Float cantidadElementosDescarga;
+    private Integer idAtraco_FK; 
     
     public Transaccion(){
         
@@ -34,6 +35,10 @@ public class Transaccion {
 
     public String getClaveTransaccion() {
         return claveTransaccion;
+    }
+
+    public void setClaveTransaccion(String claveTransaccion) {
+        this.claveTransaccion = claveTransaccion;
     }
 
     public LocalDateTime getFecha() {
@@ -66,6 +71,14 @@ public class Transaccion {
 
     public void setCantidadElementosDescarga(Float cantidadElementosDescarga) {
         this.cantidadElementosDescarga = cantidadElementosDescarga;
+    }
+
+    public Integer getIdAtraco_FK() {
+        return idAtraco_FK;
+    }
+
+    public void setIdAtraco_FK(Integer idAtraco_FK) {
+        this.idAtraco_FK = idAtraco_FK;
     }
     
 }

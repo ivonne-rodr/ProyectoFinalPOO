@@ -10,6 +10,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 
 
@@ -31,8 +32,8 @@ public class TipoPescadoDAO {
             return false;
         }
     }
-    public List<Especie> especie() {
-        List<Especie> lista = new java.util.ArrayList<>();
+    public List<Especie> listar() {
+        List<Especie> lista = new ArrayList<>();
         String sql = "SELECT * FROM TipoPescado";
 
         try (Connection con = ConexionBD.conectar();
