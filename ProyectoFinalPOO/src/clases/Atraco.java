@@ -13,6 +13,9 @@ import java.util.Date;
 public class Atraco {
     private Date fecha;
     private Transaccion transaccion;
+    private String matricula_FK;
+    private String codigo_FK;
+    private Integer idAtraco;
     
     public Atraco(){
         
@@ -36,6 +39,30 @@ public class Atraco {
 
     public void setTransaccion(Transaccion transaccion) {
         this.transaccion = transaccion;
+    }
+
+    public String getMatricula_FK() {
+        return matricula_FK;
+    }
+
+    public void setMatricula_FK(String matricula_FK) {
+        this.matricula_FK = matricula_FK;
+    }
+
+    public String getCodigo_FK() {
+        return codigo_FK;
+    }
+
+    public void setCodigo_FK(String codigo_FK) {
+        this.codigo_FK = codigo_FK;
+    }
+
+    public Integer getIdAtraco() {
+        return idAtraco;
+    }
+
+    public void setIdAtraco(Integer idAtraco) {
+        this.idAtraco = idAtraco;
     }
     
     
