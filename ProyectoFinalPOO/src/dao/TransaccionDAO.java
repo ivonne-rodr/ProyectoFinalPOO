@@ -169,4 +169,37 @@ public class TransaccionDAO {
 
         return transaccion; // Retorna null si no existe
     }
+
+    public Transaccion buscarPorIdAtraco(Integer idAtraco) {
+        String sql = "SELECT * FROM Transaccion WHERE idAtraco_FK = ?";
+        Transaccion transaccion = null;
+
+        try (Connection con = ConexionBD.conectar();
+             PreparedStatement pstmt = con.prepareStatement(sql)) {
+
+            pstmt.setInt(1, idAtraco);
+            
+            try (ResultSet rs = pstmt.executeQuery()) {
+                if (rs.next()) { // 'if' en lugar de 'while' porque es 1 a 1 (máximo una transacción)
+                    transaccion = new Transaccion();
+                    transaccion.setClaveTransaccion(rs.getString("claveTransaccion"));
+                    transaccion.setTipoTransaccion(rs.getString("tipoTransaccion"));
+
+                    Timestamp ts = rs.getTimestamp("fechaTransaccion");
+                    if (ts != null) {
+                        transaccion.setFecha(ts.toLocalDateTime());
+                    }
+
+                    transaccion.setCantidadElementosCarga(rs.getFloat("cantidadElementosCarga"));
+                    transaccion.setCantidadElementosDescarga(rs.getFloat("cantidadElementosDescarga"));
+                    transaccion.setIdAtraco_FK(rs.getInt("idAtraco_FK"));
+                }
+            }
+
+        } catch (SQLException e) {
+            System.err.println("Error al buscar transacción por id de atraco: " + e.getMessage());
+        }
+
+        return transaccion; 
+}
 }
