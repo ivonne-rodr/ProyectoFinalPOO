@@ -24,7 +24,7 @@ import static utilidades.Utilidades.leer;
  */
 public class AdministracionTransaccion {
 
-    public TransaccionDAO transaccionDAO = new TransaccionDAO();
+    
     
     public void menuAdministrativo(){
         
@@ -55,6 +55,7 @@ public class AdministracionTransaccion {
     
     public void mostrarTransacciones(){
         
+        TransaccionDAO transaccionDAO = new TransaccionDAO();
         if(transaccionDAO.Listar().isEmpty()){
             System.out.println("No hay transacciones registradas: ");
         }
@@ -94,6 +95,7 @@ public class AdministracionTransaccion {
         }
         boolean exito;
         Transaccion agregada;
+        TransaccionDAO transaccionDAO = new TransaccionDAO();
         do{
      
             System.out.println("Ingresa la fecha y la hora de la transaccion ");
@@ -171,16 +173,18 @@ public class AdministracionTransaccion {
         
         BarcoDAO barcos = new BarcoDAO();
         PuertoDAO puertos = new PuertoDAO();
-       
+        TransaccionDAO transaccionDAO = new TransaccionDAO ();
         
-        if(barcos.listar( ).isEmpty() && puertos.listar().isEmpty()){
-            System.out.println("No hay ningun barco registrado para registrar"
-                    + " alguna transaccion...");
+        if(barcos.listar( ).isEmpty() || puertos.listar().isEmpty() 
+                || transaccionDAO.Listar().isEmpty()){
+            System.out.println("No hay ningun barco, puerto o transaccion"
+                    + " registrado para registrar");
             
             return;
         }
         
         AtracoDAO atracos = new AtracoDAO();
+        Transaccion editable;
         boolean actualizado;
         Integer id;
         do{
@@ -202,15 +206,16 @@ public class AdministracionTransaccion {
                 }
             }while(bandera);
             
-            Transaccion editable = transacciones.get(id);
+            editable = transacciones.get(id);
             String valor;
             LocalDateTime valorFecha;
             boolean bandera1;
+            Float valorfloat;
+            Integer valorint;
             
             System.out.println(String.format(" Fecha y Hora de transaccion:%s Cambiar por: ",
                                                     editable.getFecha()
                                                  ));
-
             do{
                 bandera1= false;
                 valor = Utilidades.leer.nextLine();
@@ -218,36 +223,183 @@ public class AdministracionTransaccion {
                     try{
                       DateTimeFormatter formato = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
                       valorFecha = LocalDateTime.parse(valor, formato);
-
+                      editable.setFecha(valorFecha);
+                      
                     }catch(DateTimeException ex){
                       System.out.println("Ingresa una fecha y hora valida (yyyy-MM-dd HH:mm)");
                       bandera1 = true;
                     }
                 }
+             
                 
-                
-             System.out.println(String.format("Tipo de transaccion:%s Cambiar por:  ",
+            }while(bandera1); 
+            
+            System.out.println(String.format("Tipo de transaccion:%s Cambiar por:  ",
                                               editable.getTipoTransaccion()));
              valor = Utilidades.leer.nextLine();
              if(!valor.isBlank() && !valor.isEmpty()){
                  editable.setTipoTransaccion(valor);
              }
              
-             System.out.println(String.format("Cantidad de elementos de carga:%s, Cambiar por:"));
-             
-            }while(bandera1); 
+             System.out.println(String.format("Cantidad de elementos de carga:%s, Cambiar por:",   
+                                                editable.getCantidadElementosCarga()));
+             valorfloat = Utilidades.leerFloat(leer);
+            if(valorfloat>=0){
+                editable.setCantidadElementosCarga(valorfloat);
+            }
+            
+            System.out.println(String.format("Cantidade de elementos de descarga:%s, Cambiar por: ",
+                                                editable.getCantidadElementosDescarga()));
+            valorfloat = Utilidades.leerFloat(leer);
+            if(valorfloat >= 0){
+                editable.setCantidadElementosDescarga(valorfloat);
+            }
+            
+            System.out.println(String.format("Atraco al que pertenece:%s, Cambiar por: ",
+                                                editable.getIdAtraco_FK()));
+            valorint = Utilidades.leerInteger(leer);
+            boolean bd;
+            Integer cont = 1;
+            if(valorint >= 0 ){
+                do{
+                    bd = false;
+                    if(cont == 2){
+                        System.out.println("Vuelve a ingresar el atraco...");
+                        valorint = Utilidades.leerInteger(leer);
+                    }
+                    if(atracos.buscarPorId(valorint) != null ){       
+
+                    editable.setIdAtraco_FK(valorint);
+
+                    }else{
+                        System.out.println("Ese atraco no se encuentra...");
+                        bd = true;
+                    }
+                    cont ++;
+                }while(bd);
+            }
+            
+            actualizado = transaccionDAO.actualizar(editable);
+            if(actualizado){
+                System.out.println("La transaccion se editó correctamente");
+                
+            }else{
+                System.out.println("Hubo un error al editar la transaccion..."
+                        + " intentalo de nuevo...");
+                
+            }
             
             
-            
-            
-        }while(false);
+        }while(!actualizado);
     }
     
     public void eliminarTransaccion(){
         
+        if(Utilidades.abortarFuncion(leer)){
+            System.out.println("Saliendo...");
+        }
+        
+        BarcoDAO barcos = new BarcoDAO();
+        PuertoDAO puertos = new PuertoDAO();
+        TransaccionDAO transaccionDAO = new TransaccionDAO ();
+        
+        if(barcos.listar( ).isEmpty() || puertos.listar().isEmpty() 
+                || transaccionDAO.Listar().isEmpty()){
+            System.out.println("No hay ningun barco, puerto o transaccion"
+                    + " registrado para registrar");
+            
+            return;
+        }
+        
+        boolean eliminado;
+        
+        Integer id;
+        do{
+            
+            mostrarTransacciones();
+            
+             boolean bandera;
+             List<Transaccion> transacciones = transaccionDAO.Listar();
+            do{
+                bandera = false;
+                System.out.println("Ingresa el indice de la transaccion a eliminar: ");
+                id = Utilidades.validaicionIntTry(leer);
+                id--;
+
+                if( id < 0 || id >= transacciones.size()){
+                    System.out.println("Identificador no valido...");
+                    System.out.println("Intente de nuevo...");
+                    bandera= true;
+                }
+            }while(bandera);
+            
+            Transaccion aeliminar = transaccionDAO.Listar().get(id);
+            eliminado = transaccionDAO.eliminar(aeliminar.getClaveTransaccion());
+            
+            if(eliminado){
+                System.out.println("Transaccion eliminada correctamente.");
+                
+            }else{
+                System.out.println("Hubo un error al eliminar intentelo"
+                        + " de nuevo...");
+            }
+            
+        }while(!eliminado);    
     }
     
     public void consultarTransaccion(){
         
+        if(Utilidades.abortarFuncion(leer)){
+            System.out.println("Saliendo...");
+        }
+        
+        BarcoDAO barcos = new BarcoDAO();
+        PuertoDAO puertos = new PuertoDAO();
+        TransaccionDAO transaccionDAO = new TransaccionDAO ();
+        
+        if(barcos.listar( ).isEmpty() || puertos.listar().isEmpty() 
+                || transaccionDAO.Listar().isEmpty()){
+            System.out.println("No hay ningun barco, puerto o transaccion"
+                    + " registrado para registrar");
+            
+            return;
+        }
+        
+        Integer id;
+          
+            mostrarTransacciones();
+            
+             boolean bandera;
+             List<Transaccion> transacciones = transaccionDAO.Listar();
+            do{
+                bandera = false;
+                System.out.println("Ingresa el indice de la transaccion a consultar: ");
+                id = Utilidades.validaicionIntTry(leer);
+                id--;
+
+                if( id < 0 || id >= transacciones.size()){
+                    System.out.println("Identificador no valido...");
+                    System.out.println("Intente de nuevo...");
+                    bandera= true;
+                }
+            }while(bandera);
+        
+            Transaccion transaccion = transacciones.get(id);
+            
+            System.out.println("Esta es la transaccion que buscas: ");
+        System.out.println(String.format("""
+                           Fecha y hora de transaccion:%s
+                           Tipo de transaccion:%s
+                           Cantidad de elementos de Carga:%s
+                           Cantidad de elementos de Descarga:%s
+                           Atraco al que pertenece:%s
+                           
+                           """,
+                           transaccion.getFecha(),
+                           transaccion.getTipoTransaccion(),
+                           transaccion.getCantidadElementosCarga(),
+                           transaccion.getCantidadElementosDescarga(),
+                           transaccion.getIdAtraco_FK()
+                ));
     }
 }
