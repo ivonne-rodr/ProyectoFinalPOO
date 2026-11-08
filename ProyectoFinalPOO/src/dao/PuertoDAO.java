@@ -17,6 +17,7 @@ import java.util.List;
  * @author jimiv
  */
 public class PuertoDAO {
+    
     public boolean insertar(Puerto puerto){
         String sql = "INSERT INTO puerto(codigo, pais, cantidadBarcos, ciudad, "
                 + "nombre)VALUES(?, ?, ?, ?, ?)";
@@ -50,8 +51,8 @@ public class PuertoDAO {
                 puerto.setCodigo(rs.getString("codigo"));
                 puerto.setPais(rs.getString("pais"));
                 puerto.setCantidadBarcos(rs.getInt("cantidadBarcos"));
-                puerto.setCiudad("ciudad");
-                puerto.setNombre("nombre");
+                puerto.setCiudad(rs.getString("ciudad"));
+                puerto.setNombre(rs.getString("nombre"));
 
                 lista.add(puerto);
             }

@@ -48,7 +48,6 @@ public class AdministracionBarco {
    
    public  void menuTipoBarco(){
        
-       
        Integer opc;
        do{
            

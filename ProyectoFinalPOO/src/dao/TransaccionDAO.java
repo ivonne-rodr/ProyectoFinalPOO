@@ -20,6 +20,8 @@ import java.util.Date;
  * @author jimiv
  */
 public class TransaccionDAO {
+    
+    
     public boolean insertar(Transaccion transaccion){
         String sql = "INSERT INTO Transaccion(claveTransaccion, tipoTransaccion, "
                 + "fechaTransaccion, cantidadElementosCarga, "
@@ -49,6 +51,8 @@ public class TransaccionDAO {
             return false;
         }
     }
+    
+    
     public List<Transaccion> Listar() {
         List<Transaccion> lista = new ArrayList<>();
         String sql = "SELECT * FROM Transaccion";

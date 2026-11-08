@@ -5,10 +5,17 @@
 package dao;
 
 import clases.Barco;
+import clases.BarcoCarga;
+import clases.BarcoPasajero;
+import clases.BarcoPesca;
+import clases.Especie;
 import conexion.ConexionBD;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
 
 /**
  *
@@ -39,7 +46,7 @@ public class BarcoDAO {
     // 3. MÉTODO PARA ACTUALIZAR UN BARCO
     public boolean actualizar(Barco barco) {
         String sql = "UPDATE Barco SET bandera = ?, nombre = ?, peso = ?,"
-                + "botadura = ? WHERE idUsuario = ?";
+                + "botadura = ? WHERE matricula = ?";
 
         try (Connection con = ConexionBD.conectar();
              PreparedStatement pstmt = con.prepareStatement(sql)) {
@@ -76,5 +83,73 @@ public class BarcoDAO {
         }
     }
 
+    
+    public List<Barco> listar(){
+        
+        List <Barco> barcos = new ArrayList();
+        String sql = "SELECT b.*, c.cantidadContenedores, p.cantidadPasajeros, p.numeroPisos, p.tipoViaje, ps.cantidadToneladas " +
+             "FROM Barco b " +
+             "LEFT JOIN BarcoCarga c ON b.matricula = c.matricula " +
+             "LEFT JOIN BarcoPasajero p ON b.matricula = p.matricula " +
+             "LEFT JOIN BarcoPesca ps ON b.matricula = ps.matricula";
+        
+        try (Connection con = ConexionBD.conectar();
+             java.sql.Statement stmt = con.createStatement();
+             java.sql.ResultSet rs = stmt.executeQuery(sql)) {
+
+            while (rs.next()) {
+
+                String matricula = rs.getString("matricula");
+                String bandera = rs.getString("bandera");
+                String nombre = rs.getString("nombre");
+                double peso = rs.getDouble("peso");
+                Date botadura = rs.getDate("botadura");
+
+                Barco barco = null;
+
+                if (rs.getObject("numContenedores") != null) {
+   
+                    Integer contenedores = rs.getInt("cantidadContenedores");
+                    BarcoCarga carga = new BarcoCarga(bandera, nombre, peso, botadura);
+                    carga.setCantidadContenedores(contenedores);
+                    carga.setMatricula(matricula);
+                    barco = carga;
+
+                } else if (rs.getObject("cantidadPasajeros") != null) {
+                    // Es un barco de pasajeros
+                    Integer cantPasajeros = rs.getInt("cantidadPasajeros");
+                    Integer  numPisos = rs.getInt("numeroPisos");
+                    String tipoViaje = rs.getString("tipoViaje");
+                    BarcoPasajero pasajeros = new BarcoPasajero(bandera, nombre, peso, botadura);
+                    
+                    pasajeros.setMatricula(matricula);
+                    pasajeros.setCantidadPasajeros(cantPasajeros);
+                    pasajeros.setNumeroPisos(numPisos);
+                    pasajeros.setTipoViaje(tipoViaje);
+                    
+                    barco = pasajeros;
+                } else {
+                   Double cantToneladas = rs.getDouble("cantidadToneladas");
+                   EspeciesPecesDAO dao = new EspeciesPecesDAO();
+                   List<Especie> especies = dao.listar();
+                    
+                    BarcoPesca pesca = new BarcoPesca(bandera, nombre, peso, botadura);
+                    pesca.setCantidadToneladas(cantToneladas);
+                    pesca.setEspecies((ArrayList<Especie>) especies);
+                    
+                    barco = pesca;
+                }
+
+                // Como cualquier hijo "es un Barco", se puede agregar sin problemas a la lista general
+                barcos.add(barco);
+            }
+
+        } catch (SQLException e) {
+            System.err.println("Error al listar barcos: " + e.getMessage());
+        }
+
+    return barcos;
+        
+    }
     
 }

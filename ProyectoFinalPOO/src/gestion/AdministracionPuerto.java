@@ -76,7 +76,7 @@ public class AdministracionPuerto {
     
     //Funciones auxiliares
     public boolean hayPuertos(){
-        List<Puerto> puertos = puertoDAO.puertos();
+        List<Puerto> puertos = puertoDAO.listar();
         return  puertos != null && !puertos.isEmpty() ;
     }
     
@@ -86,7 +86,7 @@ public class AdministracionPuerto {
             System.out.println("No hay puertos registrados...");
             return;
         }
-        List<Puerto> puertos = puertoDAO.puertos();
+        List<Puerto> puertos = puertoDAO.listar();
         Integer identificador = 1;
         for(Puerto p : puertos){
             System.out.println(String.format("""
@@ -217,7 +217,7 @@ public class AdministracionPuerto {
   
         do{
             mostrarPuertos();
-            List<Puerto>puertos = puertoDAO.puertos();
+            List<Puerto>puertos = puertoDAO.listar();
             Integer id;
             boolean bandera;
             do{
@@ -296,7 +296,7 @@ public class AdministracionPuerto {
         
         boolean borrado;
         do{
-            List<Puerto> puertos = puertoDAO.puertos();
+            List<Puerto> puertos = puertoDAO.listar();
             mostrarPuertos();
             Integer id;
             boolean bandera;

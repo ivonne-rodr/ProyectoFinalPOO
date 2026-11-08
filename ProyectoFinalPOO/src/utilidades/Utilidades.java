@@ -8,6 +8,9 @@ import java.io.PrintStream;
 import java.io.UnsupportedEncodingException;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.time.DateTimeException;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Date;
 import java.util.InputMismatchException;
 import java.util.Scanner;
@@ -129,6 +132,29 @@ public class Utilidades {
        return dato1;
    }
     
+    public static Float leerFloat(Scanner leer){
+       boolean bandera1;
+       Float dato1 = 0.0f;
+       String dato;
+       do{
+           bandera1 = false;
+            
+            try{
+                dato = leer.nextLine();
+                if(dato == null || dato.isBlank()){
+                    return -1.0f;
+                }
+               dato1 = Float.valueOf(dato);
+            }catch(NumberFormatException ex){
+                System.out.println("Ingresa un numero...");
+                bandera1 = true;
+            }
+           
+       }while(bandera1);
+       
+       return dato1;
+   }
+    
    public static boolean abortarFuncion(Scanner leer){
        
        boolean band;
@@ -204,6 +230,40 @@ public class Utilidades {
                 
                 
     return false;
+   }
+   
+   
+   public static LocalDateTime validarConvertirfechaHora(){
+       
+       String fechaHrString;
+       boolean bandera;
+       LocalDateTime fechaHr;
+       do{
+           fechaHr = null;
+          bandera = false;
+          System.out.println("Ingresa la fecha y hora en el siguiente formato: "
+                  + "yyyy-MM-dd HH:mm");
+          fechaHrString = leer.nextLine();
+       
+          if(!fechaHrString.isBlank() && !fechaHrString.isEmpty()){
+            try{
+              DateTimeFormatter formato = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+              fechaHr = LocalDateTime.parse(fechaHrString, formato);
+              
+            }catch(DateTimeException ex){
+              System.out.println("Ingresa una fecha y hora valida (yyyy-MM-dd HH:mm)");
+                bandera = true;
+          }
+          
+          }else{
+            System.out.println("Ingresa algo, no puede quedar en blanco");
+            bandera = true;
+        }
+          
+       }while(bandera);
+       
+       
+       return fechaHr;  
    }
 
     
