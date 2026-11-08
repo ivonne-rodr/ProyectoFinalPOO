@@ -19,7 +19,7 @@ import java.util.List;
  */
 public class EspeciesPecesDAO {
   public boolean insertar(Especie especie){
-        String sql = "INSERT INTO EspeciePeces(especie, claveGeolocalizacion_FK) "
+        String sql = "INSERT INTO EspeciesPeces(especie, claveGeolocalizacion_FK) "
                 + "VALUES (?, ?)";
         // try-with-resources cierra automáticamente la conexión y el statement al terminar
         try (Connection con = ConexionBD.conectar();

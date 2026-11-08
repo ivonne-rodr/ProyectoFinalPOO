@@ -207,6 +207,7 @@ public class AdministracionBarco {
         switch(opc){
             
             case 1 ->{
+                
                 BarcoPesca barcoPesca = new BarcoPesca(bandera,nombre,peso,botadura);
                 barcoPesca.registrarAtributosUnicos();
                 System.out.println("Así quedó registrado tu barco: ");

@@ -55,7 +55,8 @@ public class BarcoDAO {
             pstmt.setString(2, barco.getNombre());
             pstmt.setDouble(3, barco.getPeso());
             pstmt.setDate(4, new java.sql.Date(barco.getBotadura().getTime())); // El WHERE que identifica al usuario
-
+            pstmt.setString(5, barco.getMatricula());
+            
             int filasAfectadas = pstmt.executeUpdate();
             return filasAfectadas > 0;
 
@@ -107,7 +108,7 @@ public class BarcoDAO {
 
                 Barco barco = null;
 
-                if (rs.getObject("numContenedores") != null) {
+                if (rs.getObject("cantidadContenedores") != null) {
    
                     Integer contenedores = rs.getInt("cantidadContenedores");
                     BarcoCarga carga = new BarcoCarga(bandera, nombre, peso, botadura);
