@@ -44,13 +44,13 @@ public class BarcoPescaDAO {
             }
             if (barco.getEspecies() != null && !barco.getEspecies().isEmpty()) {
                 try (PreparedStatement pstmt3 = con.prepareStatement(sqlEspecie)) {
-                    for (Especie especie : barco.getEspecies()) {
+                    for (Especie especie : barco.getEspecies()) { // Funciona perfectamente si getEspecie regresa List o ArrayList
                         pstmt3.setString(1, especie.getNombreEspeciePez());
                         pstmt3.setString(2, barco.getMatricula());
                         pstmt3.executeUpdate();
                     }
                 }
-            }
+             }
 
             con.commit(); 
             return true;
@@ -205,8 +205,8 @@ public class BarcoPescaDAO {
 
         return barco; // Retorna el usuario encontrado o null si no existe
     }
-    private ArrayList<Especie> cargarEspecies(Connection con, String matricula) throws SQLException {
-        ArrayList<Especie> especiesLista = new ArrayList<>();
+    private List<Especie> cargarEspecies(Connection con, String matricula) throws SQLException {
+        List<Especie> especiesLista = new ArrayList<>();
         String sql = "SELECT nombre FROM TipoPescado WHERE matricula_FK = ?";
 
         try (PreparedStatement pstmt = con.prepareStatement(sql)) {
