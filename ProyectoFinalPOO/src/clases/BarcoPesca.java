@@ -6,6 +6,7 @@ package clases;
 
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 import utilidades.Utilidades;
 import static utilidades.Utilidades.leer;
 
@@ -15,7 +16,7 @@ import static utilidades.Utilidades.leer;
  */
 public class BarcoPesca extends Barco {
     private Double cantidadToneladas;
-    private ArrayList<Especie> especies;
+    private List<Especie> especies = new ArrayList();
     
     public BarcoPesca(){
         especies = new ArrayList();
@@ -35,7 +36,7 @@ public class BarcoPesca extends Barco {
         this.cantidadToneladas = cantidadToneladas;
     }
 
-    public ArrayList<Especie> getEspecies() {
+    public List<Especie> getEspecies() {
         return especies;
     }
 
@@ -95,7 +96,7 @@ public class BarcoPesca extends Barco {
                 System.out.println("Ingresa especies que tiene el barco "
                         + "(Deje un salto de linea para terminar): ");
                  String especimen;
-
+                 
                  do{
                      System.out.print(contador++ + ".-" );
                      especimen = Utilidades.leer.nextLine();

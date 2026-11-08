@@ -21,7 +21,7 @@ public class ConexionBD {
                 + "databaseName=SistemaPortuarioPOO;encrypt=true;"
                 + "trustServerCertificate=true;";
         String usuario = "sa";
-        String password = "LalitaChirrin16102005";
+        String password = "PasswordFEI2026!";
 
         try {
             Connection conexion = DriverManager.getConnection(url, usuario, password);
