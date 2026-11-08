@@ -4,7 +4,7 @@
  */
 package dao;
 
-import clases.Barco;
+
 import clases.BarcoPasajero;
 import conexion.ConexionBD;
 import java.sql.Connection;
@@ -17,7 +17,7 @@ import java.util.List;
  *
  * @author jimiv
  */
-public class BarcoPasajeroDAO extends BarcoDAO {
+public class BarcoPasajeroDAO {
 
     public boolean insertar(BarcoPasajero barco) {
         String sqlBarco = "INSERT INTO Barco(matricula, bandera, nombre, peso, botadura) VALUES(?, ?, ?, ?, ?)";
@@ -50,6 +50,7 @@ public class BarcoPasajeroDAO extends BarcoDAO {
         }
     }
     
+  
     public List<BarcoPasajero> listar() {
     List<BarcoPasajero> lista = new java.util.ArrayList<>();
     String sql = "SELECT b.matricula, b.bandera, b.nombre, b.peso, "
@@ -115,7 +116,7 @@ public class BarcoPasajeroDAO extends BarcoDAO {
         }
     }
     
-   @Override
+ 
    public boolean eliminar(String matricula) {
     String sqlPasajero = "DELETE FROM BarcoPasajero WHERE matricula = ?";
     String sqlBarco = "DELETE FROM Barco WHERE matricula = ?";
