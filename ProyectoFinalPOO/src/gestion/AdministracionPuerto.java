@@ -4,8 +4,13 @@
  */
 package gestion;
 
+import clases.Atraco;
+import clases.Barco;
 import clases.Puerto;
+import dao.AtracoDAO;
+import dao.BarcoDAO;
 import dao.PuertoDAO;
+import dao.TransaccionDAO;
 import java.util.List;
 import utilidades.Utilidades;
 import static utilidades.Utilidades.leer;
@@ -37,7 +42,8 @@ public class AdministracionPuerto {
                               2.- Editar Puerto
                               3.- Eliminar Puerto
                               4.- Consultar Puerto
-                              5.- Salir 
+                              5.- Atracar barco
+                              6.- Salir 
                               > """;
 
                     System.out.println(menu);
@@ -48,10 +54,11 @@ public class AdministracionPuerto {
                         case 2 -> edicionPuerto();
                         case 3 -> eliminarPuerto();
                         case 4 -> consultarPuerto();
-                        case 5 -> System.out.println("Saliendo...");
+                        case 5 -> atracarBarcoEnPuerto();
+                        case 6 -> System.out.println("Saliendo...");
                         default -> System.out.println("Error. opción elegida erronea.");
                     }
-            }while(opcion!=5);
+            }while(opcion!=6);
     }
     
     public void mostrarMenuGeneral(){
@@ -368,4 +375,56 @@ public class AdministracionPuerto {
     
     }
     
+    public void atracarBarcoEnPuerto(){
+        
+        if(Utilidades.abortarFuncion(leer)){
+            System.out.println("Saliendo...");
+        }
+        
+        BarcoDAO barcos = new BarcoDAO();
+        PuertoDAO puertos = new PuertoDAO();
+
+        if(barcos.listar( ).isEmpty() || puertos.listar().isEmpty()){
+            System.out.println("No hay ningun barco o puerto registrado... ");
+            
+            return;
+        }
+        
+        AtracoDAO atraco = new AtracoDAO();
+        Atraco atracoregistrado = new Atraco();
+        boolean exito;
+        do{
+           
+            mostrarPuertos();
+            List <Barco> barquitos = barcos.listar();
+            for(Barco b : barquitos ){
+                System.out.println(String.format("""
+                                                 Matricula del barco: %s,
+                                                 Nombre del barco:%s
+                                                 """,
+                                                 b.getMatricula(),
+                                                 b.getNombre()));
+            }
+            
+            System.out.println("introduce el codigo del barco que va a atracar: ");
+            String matricula = Utilidades.leer.nextLine();
+            atracoregistrado.setMatricula_FK(matricula);
+            
+            System.out.println("Introduce el codigo del puerto que va a ser atracado: ");
+            String codigo = Utilidades.leer.nextLine();
+            atracoregistrado.setCodigo_FK(codigo);
+            
+            exito = atraco.insertar(atracoregistrado);
+            
+            if(exito ){
+                System.out.println("El atraco se registro con exito");
+            }else{
+                System.out.println("El atraco no se registro correctamente..."
+                        + "Intenta de nuevo (revisa la matricula o el codigo)...");
+            }
+            
+            
+        }while(!exito);
+        
+    }
 }
