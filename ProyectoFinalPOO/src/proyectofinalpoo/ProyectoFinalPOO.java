@@ -6,6 +6,7 @@ package proyectofinalpoo;
 
 import gestion.AdministracionBarco;
 import gestion.AdministracionPuerto;
+import gestion.AdministracionTransaccion;
 import gestion.AdministracionUsuario;
 import gestion.AdministracionZonaPesquera;
 import utilidades.Utilidades;
@@ -27,7 +28,7 @@ public class ProyectoFinalPOO {
         AdministracionPuerto adminPuerto = new AdministracionPuerto();
         AdministracionUsuario adminUsuario = new AdministracionUsuario();
         AdministracionBarco adminBarco = new AdministracionBarco();
-
+        AdministracionTransaccion adminTransaccion = new AdministracionTransaccion();
         Utilidades.utilidades();
         
         //variable
@@ -50,13 +51,15 @@ public class ProyectoFinalPOO {
                             case 1 -> adminUsuario.menuUsuarioAdministrativo();
                             case 2 -> adminPuerto.mostrarMenu();
                             case 3 -> adminZona.mostrarMenu();
-                            case 4 ->adminBarco.menuTipoBarco();
+                            case 4 -> adminBarco.menuTipoBarco();
+                            case 5 -> adminTransaccion.menuAdministrativo();
                             default -> System.out.println("Error. "
                                    + "opción erronea...");
                             case 20 ->System.out.println("Hasta luego, "
                                             + "saliendo del programa...");
                     }
                     }while(opcion!=20);
+                    
                     }else if("GENERAL".equals(tipoUsuario)){
                             do{
                                 menuGeneral();
@@ -66,13 +69,13 @@ public class ProyectoFinalPOO {
                                     case 2 -> adminPuerto.mostrarMenuGeneral();
                                     case 3 -> adminZona.mostrarMenuGeneral();
                                     case 4 -> adminBarco.mostrarMenuGeneral();
-                                    //case 4 ->
+                                    case 5 -> adminTransaccion.menuGeneral();
                                     default -> System.out.println("Error."
                                             + "opción erronea");
-                                    case 5 -> System.out.println("Hasta luego, "
+                                    case 6 -> System.out.println("Hasta luego, "
                                             + "saliendo del programa...");
                                 }
-                            }while(opcion != 5);
+                            }while(opcion != 6);
                         }
                 }
                 case 3 -> System.out.println("Hasta luego, saliendo del "
@@ -104,6 +107,7 @@ public class ProyectoFinalPOO {
                                         2.- Administrar Puerto
                                         3.- Administrar Zonas Pesqueras
                                         4.- Administrar Barcos
+                                        5.- Administrar transacciones
                                         
                                         20.- Salir
                                         > """));
@@ -115,7 +119,8 @@ public class ProyectoFinalPOO {
                                          2.- Administrar Puerto
                                          3.- Administrar Zonas Pesqueras
                                          4.- Administrar barcos
-                                         5.- salir
+                                         5.- Administrar Transacciones
+                                         6.- salir
                                          > """);
     }
     

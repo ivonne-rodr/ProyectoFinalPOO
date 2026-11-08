@@ -107,11 +107,14 @@ public class AdministracionZonaPesquera {
             return;        
         }
            
-        ArrayList<Especie> especies = new ArrayList();
-        boolean bandLatitud = false;
-        boolean bandLongitud = false;
+       
+        boolean exito;
+        do {
+            ArrayList<Especie> especies = new ArrayList();
+            boolean bandLatitud = false;
+            boolean bandLongitud = false;
         
-        System.out.println("Introduce los datos de la Zona Pesquera: ");
+            System.out.println("Introduce los datos de la Zona Pesquera: ");
         
         //lectura de latitud
         Double latitud;
@@ -164,10 +167,12 @@ public class AdministracionZonaPesquera {
         }while( !especimen.isBlank() );
         
         ZonaPesquera zona = new ZonaPesquera(latitud, longitud, radioKm, especies);
-        zonaPesqueraDAO.insertar(zona);
+        exito = zonaPesqueraDAO.insertar(zona);
         
-        System.out.println("Tu zona pesquera queda registrado asi: ");
-        System.out.println(String.format("""
+        
+         if(exito){
+            System.out.println("Tu zona pesquera queda registrado asi: ");
+            System.out.println(String.format("""
                                         -Clave de geolocalizacion de la zona:%s
                                         -Latitud de la zona: %s
                                         -longitud de la zona: %s
@@ -179,37 +184,28 @@ public class AdministracionZonaPesquera {
                                         zona.getRadioKm()
                                         ));
             
-        System.out.println("Especies de la zona: " );
-        for(Especie e : zona.getEspecies()){
-            System.out.println(String.format("""
-                                              Nombre de especie:%s
-                                              """,
-                                              e.getNombreEspeciePez()));
-            }
-        
-        
-        String opcion;
-        boolean band;
-        do{
-            band = false;
-            System.out.println("Si un dato es incorrecto teclea si para editarlo"
-                    + " sino, presiona no para continuar");
+            System.out.println("Especies de la zona: " );
+            for(Especie e : zona.getEspecies()){
+                System.out.println(String.format("""
+                                                  Nombre de especie:%s
+                                                  """,
+                                                  e.getNombreEspeciePez()));
+                }
 
-            opcion = Utilidades.leer.nextLine();
 
-            if(!opcion.equalsIgnoreCase("si") && !opcion.equalsIgnoreCase("no")){
-                System.out.println("Solo puedes ingresar si/no");
-                band = true;
-            }
-            
-            if(opcion.equalsIgnoreCase("si")){
+            if(Utilidades.editarDatos()){
                 edicionZona();
-            }   
-            if(opcion.equalsIgnoreCase("no")){
-                System.out.println("Registrado correctamente, saliendo...");
             }
+            System.out.println("Zona ingresada con exito...");
             
-        }while(band);
+            }else{
+                    System.out.println("Error en el ingreso de la zona..");
+            }
+        
+        }while(!exito);
+        
+        
+        
         
     }//Se cierra funcion registrarZona
     

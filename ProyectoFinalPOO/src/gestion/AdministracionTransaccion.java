@@ -24,14 +24,13 @@ import static utilidades.Utilidades.leer;
  */
 public class AdministracionTransaccion {
 
+    public  TransaccionDAO transaccionDAO = new TransaccionDAO();
     
     
     public void menuAdministrativo(){
         
-        boolean bandera;
         Integer opcion;
         do{
-            bandera = false;
         System.out.println("""
                            1.- Registrar transacción 
                            2.- Editar transaccion
@@ -45,14 +44,37 @@ public class AdministracionTransaccion {
         
             case 1 -> registrarTransaccion();
             case 2 -> editarTransaccion();
-            case 4 -> eliminarTransaccion();
-            case 5 -> consultarTransaccion();
+            case 3 -> eliminarTransaccion();
+            case 4 -> consultarTransaccion();
+            default -> System.out.println("Opcion incorrecta...");
         }
         
-        }while(bandera);        
+        }while(opcion!=5);        
         
     }
     
+    public void menuGeneral(){
+       
+        Integer opcion;
+        do{
+           
+        System.out.println("""
+                           1.- Consultar transacción
+                           2.- Salir
+                           """);
+        
+        System.out.println("Ingresa tu opcion: ");
+        opcion = Utilidades.leerInteger(leer);
+        
+        switch(opcion ){
+        
+            case 1 -> consultarTransaccion();
+            case 2 -> System.out.println("Saliendo...");
+            default -> System.out.println("Opcion incorrecta...");
+        }
+        
+        }while(opcion!=2);      
+    }
     public void mostrarTransacciones(){
         
         TransaccionDAO transaccionDAO = new TransaccionDAO();
@@ -95,7 +117,7 @@ public class AdministracionTransaccion {
         }
         boolean exito;
         Transaccion agregada;
-        TransaccionDAO transaccionDAO = new TransaccionDAO();
+       
         do{
      
             System.out.println("Ingresa la fecha y la hora de la transaccion ");
@@ -133,16 +155,9 @@ public class AdministracionTransaccion {
 
             exito = transaccionDAO.insertar(agregada);
 
-             if(exito){
-                    System.out.println("Transaccion ingresada con exito...");
-                }else{
-                    System.out.println("Error en el ingreso de la Transaccion...");
-                }
-        }while(!exito);
-        
-        
-        System.out.println("Asi queda registrada la transaccion: ");
-        System.out.println(String.format("""
+            if(exito){
+                System.out.println("Asi queda registrada la transaccion: ");
+                System.out.println(String.format("""
                            Fecha y hora de transaccion:%s
                            Tipo de transaccion:%s
                            Cantidad de elementos de Carga:%s
@@ -154,14 +169,22 @@ public class AdministracionTransaccion {
                            agregada.getTipoTransaccion(),
                            agregada.getCantidadElementosCarga(),
                            agregada.getCantidadElementosDescarga(),
-                           agregada.getIdAtraco_FK()
-                ));
+                           agregada.getIdAtraco_FK()));
         
-        if(Utilidades.editarDatos()){
-            editarTransaccion();
-        }else{
-            System.out.println("Transaccion ingresada correctamente.");
-        }
+                if(Utilidades.editarDatos()){
+                    editarTransaccion();
+                }
+                
+                System.out.println("Transaccion ingresada con exito...");
+                
+            }else{
+                    System.out.println("Error en el ingreso de la Transaccion...");
+            }
+        
+        }while(!exito);
+        
+        
+       
         
     }
     

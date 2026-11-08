@@ -10,7 +10,6 @@ import clases.Puerto;
 import dao.AtracoDAO;
 import dao.BarcoDAO;
 import dao.PuertoDAO;
-import dao.TransaccionDAO;
 import java.util.List;
 import utilidades.Utilidades;
 import static utilidades.Utilidades.leer;
@@ -172,21 +171,13 @@ public class AdministracionPuerto {
 
 
             puertonuevo = new Puerto(nombre, cantidadbarcos, ciudad,
-                                            pais);
+                                            pais);  
 
             exito = puertoDAO.insertar(puertonuevo);
 
             if(exito){
-                System.out.println("Puerto ingresado con exito...");
-            }else{
-                System.out.println("Error en el ingreso del puerto...");
-            }
-            
-        }while(!exito);
-        
-        
-        System.out.println("Tu puerto queda registrado asi: ");
-        System.out.println(String.format("""
+                System.out.println("Tu puerto queda registrado asi: ");
+                System.out.println(String.format("""
                                          -Codigo del Puerto:%s
                                          -Nombre del Puerto:%s
                                          -Ciudad de Origen:%s
@@ -199,10 +190,19 @@ public class AdministracionPuerto {
                                          puertonuevo.getPais(),
                                          puertonuevo.getCantidadBarcos()));
         
-        if(Utilidades.editarDatos()){
-            edicionPuerto();
-        }
-        
+                if(Utilidades.editarDatos()){
+                    edicionPuerto();
+                }
+                
+                System.out.println("Puerto ingresado con exito...");
+                
+            }else{
+                
+                System.out.println("Error en el ingreso del puerto...");
+            }
+            
+        }while(!exito);
+
     }
     
     
