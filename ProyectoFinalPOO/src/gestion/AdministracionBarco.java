@@ -326,58 +326,78 @@ public class AdministracionBarco {
         boolean exito;
         do{
             mostrarBarcos();
-        Integer id;
-        boolean bandera;
-        do{
-            bandera = false;
-            System.out.println("Ingresa el indice del barco a editar: ");
-            id = Utilidades.validaicionIntTry(leer);
-            id--;
-              if( id < 0 || id >= barcos.size()){
-                System.out.println("Identificador no valido...");
-                System.out.println("Intente de nuevo...");
-                bandera= true;
+            Integer id;
+            boolean bandera;
+            do{
+                bandera = false;
+                System.out.println("Ingresa el indice del barco a editar: ");
+                id = Utilidades.validaicionIntTry(leer);
+                id--;
+                  if( id < 0 || id >= barcos.size()){
+                    System.out.println("Identificador no valido...");
+                    System.out.println("Intente de nuevo...");
+                    bandera= true;
+                }
+
+            }while(bandera);
+
+            Barco barcoSeleccionado = barcos.get(id);
+            Barco editable = barcoSeleccionado;
+
+            if(barcoSeleccionado instanceof BarcoPesca){
+                editable = barcospescaDAO.buscarPorId(barcoSeleccionado.getMatricula());
             }
-              
-        }while(bandera);
-        
-        Barco editable = barcos.get(id);
-        String valor;
-        Double valor1;
-        System.out.println("Introduce los nuevos datos del barco: ");
-        System.out.println("Si no deseas cambiar alguno de los datos, "
-                + "solo da Enter...");
-        
-        System.out.println(String.format("Bandera del barco:%s , Cambiar por: "
-                ,editable.getBandera()));
-        valor = Utilidades.leer.nextLine();
-        if(!valor.isBlank() && !valor.isEmpty()){
-            editable.setBandera(valor);
-        }
-        System.out.println(String.format("Nombre del barco:%s, Cambiar por: ",
-                            editable.getNombre()));
-        valor = Utilidades.leer.nextLine();
-        if(!valor.isBlank() && !valor.isEmpty()){
-            editable.setNombre(valor);
-        }
-        
-        System.out.println(String.format("Peso del barco:%s, Cambiar por: ",
-                                        editable.getPeso()));
-        valor1 = Utilidades.leerDouble(leer);
-        if(valor1 >=0){
-            editable.setPeso(valor1);
-        }
-        
-        editable.editarAtributosUnicos();
-        
-        exito = barcosDAO.actualizar(editable);
-        if(exito ){
-            System.out.println("El barco se actualizo correctamente... ");
-            
-        }else{
-            System.out.println("El  barco no se pudo actualizar,"
-                    + "intenta de nuevo...");
-        }
+
+            if(barcoSeleccionado instanceof BarcoCarga){
+                editable = barcoscargaDAO.buscarPorId(barcoSeleccionado.getMatricula());
+            }
+
+            if(barcoSeleccionado instanceof BarcoPasajero){
+                editable = barcospasajerosDAO.buscarPorId(barcoSeleccionado.getMatricula());
+            }
+
+            String valor;
+            Double valor1;
+            System.out.println("Introduce los nuevos datos del barco: ");
+            System.out.println("Si no deseas cambiar alguno de los datos, "
+                    + "solo da Enter...");
+
+            System.out.println(String.format("Bandera del barco:%s , Cambiar por: "
+                    ,editable.getBandera()));
+            valor = Utilidades.leer.nextLine();
+            if(!valor.isBlank() && !valor.isEmpty()){
+                editable.setBandera(valor);
+            }
+            System.out.println(String.format("Nombre del barco:%s, Cambiar por: ",
+                                editable.getNombre()));
+            valor = Utilidades.leer.nextLine();
+            if(!valor.isBlank() && !valor.isEmpty()){
+                editable.setNombre(valor);
+            }
+
+            System.out.println(String.format("Peso del barco:%s, Cambiar por: ",
+                                            editable.getPeso()));
+            valor1 = Utilidades.leerDouble(leer);
+            if(valor1 >=0){
+                editable.setPeso(valor1);
+            }
+
+            editable.editarAtributosUnicos();
+
+
+            switch (editable) {
+                case BarcoPesca barcoPesca -> exito = barcospescaDAO.actualizar(barcoPesca);
+                case BarcoCarga barcoCarga -> exito = barcoscargaDAO.actualizar(barcoCarga);
+                case BarcoPasajero barcoPasajero -> exito = barcospasajerosDAO.actualizar(barcoPasajero); // o como se llame tu DAO de pasajeros
+                default -> exito = barcosDAO.actualizar(editable);
+            }
+
+            if(exito){
+                System.out.println("El barco se actualizo correctamente... ");
+            }else{
+                System.out.println("El barco no se pudo actualizar, intenta de nuevo...");
+            }
+
         }while(!exito);
 
     }
@@ -417,6 +437,8 @@ public class AdministracionBarco {
         
         Barco aeliminar = barcos.get(id);
         exito = barcosDAO.eliminar(aeliminar.getMatricula());
+        
+        
         if(exito ){
             System.out.println("Elemento eliminado de manera correcta...");
         }else{

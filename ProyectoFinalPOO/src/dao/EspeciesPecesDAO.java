@@ -36,7 +36,7 @@ public class EspeciesPecesDAO {
     }
     public List<Especie> listar() {
         List<Especie> lista = new ArrayList<>();
-        String sql = "SELECT * FROM EspeciePeces";
+        String sql = "SELECT * FROM EspeciesPeces";
 
         try (Connection con = ConexionBD.conectar();
              java.sql.Statement stmt = con.createStatement();

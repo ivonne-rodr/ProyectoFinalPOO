@@ -136,7 +136,7 @@ public class BarcoDAO {
                     
                     BarcoPesca pesca = new BarcoPesca(bandera, nombre, peso, botadura);
                     pesca.setCantidadToneladas(cantToneladas);
-                    pesca.setEspecies((ArrayList<Especie>) especies);
+                    pesca.setEspecies((List<Especie>) especies);
                     
                     barco = pesca;
                 }

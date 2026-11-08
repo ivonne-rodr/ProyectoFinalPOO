@@ -58,7 +58,7 @@ public class BarcoPesca extends Barco {
                                                       e.getNombreEspeciePez()));
                     }
     }
-
+    /*
     @Override
     public void editarAtributosUnicos() {
        String valor;
@@ -84,8 +84,60 @@ public class BarcoPesca extends Barco {
             }
             
         }while( !valor.isBlank() );
-    }
+    }*/
 
+    @Override
+    public void editarAtributosUnicos() {
+        String valor;
+        Double valorD;
+        
+        System.out.format("La cantidad de toneladas es: %s, Cambiar por (Enter para dejar igual): ", 
+                            this.cantidadToneladas);
+        // Ojo: si tu Utilidades.leerDouble() no maneja bien los Enters vacíos, 
+        // asegúrate de validarlo, pero supongamos que tu lógica actual funciona bien para el número:
+        valorD = Utilidades.leerDouble(leer);
+        if(valorD != null && valorD >= 0){
+            this.setCantidadToneladas(valorD);
+        }
+        
+        // --- MOSTRAR LAS ESPECIES ACTUALES BONITAS ---
+        System.out.println("\nEspecies actuales del barco:");
+        if (getEspecies() != null && !getEspecies().isEmpty()) {
+            for (int i = 0; i < getEspecies().size(); i++) {
+                System.out.println("  " + (i + 1) + ".- " + getEspecies().get(i).getNombreEspeciePez());
+            }
+        } else {
+            System.out.println("  (No tiene especies registradas)");
+        }
+
+        System.out.println("\n¿Deseas reemplazar las especies? (Escribe 'si' para cambiarlas o presiona Enter para conservarlas): ");
+        String decision = Utilidades.leer.nextLine();
+
+        if (decision.equalsIgnoreCase("si")) {
+            List<Especie> nuevasEspecies = new ArrayList<>();
+            Integer contador = 1;
+            System.out.println("Ingresa las nuevas especies (Deje un salto de línea en blanco para terminar): ");
+            
+            String especimen;
+            do {
+                System.out.print(contador++ + ".- ");
+                especimen = Utilidades.leer.nextLine();
+                if (!especimen.isBlank()) {
+                    nuevasEspecies.add(new Especie(especimen));
+                }
+            } while (!especimen.isBlank());
+
+            // Solo actualizamos si el usuario realmente escribió algo nuevo
+            if (!nuevasEspecies.isEmpty()) {
+                this.setEspecies(nuevasEspecies);
+                System.out.println("¡Especies actualizadas con éxito!");
+            }
+        } else {
+            System.out.println("Se conservan las especies anteriores.");
+        }
+    }
+    
+    
     @Override
     public void registrarAtributosUnicos() {
 
