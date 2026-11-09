@@ -135,6 +135,7 @@ public class BarcoDAO {
                    List<Especie> especies = dao.listar();
                     
                     BarcoPesca pesca = new BarcoPesca(bandera, nombre, peso, botadura);
+                    pesca.setMatricula(matricula);
                     pesca.setCantidadToneladas(cantToneladas);
                     pesca.setEspecies((List<Especie>) especies);
                     
