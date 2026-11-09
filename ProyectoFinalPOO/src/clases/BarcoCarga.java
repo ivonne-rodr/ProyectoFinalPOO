@@ -1,17 +1,9 @@
- /*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package clases;
 
 import java.util.Date;
 import utilidades.Utilidades;
 import static utilidades.Utilidades.leer;
 
-/**
- *
- * @author jimiv
- */
 public class BarcoCarga extends Barco {
     public Integer cantidadContenedores;
     
@@ -22,8 +14,6 @@ public class BarcoCarga extends Barco {
     public BarcoCarga(String bandera,String nombre, Double peso, Date botadura){
         super(bandera, nombre, peso, botadura);
     }
-    
-    
     
     public BarcoCarga(Integer cantidadContenedores){
         this.cantidadContenedores = cantidadContenedores;
@@ -46,8 +36,9 @@ public class BarcoCarga extends Barco {
     @Override
     public void editarAtributosUnicos() {
         Integer valor;
-        System.out.println(String.format("Cantidad de contenedores:%s Cambiar por:",
-                                    this.getCantidadContenedores()));
+        System.out.println(String.format("Cantidad de contenedores:%s "
+                                            + "Cambiar por:",
+                                            this.getCantidadContenedores()));
         valor = Utilidades.leerInteger(leer);
         if(valor>=0){
             this.setCantidadContenedores(valor);
@@ -59,8 +50,7 @@ public class BarcoCarga extends Barco {
     public void registrarAtributosUnicos() {
        System.out.println("Ingresa la cantidad de contenendores "
                         + "del barco: ");
-                this.cantidadContenedores = Utilidades.leerInteger(leer);
+        this.cantidadContenedores = Utilidades.leerInteger(leer);
     }
-    
     
 }

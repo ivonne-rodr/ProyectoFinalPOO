@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package clases;
 
 import dao.BarcoPescaDAO;
@@ -12,10 +8,6 @@ import java.util.List;
 import utilidades.Utilidades;
 import static utilidades.Utilidades.leer;
 
-/**
- *
- * @author jimiv
- */
 public class BarcoPesca extends Barco {
     private Double cantidadToneladas;
     private List<Especie> especies = new ArrayList();
@@ -27,8 +19,6 @@ public class BarcoPesca extends Barco {
     public BarcoPesca(String bandera, String nombre, Double peso, Date botadura){
         super(bandera, nombre, peso, botadura);
     }
-    
-    
 
     public Double getCantidadToneladas() {
         return cantidadToneladas;
@@ -45,7 +35,6 @@ public class BarcoPesca extends Barco {
     public void setEspecies(List<Especie> especies) {
         this.especies = especies;
     }
-    
     
     @Override
     public void mostrarAtributosUnicos() {
@@ -70,13 +59,13 @@ public class BarcoPesca extends Barco {
                                                       e.getNombreEspeciePez()));
                     }
                 
-        System.out.println("Estas son las zonas a las que ha entrado el barco:");
+        System.out.println("Estas son las zonas a las "
+                            + "que ha entrado el barco:");
         List <BarcoZonaPesquera > zonas = bzDAO.Listar();
         List <BarcoZonaPesquera> auxiliar = new ArrayList();
         for(BarcoZonaPesquera b : zonas){
             if(b.getMatricula_FK().equalsIgnoreCase(this.getMatricula())){
                 auxiliar.add(b);
-            
             }
         }
         
@@ -87,7 +76,6 @@ public class BarcoPesca extends Barco {
                                              Fecha Salida:%s
                                              Matricula del barco:%S
                                              Clave geolocalizacion:%s
-                                             
                                              """,
                                                 b.getIdNavegacion(),
                                                 b.getFechaHoraEntrada(),

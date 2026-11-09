@@ -1,15 +1,7 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package clases;
 
 import java.util.Date;
 
-/**
- *
- * @author jimiv
- */
 public class Atraco {
     private Date fecha;
     private Transaccion transaccion;
@@ -64,6 +56,5 @@ public class Atraco {
     public void setIdAtraco(Integer idAtraco) {
         this.idAtraco = idAtraco;
     }
-    
     
 }

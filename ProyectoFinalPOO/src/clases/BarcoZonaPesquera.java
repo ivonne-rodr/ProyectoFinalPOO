@@ -1,15 +1,7 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package clases;
 
 import java.time.LocalDateTime;
 
-/**
- *
- * @author jimiv
- */
 public class BarcoZonaPesquera {
    private LocalDateTime fechaHoraEntrada;
    private LocalDateTime fechaHoaraSalida;
@@ -21,7 +13,9 @@ public class BarcoZonaPesquera {
        
    }
 
-    public BarcoZonaPesquera(LocalDateTime fechaHoraEntrada, LocalDateTime fechaHoaraSalida, String matricula, String clave) {
+    public BarcoZonaPesquera(LocalDateTime fechaHoraEntrada, 
+                            LocalDateTime fechaHoaraSalida, String matricula, 
+                            String clave) {
         this.fechaHoraEntrada = fechaHoraEntrada;
         this.fechaHoaraSalida = fechaHoaraSalida;
         this.claveGeolocalizacion_FK = clave;
