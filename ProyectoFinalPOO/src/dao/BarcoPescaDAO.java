@@ -205,7 +205,7 @@ public class BarcoPescaDAO {
 
         return barco; // Retorna el usuario encontrado o null si no existe
     }
-    private List<Especie> cargarEspecies(Connection con, String matricula) throws SQLException {
+    public List<Especie> cargarEspecies(Connection con, String matricula) throws SQLException {
         List<Especie> especiesLista = new ArrayList<>();
         String sql = "SELECT nombre FROM TipoPescado WHERE matricula_FK = ?";
 

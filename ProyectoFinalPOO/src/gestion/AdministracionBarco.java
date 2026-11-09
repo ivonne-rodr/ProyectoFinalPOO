@@ -436,7 +436,10 @@ public class AdministracionBarco {
         }while(bandera);
         
         Barco aeliminar = barcos.get(id);
-        exito = barcosDAO.eliminar(aeliminar.getMatricula());
+        exito = barcospescaDAO.eliminar(aeliminar.getMatricula());
+        if(exito){
+            barcosDAO.eliminar(aeliminar.getMatricula());
+        }
         
         
         if(exito ){

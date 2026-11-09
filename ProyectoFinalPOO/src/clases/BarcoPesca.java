@@ -4,6 +4,7 @@
  */
 package clases;
 
+import dao.BarcoPescaDAO;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -47,6 +48,15 @@ public class BarcoPesca extends Barco {
     
     @Override
     public void mostrarAtributosUnicos() {
+        BarcoPescaDAO barcopescaDAO = new BarcoPescaDAO();
+        
+        if (this.getMatricula() != null) {
+            BarcoPesca fresco = barcopescaDAO.buscarPorId(this.getMatricula());
+            if (fresco != null && fresco.getEspecies() != null) {
+                this.setEspecies(fresco.getEspecies());
+            }
+        }
+        
        System.out.println(String.format("""
                                         Cantidad de Toneladas:%s
                                         """, cantidadToneladas));
