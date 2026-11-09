@@ -5,6 +5,7 @@
 package clases;
 
 import dao.BarcoPescaDAO;
+import dao.BarcoZonaDAO;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -49,6 +50,7 @@ public class BarcoPesca extends Barco {
     @Override
     public void mostrarAtributosUnicos() {
         BarcoPescaDAO barcopescaDAO = new BarcoPescaDAO();
+        BarcoZonaDAO bzDAO = new BarcoZonaDAO();
         
         if (this.getMatricula() != null) {
             BarcoPesca fresco = barcopescaDAO.buscarPorId(this.getMatricula());
@@ -67,6 +69,33 @@ public class BarcoPesca extends Barco {
                                                       """,
                                                       e.getNombreEspeciePez()));
                     }
+                
+        System.out.println("Estas son las zonas a las que ha entrado el barco:");
+        List <BarcoZonaPesquera > zonas = bzDAO.Listar();
+        List <BarcoZonaPesquera> auxiliar = new ArrayList();
+        for(BarcoZonaPesquera b : zonas){
+            if(b.getMatricula_FK().equalsIgnoreCase(this.getMatricula())){
+                auxiliar.add(b);
+            
+            }
+        }
+        
+        for(BarcoZonaPesquera b : auxiliar){
+            System.out.println(String.format("""
+                                             Id Navegacion:%s
+                                             Fecha entrada:%s
+                                             Fecha Salida:%s
+                                             Matricula del barco:%S
+                                             Clave geolocalizacion:%s
+                                             
+                                             """,
+                                                b.getIdNavegacion(),
+                                                b.getFechaHoraEntrada(),
+                                                b.getFechaHoaraSalida(),
+                                                b.getMatricula_FK(),
+                                                b.getClaveGeolocalizacion_FK()));
+        }     
+      
     }
     /*
     @Override

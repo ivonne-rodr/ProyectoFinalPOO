@@ -36,6 +36,7 @@ public class AdministracionTransaccion {
                            2.- Editar transaccion
                            3.- Eliminar transacción 
                            4.- Consultar transacción
+                           5.- salir
                            """);
         System.out.println("Ingresa tu opcion: ");
         opcion = Utilidades.leerInteger(leer);
@@ -46,6 +47,7 @@ public class AdministracionTransaccion {
             case 2 -> editarTransaccion();
             case 3 -> eliminarTransaccion();
             case 4 -> consultarTransaccion();
+            case 5 -> System.out.println("Saliendo...");
             default -> System.out.println("Opcion incorrecta...");
         }
         
@@ -81,9 +83,11 @@ public class AdministracionTransaccion {
         if(transaccionDAO.Listar().isEmpty()){
             System.out.println("No hay transacciones registradas: ");
         }
-        
+        Integer cont = 1;
         for(Transaccion t : transaccionDAO.Listar()){
             System.out.println(String.format("""
+                                             
+                           %d.- Clave de transaccion: %s
                            Fecha y hora de transaccion:%s
                            Tipo de transaccion:%s
                            Cantidad de elementos de Carga:%s
@@ -91,6 +95,8 @@ public class AdministracionTransaccion {
                            Atraco al que pertenece:%s
                            
                            """,
+                           cont++,
+                           t.getClaveTransaccion(),
                            t.getFecha(),
                            t.getTipoTransaccion(),
                            t.getCantidadElementosCarga(),
@@ -136,8 +142,12 @@ public class AdministracionTransaccion {
             
             Integer atraco;
             do{
-                atracos.listar();
-
+                List<Atraco> atraco1 = atracos.listar();
+                for(Atraco a : atraco1){
+                    System.out.println(String.format("Codigo de atraco:%s",
+                                        a.getIdAtraco()));
+                }
+                
                 System.out.println("Ingresa el codigo del atraco:  ");
                 atraco = Utilidades.leerInteger(leer);
 
@@ -158,6 +168,7 @@ public class AdministracionTransaccion {
             if(exito){
                 System.out.println("Asi queda registrada la transaccion: ");
                 System.out.println(String.format("""
+                           Clave de transaccion:%s,
                            Fecha y hora de transaccion:%s
                            Tipo de transaccion:%s
                            Cantidad de elementos de Carga:%s
@@ -165,6 +176,7 @@ public class AdministracionTransaccion {
                            Atraco al que pertenece:%s
                            
                            """,
+                           agregada.getClaveTransaccion(),
                            agregada.getFecha(),
                            agregada.getTipoTransaccion(),
                            agregada.getCantidadElementosCarga(),
@@ -192,6 +204,7 @@ public class AdministracionTransaccion {
           
         if(Utilidades.abortarFuncion(leer)){
             System.out.println("Saliendo...");
+            return;
         }
         
         BarcoDAO barcos = new BarcoDAO();
@@ -278,6 +291,13 @@ public class AdministracionTransaccion {
                 editable.setCantidadElementosDescarga(valorfloat);
             }
             
+            List<Atraco> atraco1 = atracos.listar();
+            
+                for(Atraco a : atraco1){
+                    System.out.println(String.format("Codigo de atraco:%s",
+                                        a.getIdAtraco()));
+                }
+                
             System.out.println(String.format("Atraco al que pertenece:%s, Cambiar por: ",
                                                 editable.getIdAtraco_FK()));
             valorint = Utilidades.leerInteger(leer);
@@ -286,16 +306,14 @@ public class AdministracionTransaccion {
             if(valorint >= 0 ){
                 do{
                     bd = false;
-                    if(cont == 2){
-                        System.out.println("Vuelve a ingresar el atraco...");
-                        valorint = Utilidades.leerInteger(leer);
-                    }
+                 
                     if(atracos.buscarPorId(valorint) != null ){       
 
                     editable.setIdAtraco_FK(valorint);
 
                     }else{
                         System.out.println("Ese atraco no se encuentra...");
+                        valorint = Utilidades.leerInteger(leer);
                         bd = true;
                     }
                     cont ++;
@@ -388,26 +406,31 @@ public class AdministracionTransaccion {
             return;
         }
         
-        Integer id;
           
-            mostrarTransacciones();
-            
+            String clave;
              boolean bandera;
+             Transaccion transaccion = null;
              List<Transaccion> transacciones = transaccionDAO.Listar();
             do{
                 bandera = false;
-                System.out.println("Ingresa el indice de la transaccion a consultar: ");
-                id = Utilidades.validaicionIntTry(leer);
-                id--;
-
-                if( id < 0 || id >= transacciones.size()){
-                    System.out.println("Identificador no valido...");
-                    System.out.println("Intente de nuevo...");
-                    bandera= true;
+                System.out.println("Ingresa la clave de la transaccion a consultar: ");
+                clave = Utilidades.leer.nextLine();
+                for(Transaccion t : transacciones){
+                    if(t.getClaveTransaccion().equalsIgnoreCase(clave)){
+                        transaccion = t;
+                       
+                        break;
+                    }
                 }
+                if(transaccion == null){
+                      System.out.println("La clave no se encuentra"
+                        + " ingresala de nuevo ...");
+                    bandera = true;
+                }
+         
             }while(bandera);
         
-            Transaccion transaccion = transacciones.get(id);
+            
             
             System.out.println("Esta es la transaccion que buscas: ");
         System.out.println(String.format("""

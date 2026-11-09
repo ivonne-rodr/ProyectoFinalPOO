@@ -21,9 +21,11 @@ public class BarcoZonaPesquera {
        
    }
 
-    public BarcoZonaPesquera(LocalDateTime fechaHoraEntrada, LocalDateTime fechaHoaraSalida) {
+    public BarcoZonaPesquera(LocalDateTime fechaHoraEntrada, LocalDateTime fechaHoaraSalida, String matricula, String clave) {
         this.fechaHoraEntrada = fechaHoraEntrada;
         this.fechaHoaraSalida = fechaHoaraSalida;
+        this.claveGeolocalizacion_FK = clave;
+        this.matricula_FK = matricula;
     }
 
     public LocalDateTime getFechaHoraEntrada() {

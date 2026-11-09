@@ -8,14 +8,21 @@ import clases.Barco;
 import clases.BarcoCarga;
 import clases.BarcoPasajero;
 import clases.BarcoPesca;
+import clases.BarcoZonaPesquera;
+import clases.ZonaPesquera;
 import dao.BarcoCargaDAO;
 import dao.BarcoDAO;
 import dao.BarcoPasajeroDAO;
 import dao.BarcoPescaDAO;
+import dao.BarcoZonaDAO;
+import dao.ZonaPesqueraDAO;
+import java.text.ParseException;
+import java.time.LocalDateTime;
 import java.util.Date;
 import java.util.List;
 import utilidades.Utilidades;
 import static utilidades.Utilidades.leer;
+import static utilidades.Utilidades.sdf;
 
 
 /**
@@ -28,6 +35,8 @@ public class AdministracionBarco {
     public BarcoPescaDAO barcospescaDAO = new BarcoPescaDAO();
     public BarcoCargaDAO barcoscargaDAO = new BarcoCargaDAO();
     public BarcoPasajeroDAO barcospasajerosDAO = new BarcoPasajeroDAO();   
+    public ZonaPesqueraDAO zonapescaDAO = new  ZonaPesqueraDAO ();
+    public BarcoZonaDAO barcozonaDAO = new BarcoZonaDAO();
    
    public void mostrarMenuGeneral(){
        Integer opcion;
@@ -83,7 +92,8 @@ public class AdministracionBarco {
                           2.-Editar Barco
                           3.-Consultar Barco
                           4.-Eliminar Barco
-                          5.-Salir
+                          5.-Registrar Zona de pesca
+                          6.-Salir
                           """);
        
        System.out.println("Ingresa tu opcion: ");
@@ -94,10 +104,11 @@ public class AdministracionBarco {
            case 2 -> edicionBarco();
            case 3 -> consultarBarco();
            case 4 -> eliminarBarco();
-           case 5->System.out.println("Saliendo....");
+           case 5 -> registrarZnBarco();
+           case 6->System.out.println("Saliendo....");
            default-> System.out.println("Opcion incorrecta...");
        }
-        }while(opc!=5);
+        }while(opc!=6);
    }
    
    
@@ -381,6 +392,31 @@ public class AdministracionBarco {
             if(valor1 >=0){
                 editable.setPeso(valor1);
             }
+            
+            System.out.println(String.format("Botadura del barco: %s, Cambiar por:",
+                                            editable.getBotadura()));
+            valor = Utilidades.leer.nextLine();
+            
+            if(!valor.isBlank() && !valor.isEmpty()){
+                boolean band;
+                Integer cont = 1;
+                do{
+                    band = false;
+                    Date fecha;
+                 
+                    try{
+                        
+                        fecha = sdf.parse(valor); 
+                        editable.setBotadura(fecha);
+                    }catch(ParseException ex){
+                        System.out.println("Ingresa una fecha valida (MM/DD/AA): ");
+                        valor = Utilidades.leer.nextLine();
+                        band = true;
+                    }
+                    cont++;
+                
+                }while(band);
+            }
 
             editable.editarAtributosUnicos();
 
@@ -468,6 +504,7 @@ public class AdministracionBarco {
         boolean band;
         String matricula;
         Barco imprimible;
+        
         do{
             band = false;
             imprimible = null;
@@ -508,7 +545,65 @@ public class AdministracionBarco {
         
     }
    
+    public void registrarZnBarco(){
+        
+        if(Utilidades.abortarFuncion(leer)){
+            System.out.println("Saliendo...");
+            return;
+        }
+        
+        List <BarcoPesca> barcos = barcospescaDAO.listar();
+        if(barcos.isEmpty()){
+            System.out.println("No hay barcos registrados...");
+            return;
+        }
+        
+        System.out.println("Ingresa la fecha y hora de entrada del barco a "
+                + "la zona de pesca: ");
+        LocalDateTime fechaentrada = Utilidades.validarConvertirfechaHora();
+        
+        System.out.println("Ingresa la fecha y hora de salida del barco "
+                + "de la zona de pesca: ");
+        LocalDateTime fechasalida = Utilidades.validarConvertirfechaHora();
+        
+        System.out.println("Ingresa la matricula del barco de pesca: ");
+        String matricula = Utilidades.leer.nextLine();
+        BarcoPesca bp;
+        boolean estamatricula;
+        do{
+            estamatricula = true;
+            bp = barcospescaDAO.buscarPorId(matricula);
+            
+            if(bp == null ){
+                System.out.println("La matricula no se encuentra, intente de nuevo:");
+                matricula = Utilidades.leer.nextLine();
+                estamatricula = false;
+            }
+            
+        }while(!estamatricula);
+        
+        System.out.println("Ingresa la clave de la zona de pesca: ");
+        String clave = Utilidades.leer.nextLine();
+        ZonaPesquera znPesca;
+        boolean estaclave;
+        do{
+            
+            estaclave = true;
+            znPesca = zonapescaDAO.buscarPorClave(clave);
+            
+            if(znPesca == null ){
+                System.out.println("La clave no se encuentra, intente de nuevo:");
+                 clave = Utilidades.leer.nextLine();
+                estaclave = false;
+            }
+            
+        }while(!estaclave);
+        
+        BarcoZonaPesquera barcoZnPesca = new BarcoZonaPesquera(fechaentrada,
+                                            fechasalida,matricula,clave);
+        barcozonaDAO.insertar(barcoZnPesca);
    
+    }
    
    
   

@@ -127,7 +127,7 @@ public class AdministracionUsuario {
         boolean band;
         
         do{
-            usuario = Utilidades.leer.nextLine();
+            usuario = Utilidades.leer.nextLine().trim();
             
             if(usuario.isBlank()){
                 System.out.println("Ingresa un nombre de usuario, el espacio"
@@ -138,7 +138,7 @@ public class AdministracionUsuario {
         System.out.println("Ingrese contraseña: ");
         String contrasena;
          do{
-            contrasena = Utilidades.leer.nextLine();
+            contrasena = Utilidades.leer.nextLine().trim();
             
             if(contrasena.isBlank()){
                 System.out.println("Ingresa una contraseña, el espacio"
@@ -149,7 +149,7 @@ public class AdministracionUsuario {
         System.out.println("Verifique contraseña: ");
         String contrasenaVerificacion;
          do{
-            contrasenaVerificacion = Utilidades.leer.nextLine();
+            contrasenaVerificacion = Utilidades.leer.nextLine().trim();
             
             if(contrasenaVerificacion.isBlank()){
                 System.out.println("Ingresa una contraseña, el espacio"
@@ -226,7 +226,7 @@ public class AdministracionUsuario {
         System.out.println("Ingrese Usuario:");
         String usuario;
         do{
-            usuario = Utilidades.leer.nextLine();
+            usuario = Utilidades.leer.nextLine().trim();
             if(usuario.isBlank()){
                 System.out.println("Ingrese un usuario, el espacio"
                         + " no puede quedar vacio...");
@@ -235,7 +235,7 @@ public class AdministracionUsuario {
         System.out.println("Ingrese Contraseña:");
         String contrasena;
         do{
-           contrasena = Utilidades.leer.nextLine();
+           contrasena = Utilidades.leer.nextLine().trim();
             if(contrasena.isBlank()){
                 System.out.println("Ingresa una contraseña, el espacio"
                         + " no puede quedar vacio...");
@@ -301,14 +301,14 @@ public class AdministracionUsuario {
 
         System.out.print(String.format("Nombre de Usuario: %s, cambiar por: ",
                                            editable.getUsername()));        
-        valor = Utilidades.leer.nextLine();
+        valor = Utilidades.leer.nextLine().trim();
         if(valor != null && !valor.isEmpty()){
             editable.setUsername(valor);
         }
         
         System.out.print(String.format("Contraseña: %s, cambiar por: "
                                         ,editable.getPassword()));
-        valor = Utilidades.leer.nextLine();
+        valor = Utilidades.leer.nextLine().trim();
         if(valor!= null && !valor.isEmpty()){
             editable.setPassword(valor);
         }

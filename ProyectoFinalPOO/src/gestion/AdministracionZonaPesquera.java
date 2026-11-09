@@ -449,7 +449,7 @@ public class AdministracionZonaPesquera {
                         + "Intenta de nuevo...");
             }
                 
-        }while(borrado);
+        }while(!borrado);
         
         
      

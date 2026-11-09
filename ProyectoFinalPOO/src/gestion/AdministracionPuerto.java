@@ -10,6 +10,7 @@ import clases.Puerto;
 import dao.AtracoDAO;
 import dao.BarcoDAO;
 import dao.PuertoDAO;
+import java.util.Date;
 import java.util.List;
 import utilidades.Utilidades;
 import static utilidades.Utilidades.leer;
@@ -414,6 +415,9 @@ public class AdministracionPuerto {
             String codigo = Utilidades.leer.nextLine();
             atracoregistrado.setCodigo_FK(codigo);
             
+            System.out.println("Ingresa la fecha del atraco: (MM/DD/AA) ");
+            Date fecha = Utilidades.verificarConvertirFecha();
+            atracoregistrado.setFecha(fecha);
             exito = atraco.insertar(atracoregistrado);
             
             if(exito ){
