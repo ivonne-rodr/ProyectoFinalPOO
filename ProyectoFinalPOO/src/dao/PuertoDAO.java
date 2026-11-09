@@ -65,7 +65,7 @@ public class PuertoDAO {
     }
     // 3. MÉTODO PARA ACTUALIZAR UN PUERTO
     public boolean actualizar(Puerto puerto) {
-        String sql = "UPDATE Puerto SET codigo = ?, pais = ?, cantidadBarcos = "
+        String sql = "UPDATE Puerto SET  pais = ?, cantidadBarcos = "
                 + "?, ciudad = ?, nombre = ? WHERE codigo = ?";
 
         try (Connection con = ConexionBD.conectar();
@@ -122,6 +122,7 @@ public class PuertoDAO {
                     puerto.setCantidadBarcos(rs.getInt("cantidadBarcos"));
                     puerto.setCiudad(rs.getString("ciudad"));
                     puerto.setNombre(rs.getString("nombre"));
+                    puerto.setCodigo(rs.getString("codigo"));
                 }
             }
 

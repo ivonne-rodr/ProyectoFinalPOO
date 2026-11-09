@@ -9,13 +9,10 @@ package clases;
  * @author jimiv
  */
 public class GeneradorCodigo {
-    private static Integer codigoPuerto = 1;
-    private static Integer claveZonaPesquera = 1;
-    private static Integer claveTransaccion = 1;
-    private static Integer idUsuario = 1;
-    
+
     public static String generarCodigoPuerto(){
-        return String.format("PUE-%03d", codigoPuerto++);
+       int randomId = (int) (System.currentTimeMillis() % 1000);
+       return String.format("PUERTO-%03d", randomId);
     }
     
    public static String generarMatriculaBarco(){
@@ -25,15 +22,18 @@ public class GeneradorCodigo {
 }
    
    public static String generarClaveZonaPesquera(){
-       return String.format("ZONA-%03d", claveZonaPesquera++);
+       int randomId = (int) (System.currentTimeMillis() % 1000);
+       return String.format("ZNPESQ-%03d", randomId);
    }
    
    public static String generarClaveTransaccion(){
-       return String.format("T-%03d", claveTransaccion++);
+       int randomId = (int) (System.currentTimeMillis() % 1000);
+       return String.format("T-%03d", randomId);
    }
    
    public static String generarIdUsuario(){
-       return String.format("US-%03d", idUsuario++);
+       int randomId = (int) (System.currentTimeMillis() % 1000);
+       return String.format("US-%03d", randomId);
    }
     
     
