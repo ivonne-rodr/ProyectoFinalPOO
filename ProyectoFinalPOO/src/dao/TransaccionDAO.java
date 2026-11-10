@@ -13,7 +13,6 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import java.sql.Timestamp;
-import java.util.Date;
 
 /**
  *
@@ -23,18 +22,19 @@ public class TransaccionDAO {
     
     
     public boolean insertar(Transaccion transaccion){
-        String sql = "INSERT INTO Transaccion(claveTransaccion, tipoTransaccion, "
-                + "fechaTransaccion, cantidadElementosCarga, "
-                + "cantidadElementosDescarga, idAtraco_FK) VALUES (?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO Transaccion(claveTransaccion, "
+                    + "tipoTransaccion, fechaTransaccion, "
+                    + "cantidadElementosCarga, cantidadElementosDescarga, "
+                    + "idAtraco_FK) VALUES (?, ?, ?, ?, ?, ?)";
         // try-with-resources cierra automáticamente la conexión y el statement al terminar
         try (Connection con = ConexionBD.conectar();
-             PreparedStatement pstmt = con.prepareStatement(sql)) {
+            PreparedStatement pstmt = con.prepareStatement(sql)) {
             
             pstmt.setString(1, transaccion.getClaveTransaccion());
             pstmt.setString(2, transaccion.getTipoTransaccion());
             
             if (transaccion.getFecha() != null) {
-                pstmt.setTimestamp(3,  Timestamp.valueOf(transaccion.getFecha()));
+                pstmt.setTimestamp(3, Timestamp.valueOf(transaccion.getFecha()));
             } else {
                 pstmt.setNull(3, java.sql.Types.TIMESTAMP); // Si viene nulo, usa el DEFAULT GETDATE() de la BD si aplica
             }        
@@ -47,7 +47,7 @@ public class TransaccionDAO {
             return true;
     } catch (SQLException e) {
             System.err.println("Error al insertar transacción: "
-                    + e.getMessage());
+                                + e.getMessage());
             return false;
         }
     }
@@ -58,8 +58,8 @@ public class TransaccionDAO {
         String sql = "SELECT * FROM Transaccion";
 
         try (Connection con = ConexionBD.conectar();
-             java.sql.Statement stmt = con.createStatement();
-             java.sql.ResultSet rs = stmt.executeQuery(sql)) {
+            java.sql.Statement stmt = con.createStatement();
+            java.sql.ResultSet rs = stmt.executeQuery(sql)) {
 
             while (rs.next()) {
                 Transaccion transaccion = new Transaccion();
@@ -94,7 +94,7 @@ public class TransaccionDAO {
                 + " WHERE claveTransaccion = ?";
 
         try (Connection con = ConexionBD.conectar();
-             PreparedStatement pstmt = con.prepareStatement(sql)) {
+            PreparedStatement pstmt = con.prepareStatement(sql)) {
 
             pstmt.setString(1, transaccion.getTipoTransaccion());
             
@@ -126,7 +126,7 @@ public class TransaccionDAO {
         String sql = "DELETE FROM Transaccion WHERE claveTransaccion = ?";
 
         try (Connection con = ConexionBD.conectar();
-             PreparedStatement pstmt = con.prepareStatement(sql)) {
+            PreparedStatement pstmt = con.prepareStatement(sql)) {
 
             pstmt.setString(1, claveTransaccion);
 
@@ -134,7 +134,8 @@ public class TransaccionDAO {
             return filasAfectadas > 0;
 
         } catch (SQLException e) {
-            System.err.println("Error al eliminar transacción: " + e.getMessage());
+            System.err.println("Error al eliminar transacción: " 
+                                + e.getMessage());
             return false;
         }
     }
@@ -167,8 +168,8 @@ public class TransaccionDAO {
             }
 
         } catch (SQLException e) {
-            System.err.println("Error al buscar transacción por clave: " + 
-                    e.getMessage());
+            System.err.println("Error al buscar transacción por clave: "   
+                                + e.getMessage());
         }
 
         return transaccion; // Retorna null si no existe
@@ -179,7 +180,7 @@ public class TransaccionDAO {
         Transaccion transaccion = null;
 
         try (Connection con = ConexionBD.conectar();
-             PreparedStatement pstmt = con.prepareStatement(sql)) {
+            PreparedStatement pstmt = con.prepareStatement(sql)) {
 
             pstmt.setInt(1, idAtraco);
             
@@ -201,9 +202,10 @@ public class TransaccionDAO {
             }
 
         } catch (SQLException e) {
-            System.err.println("Error al buscar transacción por id de atraco: " + e.getMessage());
+            System.err.println("Error al buscar transacción por id de atraco: " 
+                                + e.getMessage());
         }
 
         return transaccion; 
-}
+    }
 }

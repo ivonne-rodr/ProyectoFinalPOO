@@ -19,11 +19,12 @@ import java.util.List;
  */
 public class EspeciesPecesDAO {
   public boolean insertar(Especie especie){
-        String sql = "INSERT INTO EspeciesPeces(especie, claveGeolocalizacion_FK) "
-                + "VALUES (?, ?)";
+        String sql = "INSERT INTO EspeciesPeces(especie, "
+                    + "claveGeolocalizacion_FK) "
+                    + "VALUES (?, ?)";
         // try-with-resources cierra automáticamente la conexión y el statement al terminar
         try (Connection con = ConexionBD.conectar();
-             PreparedStatement pstmt = con.prepareStatement(sql)) {
+            PreparedStatement pstmt = con.prepareStatement(sql)) {
             
             pstmt.setString(1, especie.getNombreEspeciePez());
             pstmt.setString(2, especie.getClaveGeolocalizacion_FK());
@@ -39,8 +40,8 @@ public class EspeciesPecesDAO {
         String sql = "SELECT * FROM EspeciesPeces";
 
         try (Connection con = ConexionBD.conectar();
-             java.sql.Statement stmt = con.createStatement();
-             java.sql.ResultSet rs = stmt.executeQuery(sql)) {
+            java.sql.Statement stmt = con.createStatement();
+            java.sql.ResultSet rs = stmt.executeQuery(sql)) {
 
             while (rs.next()) {
                 Especie especie = new Especie();
@@ -61,11 +62,12 @@ public class EspeciesPecesDAO {
     }
     // 3. MÉTODO PARA ACTUALIZAR UNA ESPECIE
     public boolean actualizar(Especie especie) {
-        String sql = "UPDATE EspeciesPeces SET especie = ?, claveGeolocalizacion_FK"
+        String sql = "UPDATE EspeciesPeces SET especie = ?,"
+                + " claveGeolocalizacion_FK"
                 + " = ? WHERE especie = ?";
 
         try (Connection con = ConexionBD.conectar();
-             PreparedStatement pstmt = con.prepareStatement(sql)) {
+            PreparedStatement pstmt = con.prepareStatement(sql)) {
 
             pstmt.setString(1, especie.getNombreEspeciePez());
             pstmt.setString(2, especie.getClaveGeolocalizacion_FK());
@@ -87,7 +89,7 @@ public class EspeciesPecesDAO {
         String sql = "DELETE FROM EspeciesPeces WHERE especie = ?";
 
         try (Connection con = ConexionBD.conectar();
-             PreparedStatement pstmt = con.prepareStatement(sql)) {
+            PreparedStatement pstmt = con.prepareStatement(sql)) {
 
             pstmt.setString(1, nombreEspeciePez);
 
@@ -106,7 +108,7 @@ public class EspeciesPecesDAO {
         Especie especie = null;
 
         try (Connection con = ConexionBD.conectar();
-             PreparedStatement pstmt = con.prepareStatement(sql)) {
+            PreparedStatement pstmt = con.prepareStatement(sql)) {
 
             pstmt.setString(1, nombreEspeciePez);
             

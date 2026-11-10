@@ -24,209 +24,231 @@ import utilidades.Utilidades;
 import static utilidades.Utilidades.leer;
 import static utilidades.Utilidades.sdf;
 
-
 /**
  *
  * @author Lía
  */
 public class AdministracionBarco {
-  
+
     public BarcoDAO barcosDAO = new BarcoDAO();
     public BarcoPescaDAO barcospescaDAO = new BarcoPescaDAO();
     public BarcoCargaDAO barcoscargaDAO = new BarcoCargaDAO();
-    public BarcoPasajeroDAO barcospasajerosDAO = new BarcoPasajeroDAO();   
-    public ZonaPesqueraDAO zonapescaDAO = new  ZonaPesqueraDAO ();
+    public BarcoPasajeroDAO barcospasajerosDAO = new BarcoPasajeroDAO();
+    public ZonaPesqueraDAO zonapescaDAO = new ZonaPesqueraDAO();
     public BarcoZonaDAO barcozonaDAO = new BarcoZonaDAO();
-   
-   public void mostrarMenuGeneral(){
-       Integer opcion;
-       do{
-           System.out.println("""
-                              1.-Mostrar todos los Barcos
-                              2.-Consultar un barco en especifico
-                              4.-salir
-                              """);
-           opcion = Utilidades.leerInteger(leer);
-           
-           switch(opcion){
-               case 1 -> mostrarBarcos();
-               case 2 -> consultarBarco();
-               case 4 ->System.out.println("Saliendo...");
-               default -> System.out.println("Opcion incorrecta...");
-           }
-           
-       }while(opcion!=4);
-   }
-   
-   public  void menuTipoBarco(){
-       
-       Integer opc;
-       do{
-           
-       System.out.println("""
-                          1.-Barco Pesca
-                          2.-Barco Carga
-                          3.-Barco Pasajeros
-                          4.-Salir
-                          """);
-       
-       System.out.println("Ingresa tu opcion: ");
-       opc = Utilidades.leerInteger(leer);
-       
-       switch(opc){
-           case 1-> menuPesca();
-           case 2-> menuCarga();
-           case 3->menuPasajeros();
-           case 4->System.out.println("Saliendo...");
-           default -> System.out.println("Opcion incorrecta...");
-       }
-       }while(opc!=4);
-   }
-   
-   public void menuPesca(){
-       Integer opc;
-       Integer opcionTipoBarco = 1;
-       do{
-       System.out.println("""
-                          1.-Registrar barco;
-                          2.-Editar Barco
-                          3.-Consultar Barco
-                          4.-Eliminar Barco
-                          5.-Registrar Zona de pesca
-                          6.-Salir
-                          """);
-       
-       System.out.println("Ingresa tu opcion: ");
-       opc = Utilidades.leerInteger(leer);
-       
-       switch(opc){
-           case 1 -> registrarBarcos(opcionTipoBarco);
-           case 2 -> edicionBarco();
-           case 3 -> consultarBarco();
-           case 4 -> eliminarBarco();
-           case 5 -> registrarZnBarco();
-           case 6->System.out.println("Saliendo....");
-           default-> System.out.println("Opcion incorrecta...");
-       }
-        }while(opc!=6);
-   }
-   
-   
-   public void menuCarga(){
-       Integer opc;
-       Integer opcionTipoBarco = 2;
-       do{
-       System.out.println("""
-                          1.-Registrar barco;
-                          2.-Editar Barco
-                          3.-Consultar Barco
-                          4.-Eliminar Barco
-                          5.-Salir
-                          """);
-       
-       System.out.println("Ingresa tu opcion: ");
-       opc = Utilidades.leerInteger(leer);
-       
-       switch(opc){
-           case 1 -> registrarBarcos(opcionTipoBarco);
-           case 2 -> edicionBarco();
-           case 3 -> consultarBarco();
-           case 4 -> eliminarBarco();
-           case 5->System.out.println("Saliendo....");
-           default-> System.out.println("Opcion incorrecta...");
-       }
-        }while(opc!=5);
-   }
-   
-   public void menuPasajeros(){
-       Integer opc;
-       Integer opcionTipoBarco = 3;
-       do{
-       System.out.println("""
-                          1.-Registrar barco;
-                          2.-Editar Barco
-                          3.-Consultar Barco
-                          4.-Eliminar Barco
-                          5.-Salir
-                          """);
-       
-       System.out.println("Ingresa tu opcion: ");
-       opc = Utilidades.leerInteger(leer);
-       
-       switch(opc){
-           case 1 -> registrarBarcos(opcionTipoBarco);
-           case 2 -> edicionBarco();
-           case 3 -> consultarBarco();
-           case 4 -> eliminarBarco();
-           case 5->System.out.println("Saliendo....");
-           default-> System.out.println("Opcion incorrecta...");
-       }
-        }while(opc!=5);
-       
-   }
-   
-   public void mostrarBarcos(){
-       
-       Integer identificador = 1;
-       List <Barco> barcos = barcosDAO.listar();
-        for(Barco b : barcos){
-                System.out.println(String.format("""
-                                                 
-                            %d.- Matricula del Barco: %s
-                            Bandera del Barco: %s
-                            Nombre del barco: %s
-                            Peso del Barco: %.2f 
-                            Botadura del Barco: %tD
-                            """,
-                            identificador,
-                            b.getMatricula(),
-                            b.getBandera(),
-                            b.getNombre(),
-                            b.getPeso(),
-                            b.getBotadura()));
-                b.mostrarAtributosUnicos();
-        
+
+    public void mostrarMenuGeneral() {
+        Integer opcion;
+        do {
+            System.out.println("""
+                                1.-Mostrar todos los Barcos
+                                2.-Consultar un barco en especifico
+                                4.-salir
+                                """);
+            opcion = Utilidades.leerInteger(leer);
+
+            switch (opcion) {
+                case 1 ->
+                    mostrarBarcos();
+                case 2 ->
+                    consultarBarco();
+                case 4 ->
+                    System.out.println("Saliendo...");
+                default ->
+                    System.out.println("Opcion incorrecta...");
+            }
+
+        } while (opcion != 4);
+    }
+
+    public void menuTipoBarco() {
+
+        Integer opc;
+        do {
+
+            System.out.println("""
+                                1.-Barco Pesca
+                                2.-Barco Carga
+                                3.-Barco Pasajeros
+                                4.-Salir
+                                """);
+
+            System.out.println("Ingresa tu opcion: ");
+            opc = Utilidades.leerInteger(leer);
+
+            switch (opc) {
+                case 1 ->
+                    menuPesca();
+                case 2 ->
+                    menuCarga();
+                case 3 ->
+                    menuPasajeros();
+                case 4 ->
+                    System.out.println("Saliendo...");
+                default ->
+                    System.out.println("Opcion incorrecta...");
+            }
+        } while (opc != 4);
+    }
+
+    public void menuPesca() {
+        Integer opc;
+        Integer opcionTipoBarco = 1;
+        do {
+            System.out.println("""
+                                1.-Registrar barco;
+                                2.-Editar Barco
+                                3.-Consultar Barco
+                                4.-Eliminar Barco
+                                5.-Registrar Zona de pesca
+                                6.-Salir
+                                """);
+
+            System.out.println("Ingresa tu opcion: ");
+            opc = Utilidades.leerInteger(leer);
+
+            switch (opc) {
+                case 1 ->
+                    registrarBarcos(opcionTipoBarco);
+                case 2 ->
+                    edicionBarco();
+                case 3 ->
+                    consultarBarco();
+                case 4 ->
+                    eliminarBarco();
+                case 5 ->
+                    registrarZnBarco();
+                case 6 ->
+                    System.out.println("Saliendo....");
+                default ->
+                    System.out.println("Opcion incorrecta...");
+            }
+        } while (opc != 6);
+    }
+
+    public void menuCarga() {
+        Integer opc;
+        Integer opcionTipoBarco = 2;
+        do {
+            System.out.println("""
+                                1.-Registrar barco
+                                2.-Editar Barco
+                                3.-Consultar Barco
+                                4.-Eliminar Barco
+                                5.-Salir
+                                """);
+
+            System.out.println("Ingresa tu opcion: ");
+            opc = Utilidades.leerInteger(leer);
+
+            switch (opc) {
+                case 1 ->
+                    registrarBarcos(opcionTipoBarco);
+                case 2 ->
+                    edicionBarco();
+                case 3 ->
+                    consultarBarco();
+                case 4 ->
+                    eliminarBarco();
+                case 5 ->
+                    System.out.println("Saliendo....");
+                default ->
+                    System.out.println("Opcion incorrecta...");
+            }
+        } while (opc != 5);
+    }
+
+    public void menuPasajeros() {
+        Integer opc;
+        Integer opcionTipoBarco = 3;
+        do {
+            System.out.println("""
+                                1.-Registrar barco;
+                                2.-Editar Barco
+                                3.-Consultar Barco
+                                4.-Eliminar Barco
+                                5.-Salir
+                                """);
+
+            System.out.println("Ingresa tu opcion: ");
+            opc = Utilidades.leerInteger(leer);
+
+            switch (opc) {
+                case 1 ->
+                    registrarBarcos(opcionTipoBarco);
+                case 2 ->
+                    edicionBarco();
+                case 3 ->
+                    consultarBarco();
+                case 4 ->
+                    eliminarBarco();
+                case 5 ->
+                    System.out.println("Saliendo....");
+                default ->
+                    System.out.println("Opcion incorrecta...");
+            }
+        } while (opc != 5);
+
+    }
+
+    public void mostrarBarcos() {
+
+        Integer identificador = 1;
+        List<Barco> barcos = barcosDAO.listar();
+        for (Barco b : barcos) {
+            System.out.println(String.format("""
+                                                %d.- Matricula del Barco: %s
+                                                Bandera del Barco: %s
+                                                Nombre del barco: %s
+                                                Peso del Barco: %.2f 
+                                                Botadura del Barco: %tD
+                                             """,
+                                            identificador,
+                                            b.getMatricula(),
+                                            b.getBandera(),
+                                            b.getNombre(),
+                                            b.getPeso(),
+                                            b.getBotadura()));
+            b.mostrarAtributosUnicos();
 
         }
-   }
-   
-   
-   //recibe la opcion que se lee en ProyectoFinalPOO
-    public  void registrarBarcos(Integer opc){
+    }
 
-        if(Utilidades.abortarFuncion(leer)){
+    //recibe la opcion que se lee en ProyectoFinalPOO
+    public void registrarBarcos(Integer opc) {
+
+        if (Utilidades.abortarFuncion(leer)) {
             System.out.println("Saliendo...");
             return;
         }
-        
+
         boolean exito;
-        do{
+        do {
             exito = true;
             System.out.println("Ingresa la bandera del barco (Pais): ");
             String bandera = Utilidades.leer.nextLine();
 
-        System.out.println("Ingresa el nombre del barco: ");
+            System.out.println("Ingresa el nombre del barco: ");
             String nombre = Utilidades.leer.nextLine();
 
-        System.out.println("Ingresa el peso del barco: ");
+            System.out.println("Ingresa el peso del barco: ");
             Double peso = Utilidades.leerDouble(leer);
 
-        System.out.println("Ingresa la botadura del barco: " );
+            System.out.println("Ingresa la botadura del barco: ");
             Date botadura = Utilidades.verificarConvertirFecha();
 
-            
-        switch(opc){
-            
-            case 1 ->{
-                
-                BarcoPesca barcoPesca = new BarcoPesca(bandera,nombre,peso,botadura);
-                barcoPesca.registrarAtributosUnicos();
-                System.out.println("Así quedó registrado tu barco: ");
-                
+            switch (opc) {
+
+                case 1 -> {
+
+                    BarcoPesca barcoPesca = new BarcoPesca(bandera, nombre,
+                            peso, botadura);
+                    barcoPesca.registrarAtributosUnicos();
+                    System.out.println("Así quedó registrado tu barco: ");
+
                     exito = barcospescaDAO.insertar(barcoPesca);
-                
-                
-                System.out.println(String.format("""
+
+                    System.out.println(String.format("""
                                                  
                             - Matricula del Barco: %s
                             Bandera del Barco: %s
@@ -241,25 +263,24 @@ public class AdministracionBarco {
                             barcoPesca.getPeso(),
                             barcoPesca.getBotadura(),
                             barcoPesca.getCantidadToneladas()));
-                barcoPesca.mostrarAtributosUnicos();    
-                
-                if(Utilidades.editarDatos()){
-                    edicionBarco();
+                    barcoPesca.mostrarAtributosUnicos();
+
+                    if (Utilidades.editarDatos()) {
+                        edicionBarco();
+                    }
+
                 }
-  
-            }
-            
-            case 2 ->{
-                
-               BarcoCarga barcoCarga = new BarcoCarga(bandera, nombre, peso, botadura);
-               barcoCarga.registrarAtributosUnicos();
-               
-               
+
+                case 2 -> {
+
+                    BarcoCarga barcoCarga = new BarcoCarga(bandera, nombre,
+                            peso, botadura);
+                    barcoCarga.registrarAtributosUnicos();
+
                     exito = barcoscargaDAO.insertar(barcoCarga);
-                
-                
-               System.out.println("Así quedó registrado tu barco: ");
-               System.out.println(String.format("""
+
+                    System.out.println("Así quedó registrado tu barco: ");
+                    System.out.println(String.format("""
                                                  
                             - Matricula del Barco: %s
                             Bandera del Barco: %s
@@ -272,98 +293,98 @@ public class AdministracionBarco {
                             barcoCarga.getNombre(),
                             barcoCarga.getPeso(),
                             barcoCarga.getBotadura()));
-                barcoCarga.mostrarAtributosUnicos();
-                
-                if(Utilidades.editarDatos()){
-                   edicionBarco();
-                }
-                
-                
-            }
-            
-            case 3 ->{
- 
-                BarcoPasajero barcoPasajero = new BarcoPasajero(bandera,nombre,peso,
-                               botadura);
-                barcoPasajero.registrarAtributosUnicos();
-               
-                exito = barcospasajerosDAO.insertar(barcoPasajero);
-                
+                    barcoCarga.mostrarAtributosUnicos();
 
-                System.out.println("Así quedó registrado tu barco: ");
+                    if (Utilidades.editarDatos()) {
+                        edicionBarco();
+                    }
+
+                }
+
+                case 3 -> {
+
+                    BarcoPasajero barcoPasajero = new BarcoPasajero(bandera,
+                            nombre, peso,
+                            botadura);
+                    barcoPasajero.registrarAtributosUnicos();
+
+                    exito = barcospasajerosDAO.insertar(barcoPasajero);
+
+                    System.out.println("Así quedó registrado tu barco: ");
                     System.out.println(String.format("""
 
-                                - Matricula del Barco: %s
-                                Bandera del Barco: %s
-                                Nombre del barco: %s
-                                Peso del Barco: %.2f 
-                                Botadura del Barco: %tD
-                                """,
-                                barcoPasajero.getMatricula(),
-                                barcoPasajero.getBandera(),
-                                barcoPasajero.getNombre(),
-                                barcoPasajero.getPeso(),
-                                barcoPasajero.getBotadura()));
+                            - Matricula del Barco: %s
+                            Bandera del Barco: %s
+                            Nombre del barco: %s
+                            Peso del Barco: %.2f 
+                            Botadura del Barco: %tD
+                            """,
+                            barcoPasajero.getMatricula(),
+                            barcoPasajero.getBandera(),
+                            barcoPasajero.getNombre(),
+                            barcoPasajero.getPeso(),
+                            barcoPasajero.getBotadura()));
                     barcoPasajero.mostrarAtributosUnicos();
 
-                if(Utilidades.editarDatos()){
-                       edicionBarco();
-                }      
-            
+                    if (Utilidades.editarDatos()) {
+                        edicionBarco();
+                    }
+
+                }
             }
-        }
-        
-        if(exito){
-             System.out.println("El barco fue registrado correctamente.");
-        }else{
-            System.out.println("El barco no se pudo registrar, intenta de nuevo...");
-        }
-        }while(!exito);
+
+            if (exito) {
+                System.out.println("El barco fue registrado correctamente.");
+            } else {
+                System.out.println("El barco no se pudo registrar,"
+                                    + " intenta de nuevo...");
+            }
+        } while (!exito);
     }
-    
-    public void edicionBarco(){
-        
-        if(Utilidades.abortarFuncion(leer)){
+
+    public void edicionBarco() {
+
+        if (Utilidades.abortarFuncion(leer)) {
             System.out.println("Saliendo...");
             return;
         }
-        
-        List <Barco> barcos = barcosDAO.listar();
-        if(barcos.isEmpty()){
+
+        List<Barco> barcos = barcosDAO.listar();
+        if (barcos.isEmpty()) {
             System.out.println("No hay barcos regitrados...");
             return;
         }
-        
+
         boolean exito;
-        do{
+        do {
             mostrarBarcos();
             Integer id;
             boolean bandera;
-            do{
+            do {
                 bandera = false;
                 System.out.println("Ingresa el indice del barco a editar: ");
                 id = Utilidades.validaicionIntTry(leer);
                 id--;
-                  if( id < 0 || id >= barcos.size()){
+                if (id < 0 || id >= barcos.size()) {
                     System.out.println("Identificador no valido...");
                     System.out.println("Intente de nuevo...");
-                    bandera= true;
+                    bandera = true;
                 }
 
-            }while(bandera);
+            } while (bandera);
 
             Barco barcoSeleccionado = barcos.get(id);
             Barco editable = barcoSeleccionado;
 
-            if(barcoSeleccionado instanceof BarcoPesca){
+            if (barcoSeleccionado instanceof BarcoPesca) {
                 editable = barcospescaDAO.buscarPorId(barcoSeleccionado.getMatricula());
             }
 
-            if(barcoSeleccionado instanceof BarcoCarga){
+            if (barcoSeleccionado instanceof BarcoCarga) {
                 editable = barcoscargaDAO.buscarPorId(barcoSeleccionado.getMatricula());
             }
 
-            if(barcoSeleccionado instanceof BarcoPasajero){
+            if (barcoSeleccionado instanceof BarcoPasajero) {
                 editable = barcospasajerosDAO.buscarPorId(barcoSeleccionado.getMatricula());
             }
 
@@ -373,238 +394,241 @@ public class AdministracionBarco {
             System.out.println("Si no deseas cambiar alguno de los datos, "
                     + "solo da Enter...");
 
-            System.out.println(String.format("Bandera del barco:%s , Cambiar por: "
-                    ,editable.getBandera()));
+            System.out.println(String.format("Bandera del barco:%s ,"
+                                            + " Cambiar por: ",
+                    editable.getBandera()));
             valor = Utilidades.leer.nextLine();
-            if(!valor.isBlank() && !valor.isEmpty()){
+            if (!valor.isBlank() && !valor.isEmpty()) {
                 editable.setBandera(valor);
             }
-            System.out.println(String.format("Nombre del barco:%s, Cambiar por: ",
-                                editable.getNombre()));
+            System.out.println(String.format("Nombre del barco:%s,"
+                    + " Cambiar por: ", editable.getNombre()));
             valor = Utilidades.leer.nextLine();
-            if(!valor.isBlank() && !valor.isEmpty()){
+            if (!valor.isBlank() && !valor.isEmpty()) {
                 editable.setNombre(valor);
             }
 
             System.out.println(String.format("Peso del barco:%s, Cambiar por: ",
-                                            editable.getPeso()));
+                    editable.getPeso()));
             valor1 = Utilidades.leerDouble(leer);
-            if(valor1 >=0){
+            if (valor1 >= 0) {
                 editable.setPeso(valor1);
             }
-            
-            System.out.println(String.format("Botadura del barco: %s, Cambiar por:",
-                                            editable.getBotadura()));
+
+            System.out.println(String.format("Botadura del barco: %s, "
+                    + "Cambiar por:", editable.getBotadura()));
             valor = Utilidades.leer.nextLine();
-            
-            if(!valor.isBlank() && !valor.isEmpty()){
+
+            if (!valor.isBlank() && !valor.isEmpty()) {
                 boolean band;
                 Integer cont = 1;
-                do{
+                do {
                     band = false;
                     Date fecha;
-                 
-                    try{
-                        
-                        fecha = sdf.parse(valor); 
+
+                    try {
+
+                        fecha = sdf.parse(valor);
                         editable.setBotadura(fecha);
-                    }catch(ParseException ex){
-                        System.out.println("Ingresa una fecha valida (MM/DD/AA): ");
+                    } catch (ParseException ex) {
+                        System.out.println("Ingresa una fecha valida "
+                                            + "(MM/DD/AA): ");
                         valor = Utilidades.leer.nextLine();
                         band = true;
                     }
                     cont++;
-                
-                }while(band);
+
+                } while (band);
             }
 
             editable.editarAtributosUnicos();
 
-
             switch (editable) {
-                case BarcoPesca barcoPesca -> exito = barcospescaDAO.actualizar(barcoPesca);
-                case BarcoCarga barcoCarga -> exito = barcoscargaDAO.actualizar(barcoCarga);
-                case BarcoPasajero barcoPasajero -> exito = barcospasajerosDAO.actualizar(barcoPasajero); // o como se llame tu DAO de pasajeros
-                default -> exito = barcosDAO.actualizar(editable);
+                case BarcoPesca barcoPesca ->
+                    exito = barcospescaDAO.actualizar(barcoPesca);
+                case BarcoCarga barcoCarga ->
+                    exito = barcoscargaDAO.actualizar(barcoCarga);
+                case BarcoPasajero barcoPasajero ->
+                    exito = barcospasajerosDAO.actualizar(barcoPasajero); // o como se llame tu DAO de pasajeros
+                default ->
+                    exito = barcosDAO.actualizar(editable);
             }
 
-            if(exito){
+            if (exito) {
                 System.out.println("El barco se actualizo correctamente... ");
-            }else{
-                System.out.println("El barco no se pudo actualizar, intenta de nuevo...");
+            } else {
+                System.out.println("El barco no se pudo actualizar, "
+                                    + "intenta de nuevo...");
             }
 
-        }while(!exito);
+        } while (!exito);
 
     }
- 
-    public void eliminarBarco(){
-        
-        if(Utilidades.abortarFuncion(leer)){
+
+    public void eliminarBarco() {
+
+        if (Utilidades.abortarFuncion(leer)) {
             System.out.println("Saliendo...");
             return;
         }
-        
-        List <Barco> barcos = barcosDAO.listar();
-        if(barcos.isEmpty()){
+
+        List<Barco> barcos = barcosDAO.listar();
+        if (barcos.isEmpty()) {
             System.out.println("No hay barcos registrados...");
             return;
         }
         boolean exito;
-        do{
-                    Integer id;
-        mostrarBarcos();
-        
-        boolean bandera;
-        do{
+        do {
+            Integer id;
+            mostrarBarcos();
+
+            boolean bandera;
+            do {
                 bandera = false;
-                System.out.println("Ingrese identificador del barco a eliminar: ");
+                System.out.println("Ingrese identificador del barco"
+                                    + " a eliminar: ");
                 id = Utilidades.validaicionIntTry(leer);
                 id--;
 
-                if( id < 0 || id >= barcos.size() ){
+                if (id < 0 || id >= barcos.size()) {
                     System.out.println("Identificador no valido...");
                     System.out.println("Intente de nuevo...");
                     bandera = true;
                 }
-            
-            
-        }while(bandera);
-        
-        Barco aeliminar = barcos.get(id);
-        exito = barcospescaDAO.eliminar(aeliminar.getMatricula());
-        if(exito){
-            barcosDAO.eliminar(aeliminar.getMatricula());
-        }
-        
-        
-        if(exito ){
-            System.out.println("Elemento eliminado de manera correcta...");
-        }else{
-            System.out.println("Elemento no se pudo eliminar..."
-                    + "Intenta de nuevo");
-        }
-        }while(!exito);
-            
+
+            } while (bandera);
+
+            Barco aeliminar = barcos.get(id);
+            exito = barcospescaDAO.eliminar(aeliminar.getMatricula());
+            if (exito) {
+                barcosDAO.eliminar(aeliminar.getMatricula());
+            }
+
+            if (exito) {
+                System.out.println("Elemento eliminado de manera correcta...");
+            } else {
+                System.out.println("Elemento no se pudo eliminar..."
+                        + "Intenta de nuevo");
+            }
+        } while (!exito);
+
     }
-   
-    public void consultarBarco(){
-        
-        if(Utilidades.abortarFuncion(leer)){
+
+    public void consultarBarco() {
+
+        if (Utilidades.abortarFuncion(leer)) {
             System.out.println("Saliendo...");
             return;
         }
-        
-        List <Barco> barcos = barcosDAO.listar();
-        if(barcos.isEmpty()){
+
+        List<Barco> barcos = barcosDAO.listar();
+        if (barcos.isEmpty()) {
             System.out.println("No hay barcos regitrados...");
             return;
         }
-        
+
         boolean band;
         String matricula;
         Barco imprimible;
-        
-        do{
+
+        do {
             band = false;
             imprimible = null;
             System.out.println("Ingresa la matricula a buscar: ");
             matricula = Utilidades.leer.nextLine();
-            
-            for(Barco b : barcos ){
-                if(b.getMatricula().equalsIgnoreCase(matricula)){
+
+            for (Barco b : barcos) {
+                if (b.getMatricula().equalsIgnoreCase(matricula)) {
                     imprimible = b;
                     break;
                 }
             }
-            
-            if(imprimible == null){
+
+            if (imprimible == null) {
                 System.out.println("La matricula no se encuentra"
                         + " ingresala de nuevo ...");
                 band = true;
             }
-        }while(band);
-        
+        } while (band);
+
         System.out.println(String.format("""
                                                  
-                            Matricula del Barco: %s
-                            Bandera del Barco: %s
-                            Nombre del barco: %s
-                            Peso del Barco: %.2f 
-                            Botadura del Barco: %tD
-                            """,
-                            imprimible.getMatricula(),
-                            imprimible.getBandera(),
-                            imprimible.getNombre(),
-                            imprimible.getPeso(),
-                            imprimible.getBotadura()));
-        
+                Matricula del Barco: %s
+                Bandera del Barco: %s
+                Nombre del barco: %s
+                Peso del Barco: %.2f 
+                Botadura del Barco: %tD
+                """,
+                imprimible.getMatricula(),
+                imprimible.getBandera(),
+                imprimible.getNombre(),
+                imprimible.getPeso(),
+                imprimible.getBotadura()));
+
         imprimible.mostrarAtributosUnicos();
-        
-        
-        
+
     }
-   
-    public void registrarZnBarco(){
-        
-        if(Utilidades.abortarFuncion(leer)){
+
+    public void registrarZnBarco() {
+
+        if (Utilidades.abortarFuncion(leer)) {
             System.out.println("Saliendo...");
             return;
         }
-        
-        List <BarcoPesca> barcos = barcospescaDAO.listar();
-        if(barcos.isEmpty()){
+
+        List<BarcoPesca> barcos = barcospescaDAO.listar();
+        if (barcos.isEmpty()) {
             System.out.println("No hay barcos registrados...");
             return;
         }
-        
+
         System.out.println("Ingresa la fecha y hora de entrada del barco a "
-                + "la zona de pesca: ");
+                            + "la zona de pesca: ");
         LocalDateTime fechaentrada = Utilidades.validarConvertirfechaHora();
-        
+
         System.out.println("Ingresa la fecha y hora de salida del barco "
-                + "de la zona de pesca: ");
+                            + "de la zona de pesca: ");
         LocalDateTime fechasalida = Utilidades.validarConvertirfechaHora();
-        
+
         System.out.println("Ingresa la matricula del barco de pesca: ");
         String matricula = Utilidades.leer.nextLine();
         BarcoPesca bp;
         boolean estamatricula;
-        do{
+        do {
             estamatricula = true;
             bp = barcospescaDAO.buscarPorId(matricula);
-            
-            if(bp == null ){
-                System.out.println("La matricula no se encuentra, intente de nuevo:");
+
+            if (bp == null) {
+                System.out.println("La matricula no se encuentra,"
+                                    + " intente de nuevo:");
                 matricula = Utilidades.leer.nextLine();
                 estamatricula = false;
             }
-            
-        }while(!estamatricula);
-        
+
+        } while (!estamatricula);
+
         System.out.println("Ingresa la clave de la zona de pesca: ");
         String clave = Utilidades.leer.nextLine();
         ZonaPesquera znPesca;
         boolean estaclave;
-        do{
-            
+        do {
+
             estaclave = true;
             znPesca = zonapescaDAO.buscarPorClave(clave);
-            
-            if(znPesca == null ){
-                System.out.println("La clave no se encuentra, intente de nuevo:");
-                 clave = Utilidades.leer.nextLine();
+
+            if (znPesca == null) {
+                System.out.println("La clave no se encuentra,"
+                                    + " intente de nuevo:");
+                clave = Utilidades.leer.nextLine();
                 estaclave = false;
             }
-            
-        }while(!estaclave);
-        
+
+        } while (!estaclave);
+
         BarcoZonaPesquera barcoZnPesca = new BarcoZonaPesquera(fechaentrada,
-                                            fechasalida,matricula,clave);
+                fechasalida, matricula, clave);
         barcozonaDAO.insertar(barcoZnPesca);
-   
+
     }
-   
-   
-  
+
 }

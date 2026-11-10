@@ -22,7 +22,7 @@ public class ProyectoFinalPOO {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-        
+
         //atributos
         AdministracionZonaPesquera adminZona = new AdministracionZonaPesquera();
         AdministracionPuerto adminPuerto = new AdministracionPuerto();
@@ -30,62 +30,78 @@ public class ProyectoFinalPOO {
         AdministracionBarco adminBarco = new AdministracionBarco();
         AdministracionTransaccion adminTransaccion = new AdministracionTransaccion();
         Utilidades.utilidades();
-        
+
         //variable
         Integer opcion;
         Integer opc;
         String tipoUsuario;
-        
-        do{
+
+        do {
             mostrarMenuPrincipal();
             opc = Utilidades.validaicionIntTry(leer);
-            switch(opc){
-                case 1 -> adminUsuario.registrarUsuario();
+            switch (opc) {
+                case 1 ->
+                    adminUsuario.registrarUsuario();
                 case 2 -> {
                     tipoUsuario = adminUsuario.iniciarSesion();
-                    if("ADMINISTRATIVO".equals(tipoUsuario)){
-                    do{
-                    menuAdministrativo();
-                    opcion = Utilidades.validaicionIntTry(leer);
-                        switch(opcion){
-                            case 1 -> adminUsuario.menuUsuarioAdministrativo();
-                            case 2 -> adminPuerto.mostrarMenu();
-                            case 3 -> adminZona.mostrarMenu();
-                            case 4 -> adminBarco.menuTipoBarco();
-                            case 5 -> adminTransaccion.menuAdministrativo();
-                            default -> System.out.println("Error. "
-                                   + "opción erronea...");
-                            case 20 ->System.out.println("Hasta luego, "
+                    if ("ADMINISTRATIVO".equals(tipoUsuario)) {
+                        do {
+                            menuAdministrativo();
+                            opcion = Utilidades.validaicionIntTry(leer);
+                            switch (opcion) {
+                                case 1 ->
+                                    adminUsuario.menuUsuarioAdministrativo();
+                                case 2 ->
+                                    adminPuerto.mostrarMenu();
+                                case 3 ->
+                                    adminZona.mostrarMenu();
+                                case 4 ->
+                                    adminBarco.menuTipoBarco();
+                                case 5 ->
+                                    adminTransaccion.menuAdministrativo();
+                                default ->
+                                    System.out.println("Error. "
+                                            + "opción erronea...");
+                                case 20 ->
+                                    System.out.println("Hasta luego, "
                                             + "saliendo del programa...");
-                    }
-                    }while(opcion!=20);
-                    
-                    }else if("GENERAL".equals(tipoUsuario)){
-                            do{
-                                menuGeneral();
-                                opcion = Utilidades.validaicionIntTry(leer);
-                                switch(opcion){
-                                    case 1 -> adminUsuario.mostrarMenuGeneral();
-                                    case 2 -> adminPuerto.mostrarMenuGeneral();
-                                    case 3 -> adminZona.mostrarMenuGeneral();
-                                    case 4 -> adminBarco.mostrarMenuGeneral();
-                                    case 5 -> adminTransaccion.menuGeneral();
-                                    default -> System.out.println("Error."
+                            }
+                        } while (opcion != 20);
+
+                    } else if ("GENERAL".equals(tipoUsuario)) {
+                        do {
+                            menuGeneral();
+                            opcion = Utilidades.validaicionIntTry(leer);
+                            switch (opcion) {
+                                case 1 ->
+                                    adminUsuario.mostrarMenuGeneral();
+                                case 2 ->
+                                    adminPuerto.mostrarMenuGeneral();
+                                case 3 ->
+                                    adminZona.mostrarMenuGeneral();
+                                case 4 ->
+                                    adminBarco.mostrarMenuGeneral();
+                                case 5 ->
+                                    adminTransaccion.menuGeneral();
+                                default ->
+                                    System.out.println("Error."
                                             + "opción erronea");
-                                    case 6 -> System.out.println("Hasta luego, "
+                                case 6 ->
+                                    System.out.println("Hasta luego, "
                                             + "saliendo del programa...");
-                                }
-                            }while(opcion != 6);
-                        }
+                            }
+                        } while (opcion != 6);
+                    }
                 }
-                case 3 -> System.out.println("Hasta luego, saliendo del "
-                        + "programa...");
-                default -> System.out.println("Error. opción erronea...");
+                case 3 ->
+                    System.out.println("Hasta luego, saliendo del "
+                            + "programa...");
+                default ->
+                    System.out.println("Error. opción erronea...");
             }
-        }while(opc!=3);
-        
-        
-       /* do{
+        } while (opc != 3);
+
+        /* do{
             menuAdministrativo();
             opcion = Utilidades.validaicionIntTry(leer);
             switch(opcion){
@@ -94,44 +110,42 @@ public class ProyectoFinalPOO {
                 case 3 -> adminZona.mostrarMenu();
                 //case 4 ->
                 default -> System.out.println("Error. opción erronea...");
-                case 20 ->System.out.println("Hasta luego, saliendo del programa...");
+                case 20 ->System.out.println("Hasta luego, saliendo del "
+                                            + "programa...");
             }
         }while(opcion!=20);*/
-    
- }
-    
+    }
 
-    public static void menuAdministrativo(){
-    System.out.println(String.format("""
-                                        1.- Administrar Usuarios
-                                        2.- Administrar Puerto
-                                        3.- Administrar Zonas Pesqueras
-                                        4.- Administrar Barcos
-                                        5.- Administrar transacciones
+    public static void menuAdministrativo() {
+        System.out.println(String.format("""
+                                            1.- Administrar Usuarios
+                                            2.- Administrar Puerto
+                                            3.- Administrar Zonas Pesqueras
+                                            4.- Administrar Barcos
+                                            5.- Administrar transacciones
                                         
-                                        20.- Salir
-                                        > """));
+                                            20.- Salir
+                                            > """));
     }
-    
-    public static void menuGeneral(){
+
+    public static void menuGeneral() {
         System.out.println("""
-                                         1.- Administrar Usuarios
-                                         2.- Administrar Puerto
-                                         3.- Administrar Zonas Pesqueras
-                                         4.- Administrar barcos
-                                         5.- Administrar Transacciones
-                                         6.- salir
-                                         > """);
+                            1.- Administrar Usuarios
+                            2.- Administrar Puerto
+                            3.- Administrar Zonas Pesqueras
+                            4.- Administrar barcos
+                            5.- Administrar Transacciones
+                            6.- salir
+                            > """);
     }
-    
-    
-    public static void mostrarMenuPrincipal(){
-            String menu = """
-                              ---- Administración de Usuarios ---
-                              1.- Registrar Usuario
-                              2.- Iniciar Sesión
-                              3.- Salir 
-                              > """;
-                System.out.println(menu);
+
+    public static void mostrarMenuPrincipal() {
+        String menu = """
+                        ---- Administración de Usuarios ---
+                        1.- Registrar Usuario
+                        2.- Iniciar Sesión
+                        3.- Salir 
+                        > """;
+        System.out.println(menu);
     }// se cierra la función mostrarMenuPrincipal();
 }

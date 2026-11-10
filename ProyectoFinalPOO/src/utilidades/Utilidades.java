@@ -20,252 +20,248 @@ import java.util.Scanner;
  * @author jimiv
  */
 public class Utilidades {
-    
+
     public static Scanner leer;
     public static SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
 
-    public static void utilidades(){
-        try{
+    public static void utilidades() {
+        try {
             System.setOut(new PrintStream(System.out, true, "UTF-8"));
             //para poder poner  acentos
-        }catch (UnsupportedEncodingException ex){}
+        } catch (UnsupportedEncodingException ex) {
+        }
         sdf.setLenient(false);
-        leer =new Scanner(System.in, "UTF-8");
+        leer = new Scanner(System.in, "UTF-8");
     }
-    
+
     //sirve para verificar que lo que ingrese sea exclusivamente numeros
-    public static Integer validaicionIntTry(Scanner leer){
+    public static Integer validaicionIntTry(Scanner leer) {
         boolean bandera;
         Integer numIngresado = 0;
-        do{
+        do {
             bandera = false;
-            try{
-                numIngresado =  leer.nextInt();
-            }catch(InputMismatchException ex){
-                
+            try {
+                numIngresado = leer.nextInt();
+            } catch (InputMismatchException ex) {
+
                 System.out.println("Ingresa solamente numeros...");
                 bandera = true;
                 leer.nextLine();
             }
-            
-            if(numIngresado < 0 ){
-                bandera = true;
-                System.out.println("Ingresa solamente numeros [positivos]...");
-            }
-            
-        }while(bandera);
-        
-        leer.nextLine();
-        return numIngresado; 
-    }
-    
-    public static Double validacionDoubleTry(Scanner leer){
-        
-        boolean bandera;
-        Double numIngresado = 0.0;
 
-        do{
-            bandera = false;
-            try{
-                numIngresado = leer.nextDouble();
-            }catch(InputMismatchException ex){
-                
-                System.out.println("Ingresa solamente números...");
-                bandera = true;
-                leer.nextLine();
-            }
-            
-            if(numIngresado < 0 ){
+            if (numIngresado < 0) {
                 bandera = true;
                 System.out.println("Ingresa solamente numeros [positivos]...");
             }
 
-        }while(bandera);
+        } while (bandera);
 
         leer.nextLine();
         return numIngresado;
     }
-    
-    public static Integer leerInteger(Scanner leer){
-       boolean bandera1;
-       Integer dato1 =0;
-       String dato;
-       do{
-           bandera1 = false;
-            
-            try{
+
+    public static Double validacionDoubleTry(Scanner leer) {
+
+        boolean bandera;
+        Double numIngresado = 0.0;
+
+        do {
+            bandera = false;
+            try {
+                numIngresado = leer.nextDouble();
+            } catch (InputMismatchException ex) {
+
+                System.out.println("Ingresa solamente números...");
+                bandera = true;
+                leer.nextLine();
+            }
+
+            if (numIngresado < 0) {
+                bandera = true;
+                System.out.println("Ingresa solamente numeros [positivos]...");
+            }
+
+        } while (bandera);
+
+        leer.nextLine();
+        return numIngresado;
+    }
+
+    public static Integer leerInteger(Scanner leer) {
+        boolean bandera1;
+        Integer dato1 = 0;
+        String dato;
+        do {
+            bandera1 = false;
+
+            try {
                 dato = leer.nextLine();
-                if(dato == null || dato.isBlank()){
+                if (dato == null || dato.isBlank()) {
                     return -1;
                 }
-               dato1 = Integer.valueOf(dato);
-            }catch(NumberFormatException ex){
+                dato1 = Integer.valueOf(dato);
+            } catch (NumberFormatException ex) {
                 System.out.println("Ingresa un numero: ");
                 bandera1 = true;
             }
-           
-       }while(bandera1);
-       
-       return dato1;
-   }
-    
-    public static Double leerDouble(Scanner leer){
-       boolean bandera1;
-       Double dato1 = 0.0;
-       String dato;
-       do{
-           bandera1 = false;
-            
-            try{
+
+        } while (bandera1);
+
+        return dato1;
+    }
+
+    public static Double leerDouble(Scanner leer) {
+        boolean bandera1;
+        Double dato1 = 0.0;
+        String dato;
+        do {
+            bandera1 = false;
+
+            try {
                 dato = leer.nextLine();
-                if(dato == null || dato.isBlank()){
+                if (dato == null || dato.isBlank()) {
                     return -1.0;
                 }
-               dato1 = Double.valueOf(dato);
-            }catch(NumberFormatException ex){
+                dato1 = Double.valueOf(dato);
+            } catch (NumberFormatException ex) {
                 System.out.println("Ingresa un numero...");
                 bandera1 = true;
             }
-           
-       }while(bandera1);
-       
-       return dato1;
-   }
-    
-    public static Float leerFloat(Scanner leer){
-       boolean bandera1;
-       Float dato1 = 0.0f;
-       String dato;
-       do{
-           bandera1 = false;
-            
-            try{
+
+        } while (bandera1);
+
+        return dato1;
+    }
+
+    public static Float leerFloat(Scanner leer) {
+        boolean bandera1;
+        Float dato1 = 0.0f;
+        String dato;
+        do {
+            bandera1 = false;
+
+            try {
                 dato = leer.nextLine();
-                if(dato == null || dato.isBlank()){
+                if (dato == null || dato.isBlank()) {
                     return -1.0f;
                 }
-               dato1 = Float.valueOf(dato);
-            }catch(NumberFormatException ex){
+                dato1 = Float.valueOf(dato);
+            } catch (NumberFormatException ex) {
                 System.out.println("Ingresa un numero...");
                 bandera1 = true;
             }
-           
-       }while(bandera1);
-       
-       return dato1;
-   }
-    
-   public static boolean abortarFuncion(Scanner leer){
-       
-       boolean band;
-       String respuesta;
-       do{
-           band = false;
-           System.out.println("Quieres salir de esta opcion? [ si / no ]");
-           respuesta = leer.nextLine();
-           
-           if(respuesta.isBlank() || (!respuesta.equalsIgnoreCase("no")  &&
-              !respuesta.equalsIgnoreCase("si"))){
-               System.out.println("Ingresa una respuesta [si/no]  porfavor...");
-               band = true;
-           }
-       }while(band);
-       
-       
-       
-       String si = "si";
-       return (respuesta.equalsIgnoreCase(si));
-       
-   }
-   
-   public static Date verificarConvertirFecha(){
-       boolean band; 
-       Date fecha;
-       String fechastring;
-       do{
-           band = false;
-          fecha = null;
-          fechastring = leer.nextLine();
-        if(!fechastring.isBlank() && !fechastring.isEmpty()){
-            try{
-                fecha = sdf.parse(fechastring);   
-            }catch(ParseException ex){
-                System.out.println("Ingresa una fecha valida (MM/DD/AA)");
+
+        } while (bandera1);
+
+        return dato1;
+    }
+
+    public static boolean abortarFuncion(Scanner leer) {
+
+        boolean band;
+        String respuesta;
+        do {
+            band = false;
+            System.out.println("Quieres salir de esta opcion? [ si / no ]");
+            respuesta = leer.nextLine();
+
+            if (respuesta.isBlank() || (!respuesta.equalsIgnoreCase("no")
+                    && !respuesta.equalsIgnoreCase("si"))) {
+                System.out.println("Ingresa una respuesta [si/no] porfavor...");
                 band = true;
             }
-        }else{
-            System.out.println("Ingresa algo, no puede quedar en blanco");
-            band = true;
-        }
-       }while(band);
-            return fecha;
-   }
-    
-   public static boolean editarDatos(){
+        } while (band);
+
+        String si = "si";
+        return (respuesta.equalsIgnoreCase(si));
+
+    }
+
+    public static Date verificarConvertirFecha() {
         boolean band;
-        
-                String opcion;
-                do{
-                 band = false;
-                System.out.println("Si un dato es incorrecto teclea si para editarlo"
-                                      + " sino, presiona no para continuar");
-
-                opcion = leer.nextLine();
-
-                if(!opcion.equalsIgnoreCase("si") && !opcion.equalsIgnoreCase("no")){
-                    System.out.println("Solo puedes ingresar si/no");
+        Date fecha;
+        String fechastring;
+        do {
+            band = false;
+            fecha = null;
+            fechastring = leer.nextLine();
+            if (!fechastring.isBlank() && !fechastring.isEmpty()) {
+                try {
+                    fecha = sdf.parse(fechastring);
+                } catch (ParseException ex) {
+                    System.out.println("Ingresa una fecha valida (MM/DD/AA)");
                     band = true;
                 }
+            } else {
+                System.out.println("Ingresa algo, no puede quedar en blanco");
+                band = true;
+            }
+        } while (band);
+        return fecha;
+    }
 
-                if(opcion.equalsIgnoreCase("si")){
-                    return true;
+    public static boolean editarDatos() {
+        boolean band;
+
+        String opcion;
+        do {
+            band = false;
+            System.out.println("Si un dato es incorrecto teclea si para "
+                                + "editarlo sino, presiona no para continuar");
+
+            opcion = leer.nextLine();
+
+            if (!opcion.equalsIgnoreCase("si") 
+                    && !opcion.equalsIgnoreCase("no")) {
+                System.out.println("Solo puedes ingresar si/no");
+                band = true;
+            }
+
+            if (opcion.equalsIgnoreCase("si")) {
+                return true;
+            }
+
+            if (opcion.equalsIgnoreCase("no")) {
+                System.out.println("Registrado correctamente, saliendo...");
+                return false;
+            }
+
+        } while (band);
+
+        return false;
+    }
+
+    public static LocalDateTime validarConvertirfechaHora() {
+
+        String fechaHrString;
+        boolean bandera;
+        LocalDateTime fechaHr;
+        do {
+            fechaHr = null;
+            bandera = false;
+            System.out.println("Ingresa la fecha y hora en el siguiente "
+                                + "formato: yyyy-MM-dd HH:mm");
+            fechaHrString = leer.nextLine();
+
+            if (!fechaHrString.isBlank() && !fechaHrString.isEmpty()) {
+                try {
+                    DateTimeFormatter formato = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+                    fechaHr = LocalDateTime.parse(fechaHrString, formato);
+
+                } catch (DateTimeException ex) {
+                    System.out.println("Ingresa una fecha y hora valida "
+                                        + "(yyyy-MM-dd HH:mm)");
+                    bandera = true;
                 }
 
-                if(opcion.equalsIgnoreCase("no")){
-                    System.out.println("Registrado correctamente, saliendo...");
-                    return false;
-                }
-
-            }while(band);
-                
-                
-    return false;
-   }
-   
-   
-   public static LocalDateTime validarConvertirfechaHora(){
-       
-       String fechaHrString;
-       boolean bandera;
-       LocalDateTime fechaHr;
-       do{
-           fechaHr = null;
-          bandera = false;
-          System.out.println("Ingresa la fecha y hora en el siguiente formato: "
-                  + "yyyy-MM-dd HH:mm");
-          fechaHrString = leer.nextLine();
-       
-          if(!fechaHrString.isBlank() && !fechaHrString.isEmpty()){
-            try{
-              DateTimeFormatter formato = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
-              fechaHr = LocalDateTime.parse(fechaHrString, formato);
-              
-            }catch(DateTimeException ex){
-              System.out.println("Ingresa una fecha y hora valida (yyyy-MM-dd HH:mm)");
+            } else {
+                System.out.println("Ingresa algo, no puede quedar en blanco");
                 bandera = true;
-          }
-          
-          }else{
-            System.out.println("Ingresa algo, no puede quedar en blanco");
-            bandera = true;
-        }
-          
-       }while(bandera);
-       
-       
-       return fechaHr;  
-   }
+            }
 
-    
-    
+        } while (bandera);
+
+        return fechaHr;
+    }
+
 }

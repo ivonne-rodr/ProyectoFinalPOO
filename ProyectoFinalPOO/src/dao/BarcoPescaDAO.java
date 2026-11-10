@@ -21,11 +21,11 @@ import java.util.List;
 public class BarcoPescaDAO {
      public boolean insertar(BarcoPesca barco) {
         String sqlBarco = "INSERT INTO Barco(matricula, bandera, nombre, peso, "
-                + "botadura) VALUES(?, ?, ?, ?, ?)";
+                        + "botadura) VALUES(?, ?, ?, ?, ?)";
         String sqlPesca = "INSERT INTO BarcoPesca(matricula, "
-                + "cantidadToneladas) VALUES(?, ?)";
-        String sqlEspecie = "INSERT INTO TipoPescado(nombre, matricula_FK) VALUES"
-                + "(?, ?)";
+                        + "cantidadToneladas) VALUES(?, ?)";
+        String sqlEspecie = "INSERT INTO TipoPescado(nombre, matricula_FK)"
+                        + " VALUES(?, ?)";
 
         try (Connection con = ConexionBD.conectar()) {
             con.setAutoCommit(false); // Iniciamos transacción
@@ -56,7 +56,8 @@ public class BarcoPescaDAO {
             return true;
 
         } catch (SQLException e) {
-            System.err.println("Error al insertar barco de pesca: " + e.getMessage());
+            System.err.println("Error al insertar barco de pesca: "
+                                + e.getMessage());
             return false;
         }
     }
@@ -86,7 +87,8 @@ public class BarcoPescaDAO {
         }
 
     } catch (SQLException e) {
-        System.err.println("Error al listar barcos de pesca: " + e.getMessage());
+        System.err.println("Error al listar barcos de pesca: " 
+                            + e.getMessage());
     }
 
     return lista;
@@ -97,8 +99,10 @@ public class BarcoPescaDAO {
                 + "botadura = ? WHERE matricula = ?";
         String sqlPasajero = "UPDATE BarcoPesca SET cantidadToneladas = ? "
                 + "WHERE matricula = ?";
-        String sqlDeleteEspecies = "DELETE FROM TipoPescado WHERE matricula_FK = ?";
-        String sqlInsertEspecie = "INSERT INTO TipoPescado(nombre, matricula_FK) VALUES(?, ?)";
+        String sqlDeleteEspecies = "DELETE FROM TipoPescado "
+                                    + "WHERE matricula_FK = ?";
+        String sqlInsertEspecie = "INSERT INTO TipoPescado(nombre, matricula_FK)"
+                                + " VALUES(?, ?)";
         try (Connection con = ConexionBD.conectar()) {
             con.setAutoCommit(false);
 
@@ -134,7 +138,8 @@ public class BarcoPescaDAO {
             return true;
 
         } catch (SQLException e) {
-            System.err.println("Error al actualizar barco de pesca: " + e.getMessage());
+            System.err.println("Error al actualizar barco de pesca: " 
+                                + e.getMessage());
             return false;
         }
     }
@@ -166,7 +171,8 @@ public class BarcoPescaDAO {
         return true;
 
     } catch (SQLException e) {
-        System.err.println("Error al eliminar barco de pesca: " + e.getMessage());
+        System.err.println("Error al eliminar barco de pesca: " 
+                            + e.getMessage());
         return false;
     }
 } 

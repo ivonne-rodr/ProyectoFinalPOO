@@ -28,120 +28,127 @@ import static utilidades.Utilidades.leer;
  * tipo de usuario, se tiene acceso a todas las opciones o solo a consulta
  * ya está conectada a la base de datos mediante la clase PuertoDAO
  * ================================================================= */
-
 public class AdministracionPuerto {
-    
+
     private PuertoDAO puertoDAO = new PuertoDAO();
-    
-    public void mostrarMenu(){
-            Integer opcion;
-            do{
-                String menu = """
-                              ---- Administración del Puerto ---
-                              1.- Registrar Puerto
-                              2.- Editar Puerto
-                              3.- Eliminar Puerto
-                              4.- Consultar Puerto
-                              5.- Atracar barco
-                              6.- Salir 
-                              > """;
 
-                    System.out.println(menu);
-                    opcion = Utilidades.validaicionIntTry(leer);
+    public void mostrarMenu() {
+        Integer opcion;
+        do {
+            String menu = """
+                            ---- Administración del Puerto ---
+                            1.- Registrar Puerto
+                            2.- Editar Puerto
+                            3.- Eliminar Puerto
+                            4.- Consultar Puerto
+                            5.- Atracar barco
+                            6.- Salir 
+                            > """;
 
-                    switch(opcion){
-                        case 1 -> registrarPuerto();
-                        case 2 -> edicionPuerto();
-                        case 3 -> eliminarPuerto();
-                        case 4 -> consultarPuerto();
-                        case 5 -> atracarBarcoEnPuerto();
-                        case 6 -> System.out.println("Saliendo...");
-                        default -> System.out.println("Error. opción elegida erronea.");
-                    }
-            }while(opcion!=6);
+            System.out.println(menu);
+            opcion = Utilidades.validaicionIntTry(leer);
+
+            switch (opcion) {
+                case 1 ->
+                    registrarPuerto();
+                case 2 ->
+                    edicionPuerto();
+                case 3 ->
+                    eliminarPuerto();
+                case 4 ->
+                    consultarPuerto();
+                case 5 ->
+                    atracarBarcoEnPuerto();
+                case 6 ->
+                    System.out.println("Saliendo...");
+                default ->
+                    System.out.println("Error. opción elegida erronea.");
+            }
+        } while (opcion != 6);
     }
-    
-    public void mostrarMenuGeneral(){
-            Integer opcion;
-            do{
-                String menu = """
-                              ---- Administración del Puerto ---
-                              1.- Consultar Puerto
-                              2.- Salir 
-                              > """;
 
-                    System.out.println(menu);
-                    opcion = Utilidades.validaicionIntTry(leer);
+    public void mostrarMenuGeneral() {
+        Integer opcion;
+        do {
+            String menu = """
+                            ---- Administración del Puerto ---
+                            1.- Consultar Puerto
+                            2.- Salir 
+                            > """;
 
-                    switch(opcion){
-                        case 1 -> consultarPuerto();
-                        case 2 -> System.out.println("Saliendo...");
-                        default -> System.out.println("Error. opción elegida erronea.");
-                    }
-            }while(opcion!=2);
+            System.out.println(menu);
+            opcion = Utilidades.validaicionIntTry(leer);
+
+            switch (opcion) {
+                case 1 ->
+                    consultarPuerto();
+                case 2 ->
+                    System.out.println("Saliendo...");
+                default ->
+                    System.out.println("Error. opción elegida erronea.");
+            }
+        } while (opcion != 2);
     }
-    
+
     //Funciones auxiliares
-    public boolean hayPuertos(){
+    public boolean hayPuertos() {
         List<Puerto> puertos = puertoDAO.listar();
-        return  puertos != null && !puertos.isEmpty() ;
+        return puertos != null && !puertos.isEmpty();
     }
-    
-    public void mostrarPuertos(){
-        
-        if(!hayPuertos()){
+
+    public void mostrarPuertos() {
+
+        if (!hayPuertos()) {
             System.out.println("No hay puertos registrados...");
             return;
         }
         List<Puerto> puertos = puertoDAO.listar();
         Integer identificador = 1;
-        for(Puerto p : puertos){
+        for (Puerto p : puertos) {
             System.out.println(String.format("""
-                                             %d.-Codigo del Puerto:%s
-                                             Nombre del Puerto:%s
-                                             Ciudad de Origen:%s
-                                             Pais de Origen:%s
-                                             Cantidad de Barcos:%s
-                                             """,
-                                             identificador,
-                                             p.getCodigo(),
-                                             p.getNombre(),
-                                             p.getCiudad(),
-                                             p.getPais(),
-                                             p.getCantidadBarcos()));
+                                                %d.-Codigo del Puerto:%s
+                                                Nombre del Puerto:%s
+                                                Ciudad de Origen:%s
+                                                Pais de Origen:%s
+                                                Cantidad de Barcos:%s
+                                                """,
+                                                identificador,
+                                                p.getCodigo(),
+                                                p.getNombre(),
+                                                p.getCiudad(),
+                                                p.getPais(),
+                                                p.getCantidadBarcos()));
         }
-        
+
     }
-    
-    
-    
+
     // [MODIFICACIÓN - 07/11/2026]: Se agregó el ciclo do - while en caso de 
     // error en el guardado en la base de datos
-    public void registrarPuerto(){
-        
-        if(Utilidades.abortarFuncion(leer)){
+    public void registrarPuerto() {
+
+        if (Utilidades.abortarFuncion(leer)) {
             System.out.println("Saliendo...");
-            return;        
+            return;
         }
-        
+
         //Ingreso de los datos del puerto
         boolean exito;
         Puerto puertonuevo;
-        do{
-            
+        do {
+
             System.out.println("Ingresa el nombre del puerto: ");
             String nombre;
-            
-            do{
-                
+
+            do {
+
                 nombre = Utilidades.leer.nextLine();
 
-                if(nombre.isBlank()){
+                if (nombre.isBlank()) {
                     System.out.println("Ingresa un nombre, el espacio no puede "
                             + "quedar vacio...");
                 }
-            
-            }while(nombre.isBlank());
+
+            } while (nombre.isBlank());
 
             System.out.println("Ingrese la cantidad de barcos del puerto: ");
             Integer cantidadbarcos = Utilidades.validaicionIntTry(leer);
@@ -149,286 +156,285 @@ public class AdministracionPuerto {
             System.out.println("Ingrese la ciudad del puerto: ");
             String ciudad;
 
-            do{
+            do {
                 ciudad = Utilidades.leer.nextLine();
 
-                if(ciudad.isBlank()){
-                    System.out.println("Ingresa una ciudad, el espacio no puede "
-                            + "quedar vacio...");
+                if (ciudad.isBlank()) {
+                    System.out.println("Ingresa una ciudad, el espacio no puede"
+                            + " quedar vacio...");
                 }
-            }while(ciudad.isBlank());
+            } while (ciudad.isBlank());
 
             System.out.println("Ingrese el país del barco: ");
             String pais;
 
-            do{
+            do {
                 pais = Utilidades.leer.nextLine();
 
-                if(pais.isBlank()){
+                if (pais.isBlank()) {
                     System.out.println("Ingresa un pais, el espacio no puede "
                             + "quedar vacio...");
                 }
-            }while(pais.isBlank());
-
+            } while (pais.isBlank());
 
             puertonuevo = new Puerto(nombre, cantidadbarcos, ciudad,
-                                            pais);  
+                    pais);
 
             exito = puertoDAO.insertar(puertonuevo);
 
-            if(exito){
+            if (exito) {
                 System.out.println("Tu puerto queda registrado asi: ");
                 System.out.println(String.format("""
-                                         -Codigo del Puerto:%s
-                                         -Nombre del Puerto:%s
-                                         -Ciudad de Origen:%s
-                                         -Pais de Origen:%s
-                                         -Cantidad de Barcos:%s
-                                         """, 
-                                         puertonuevo.getCodigo(),
-                                         puertonuevo.getNombre(),
-                                         puertonuevo.getCiudad(),
-                                         puertonuevo.getPais(),
-                                         puertonuevo.getCantidadBarcos()));
-        
-                if(Utilidades.editarDatos()){
+                                                    -Codigo del Puerto:%s
+                                                    -Nombre del Puerto:%s
+                                                    -Ciudad de Origen:%s
+                                                    -Pais de Origen:%s
+                                                    -Cantidad de Barcos:%s
+                                                """,
+                                                puertonuevo.getCodigo(),
+                                                puertonuevo.getNombre(),
+                                                puertonuevo.getCiudad(),
+                                                puertonuevo.getPais(),
+                                            puertonuevo.getCantidadBarcos()));
+
+                if (Utilidades.editarDatos()) {
                     edicionPuerto();
                 }
-                
+
                 System.out.println("Puerto ingresado con exito...");
-                
-            }else{
-                
+
+            } else {
+
                 System.out.println("Error en el ingreso del puerto...");
             }
-            
-        }while(!exito);
+
+        } while (!exito);
 
     }
-    
-    
+
     // [MODIFICACIÓN - 07/11/2026]: Se agregó el ciclo do - while en caso de 
     // error en la edición en la base de datos
-    public void edicionPuerto(){
-        
-        if(Utilidades.abortarFuncion(leer)){
+    public void edicionPuerto() {
+
+        if (Utilidades.abortarFuncion(leer)) {
             System.out.println("Saliendo...");
-            return;        
+            return;
         }
-        
-        if(!hayPuertos()){
+
+        if (!hayPuertos()) {
             System.out.println("No hay puertos registrados...");
             return;
         }
-        
-         boolean actualizado;
-  
-        do{
+
+        boolean actualizado;
+
+        do {
             mostrarPuertos();
-            List<Puerto>puertos = puertoDAO.listar();
+            List<Puerto> puertos = puertoDAO.listar();
             Integer id;
             boolean bandera;
-            do{
+            do {
                 bandera = false;
                 System.out.println("Ingresa el indice del puerto a editar: ");
                 id = Utilidades.validaicionIntTry(leer);
                 id--;
 
-                if( id < 0 || id >= puertos.size()){
+                if (id < 0 || id >= puertos.size()) {
                     System.out.println("Identificador no valido...");
                     System.out.println("Intente de nuevo...");
-                    bandera= true;
+                    bandera = true;
                 }
-            }while(bandera);
+            } while (bandera);
 
             Puerto editable = puertos.get(id);
             String valor;
             Integer valorInt;
-            System.out.println("Introduce los nuevos datos de la zona pesquera: ");
+            System.out.println("Introduce los nuevos datos de la zona"
+                                + " pesquera: ");
             System.out.println("Si no deseas cambiar alguno de los datos, "
-                    + "solo da Enter...");
+                                + "solo da Enter...");
 
-            System.out.print(String.format("Nombre: %s, cambiar por: "
-                                            ,editable.getNombre()));
+            System.out.print(String.format("Nombre: %s, cambiar por: ",
+                     editable.getNombre()));
             valor = Utilidades.leer.nextLine();
-            if(valor!= null && !valor.isEmpty()){
+            if (valor != null && !valor.isEmpty()) {
                 editable.setNombre(valor);
             }
 
-            System.out.print(String.format("Ciudad: %s, cambiar por: "
-                                            ,editable.getCiudad()));
+            System.out.print(String.format("Ciudad: %s, cambiar por: ",
+                     editable.getCiudad()));
             valor = Utilidades.leer.nextLine();
-            if(valor!= null && !valor.isEmpty()){
+            if (valor != null && !valor.isEmpty()) {
                 editable.setCiudad(valor);
             }
 
-            System.out.print(String.format("Pais: %s, cambiar por: "
-                                            ,editable.getPais()));
+            System.out.print(String.format("Pais: %s, cambiar por: ",
+                     editable.getPais()));
             valor = Utilidades.leer.nextLine();
-            if(valor!= null && !valor.isEmpty()){
+            if (valor != null && !valor.isEmpty()) {
                 editable.setPais(valor);
             }
 
-            System.out.print(String.format("Cantidad Barcos: %s, cambiar por: "
-                                            ,editable.getCantidadBarcos()));
+            System.out.print(String.format("Cantidad Barcos: %s, cambiar por: ",
+                     editable.getCantidadBarcos()));
             valorInt = Utilidades.leerInteger(leer);
 
-           if (valorInt >= 0){
+            if (valorInt >= 0) {
                 editable.setCantidadBarcos(valorInt);
-           }
+            }
 
             actualizado = puertoDAO.actualizar(editable);
-                if(actualizado){
-                    System.out.println("Puerto actualizado con exito...");
-                }else{
-                    System.out.println("Error al editar puerto...");
-                }  
-            
-        }while(!actualizado);    
-        
+            if (actualizado) {
+                System.out.println("Puerto actualizado con exito...");
+            } else {
+                System.out.println("Error al editar puerto...");
+            }
+
+        } while (!actualizado);
+
     }
-    
+
     // [MODIFICACIÓN - 07/11/2026]: Se agregó el ciclo do - while en caso de 
     // error en la eliminacion de la base de datos
-    public void eliminarPuerto(){
-        
-        if(Utilidades.abortarFuncion(leer)){
+    public void eliminarPuerto() {
+
+        if (Utilidades.abortarFuncion(leer)) {
             System.out.println("Saliendo...");
-            return;        
+            return;
         }
-        
-         if( !hayPuertos() ){
+
+        if (!hayPuertos()) {
             System.out.println("No hay puertos registrados...");
             return;
         }
-        
+
         boolean borrado;
-        do{
+        do {
             List<Puerto> puertos = puertoDAO.listar();
             mostrarPuertos();
             Integer id;
             boolean bandera;
-            do{
+            do {
                 bandera = false;
                 System.out.println("Ingresa el indice del puerto a eliminar ");
                 id = Utilidades.validaicionIntTry(leer);
                 id--;
 
-                if( id < 0 || id >= puertos.size()){
+                if (id < 0 || id >= puertos.size()) {
                     System.out.println("Identificador no valido...");
                     System.out.println("Intente de nuevo...");
-                    bandera= true;
+                    bandera = true;
                 }
 
-            }while(bandera);
+            } while (bandera);
 
             Puerto aeliminar = puertos.get(id);
             borrado = puertoDAO.eliminar(aeliminar.getCodigo());
-            if(borrado){
+            if (borrado) {
                 System.out.println("Puerto eliminado correctamente...");
-            }else{
+            } else {
                 System.out.println("Error en la eliminacion del puerto...");
             }
-        }while(!borrado);
-        
+        } while (!borrado);
+
     }
-    
-    public void consultarPuerto(){
-        
-        if(Utilidades.abortarFuncion(leer)){
+
+    public void consultarPuerto() {
+
+        if (Utilidades.abortarFuncion(leer)) {
             System.out.println("Saliendo...");
-            return;        
+            return;
         }
-        
-        if( !hayPuertos() ){
+
+        if (!hayPuertos()) {
             System.out.println("No hay puertos registrados...");
             return;
         }
-        
+
         String codigoAbuscar;
-            System.out.println("Ingresa el codigo del puerto a consultar: ");
-            codigoAbuscar = Utilidades.leer.nextLine();
-            Puerto imprimible = puertoDAO.buscarPorCodigo(codigoAbuscar);
-            
-            
-            if(imprimible == null){
-                 System.out.println("El codigo no se encuentra ingresalo"
-                            + " de nuevo...");
-            }
-                
-        if(imprimible != null ){
-             System.out.println(String.format("""
-                                        -Codigo del Puerto:%s
-                                        -Nombre del Puerto:%s
-                                        -Ciudad de Origen:%s
-                                        -Pais de Origen:%s
-                                        -Cantidad de Barcos:%s
-                                         
-                                         """,
-                                        imprimible.getCodigo(),
-                                        imprimible.getNombre(),
-                                        imprimible.getCiudad(),
-                                        imprimible.getPais(),
-                                        imprimible.getCantidadBarcos()));
-        }else{
+        System.out.println("Ingresa el codigo del puerto a consultar: ");
+        codigoAbuscar = Utilidades.leer.nextLine();
+        Puerto imprimible = puertoDAO.buscarPorCodigo(codigoAbuscar);
+
+        if (imprimible == null) {
+            System.out.println("El codigo no se encuentra ingresalo"
+                    + " de nuevo...");
+        }
+
+        if (imprimible != null) {
+            System.out.println(String.format("""
+                                            -Codigo del Puerto:%s
+                                            -Nombre del Puerto:%s
+                                            -Ciudad de Origen:%s
+                                            -Pais de Origen:%s
+                                            -Cantidad de Barcos:%s
+                                            """,
+                                            imprimible.getCodigo(),
+                                            imprimible.getNombre(),
+                                            imprimible.getCiudad(),
+                                            imprimible.getPais(),
+                                            imprimible.getCantidadBarcos()));
+        } else {
             System.out.println("¡ADVERTENCIA NO HAY PUERTO!!!");
         }
-    
+
     }
-    
-    public void atracarBarcoEnPuerto(){
-        
-        if(Utilidades.abortarFuncion(leer)){
+
+    public void atracarBarcoEnPuerto() {
+
+        if (Utilidades.abortarFuncion(leer)) {
             System.out.println("Saliendo...");
         }
-        
+
         BarcoDAO barcos = new BarcoDAO();
         PuertoDAO puertos = new PuertoDAO();
 
-        if(barcos.listar( ).isEmpty() || puertos.listar().isEmpty()){
+        if (barcos.listar().isEmpty() || puertos.listar().isEmpty()) {
             System.out.println("No hay ningun barco o puerto registrado... ");
-            
+
             return;
         }
-        
+
         AtracoDAO atraco = new AtracoDAO();
         Atraco atracoregistrado = new Atraco();
         boolean exito;
-        do{
-           
+        do {
+
             mostrarPuertos();
-            List <Barco> barquitos = barcos.listar();
-            for(Barco b : barquitos ){
+            List<Barco> barquitos = barcos.listar();
+            for (Barco b : barquitos) {
                 System.out.println(String.format("""
                                                  Matricula del barco: %s,
                                                  Nombre del barco:%s
                                                  """,
-                                                 b.getMatricula(),
-                                                 b.getNombre()));
+                                                b.getMatricula(),
+                                                b.getNombre()));
             }
-            
-            System.out.println("introduce el codigo del barco que va a atracar: ");
+
+            System.out.println("introduce el codigo del barco que va"
+                                + " a atracar: ");
             String matricula = Utilidades.leer.nextLine();
             atracoregistrado.setMatricula_FK(matricula);
-            
-            System.out.println("Introduce el codigo del puerto que va a ser atracado: ");
+
+            System.out.println("Introduce el codigo del puerto que va "
+                                + "a ser atracado: ");
             String codigo = Utilidades.leer.nextLine();
             atracoregistrado.setCodigo_FK(codigo);
-            
+
             System.out.println("Ingresa la fecha del atraco: (MM/DD/AA) ");
             Date fecha = Utilidades.verificarConvertirFecha();
             atracoregistrado.setFecha(fecha);
             exito = atraco.insertar(atracoregistrado);
-            
-            if(exito ){
+
+            if (exito) {
                 System.out.println("El atraco se registro con exito");
-            }else{
+            } else {
                 System.out.println("El atraco no se registro correctamente..."
-                        + "Intenta de nuevo (revisa la matricula o el codigo)...");
+                                    + "Intenta de nuevo (revisa la matricula "
+                                    + "o el codigo)...");
             }
-            
-            
-        }while(!exito);
-        
+
+        } while (!exito);
+
     }
 }

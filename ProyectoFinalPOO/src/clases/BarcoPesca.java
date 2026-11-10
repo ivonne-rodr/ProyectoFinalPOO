@@ -1,3 +1,7 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
 package clases;
 
 import dao.BarcoPescaDAO;
@@ -8,6 +12,10 @@ import java.util.List;
 import utilidades.Utilidades;
 import static utilidades.Utilidades.leer;
 
+/**
+ *
+ * @author jimiv
+ */
 public class BarcoPesca extends Barco {
     private Double cantidadToneladas;
     private List<Especie> especies = new ArrayList();
@@ -16,7 +24,8 @@ public class BarcoPesca extends Barco {
         especies = new ArrayList();
     }
 
-    public BarcoPesca(String bandera, String nombre, Double peso, Date botadura){
+    public BarcoPesca(String bandera, String nombre, Double peso, 
+                        Date botadura){
         super(bandera, nombre, peso, botadura);
     }
 
@@ -91,8 +100,9 @@ public class BarcoPesca extends Barco {
        String valor;
        Double valorD;
        
-       System.out.println(String.format("La cantidad de toneladas es: %s, Cambiar por: ", 
-                            this.cantidadToneladas));
+       System.out.println(String.format("La cantidad de toneladas es: %s,
+                                        Cambiar por: ", 
+                                        this.cantidadToneladas));
        valorD = Utilidades.leerDouble(leer);
        if(valorD>=0){
            this.setCantidadToneladas(valorD);
@@ -118,7 +128,8 @@ public class BarcoPesca extends Barco {
         String valor;
         Double valorD;
         
-        System.out.format("La cantidad de toneladas es: %s, Cambiar por (Enter para dejar igual): ", 
+        System.out.format("La cantidad de toneladas es: %s, Cambiar por "
+                            + "(Enter para dejar igual): ", 
                             this.cantidadToneladas);
         // Ojo: si tu Utilidades.leerDouble() no maneja bien los Enters vacíos, 
         // asegúrate de validarlo, pero supongamos que tu lógica actual funciona bien para el número:
@@ -137,13 +148,16 @@ public class BarcoPesca extends Barco {
             System.out.println("  (No tiene especies registradas)");
         }
 
-        System.out.println("\n¿Deseas reemplazar las especies? (Escribe 'si' para cambiarlas o presiona Enter para conservarlas): ");
+        System.out.println("\n¿Deseas reemplazar las especies? (Escribe 'si' "
+                            + "para cambiarlas o presiona Enter "
+                            + "para conservarlas): ");
         String decision = Utilidades.leer.nextLine();
 
         if (decision.equalsIgnoreCase("si")) {
             List<Especie> nuevasEspecies = new ArrayList<>();
             Integer contador = 1;
-            System.out.println("Ingresa las nuevas especies (Deje un salto de línea en blanco para terminar): ");
+            System.out.println("Ingresa las nuevas especies (Deje un salto de"
+                                + " línea en blanco para terminar): ");
             
             String especimen;
             do {
@@ -168,7 +182,8 @@ public class BarcoPesca extends Barco {
     @Override
     public void registrarAtributosUnicos() {
 
-                System.out.println("Ingresa la cantidad de toneladas del barco: ");
+                System.out.println("Ingresa la cantidad de toneladas"
+                                    + " del barco: ");
                 this.cantidadToneladas = Utilidades.leerDouble(leer);
                 
                 Integer contador=1;

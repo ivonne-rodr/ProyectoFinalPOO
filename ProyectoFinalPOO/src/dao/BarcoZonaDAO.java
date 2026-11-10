@@ -19,10 +19,11 @@ import java.sql.Timestamp;
  */
 public class BarcoZonaDAO {
     public boolean insertar(BarcoZonaPesquera barcoZona){
-        String sql = "INSERT INTO BarcoZona (salida, entrada, matricula_FK, claveGeolocalizacion_FK) VALUES (?, ?, ?, ?)";
+        String sql = "INSERT INTO BarcoZona (salida, entrada, matricula_FK,"
+                    + " claveGeolocalizacion_FK) VALUES (?, ?, ?, ?)";
 
         try (Connection con = ConexionBD.conectar();
-             PreparedStatement pstmt = con.prepareStatement(sql)) {
+            PreparedStatement pstmt = con.prepareStatement(sql)) {
 
             // Manejo seguro de salida
             if (barcoZona.getFechaHoaraSalida() != null) {
@@ -49,13 +50,14 @@ public class BarcoZonaDAO {
             return false;
         }
     }
+    
     public List<BarcoZonaPesquera> Listar() {
         List<BarcoZonaPesquera> lista = new java.util.ArrayList<>();
         String sql = "SELECT * FROM BarcoZona";
 
         try (Connection con = ConexionBD.conectar();
-             java.sql.Statement stmt = con.createStatement();
-             ResultSet rs = stmt.executeQuery(sql)) {
+            java.sql.Statement stmt = con.createStatement();
+            ResultSet rs = stmt.executeQuery(sql)) {
 
             while (rs.next()) {
                 BarcoZonaPesquera barcoZona = new BarcoZonaPesquera();
@@ -80,17 +82,19 @@ public class BarcoZonaDAO {
 
         } catch (SQLException e) {
             System.err.println("Error al listar: " 
-                    + e.getMessage());
+                                + e.getMessage());
         }
 
         return lista;
     }
     // 3. MÉTODO PARA ACTUALIZAR 
     public boolean actualizar(BarcoZonaPesquera barcoZona) {
-        String sql = "UPDATE BarcoZona SET salida = ?, entrada = ?, matricula_FK = ?, claveGeolocalizacion_FK = ? WHERE idNavegacion = ?";
+        String sql = "UPDATE BarcoZona SET salida = ?, entrada = ?, "
+                    + "matricula_FK = ?, claveGeolocalizacion_FK = ? "
+                    + "WHERE idNavegacion = ?";
 
         try (Connection con = ConexionBD.conectar();
-             PreparedStatement pstmt = con.prepareStatement(sql)) {
+            PreparedStatement pstmt = con.prepareStatement(sql)) {
 
             if (barcoZona.getFechaHoaraSalida()!= null) {
                 pstmt.setTimestamp(1, Timestamp.valueOf(barcoZona.getFechaHoaraSalida()));
@@ -112,7 +116,8 @@ public class BarcoZonaDAO {
             return filasAfectadas > 0;
 
         } catch (SQLException e) {
-            System.err.println("Error al actualizar registro: " + e.getMessage());
+            System.err.println("Error al actualizar registro: " 
+                                + e.getMessage());
             return false;
         }
     }
@@ -122,7 +127,7 @@ public class BarcoZonaDAO {
         String sql = "DELETE FROM BarcoZona WHERE idNavegacion = ?";
 
         try (Connection con = ConexionBD.conectar();
-             PreparedStatement pstmt = con.prepareStatement(sql)) {
+            PreparedStatement pstmt = con.prepareStatement(sql)) {
 
             pstmt.setInt(1, idNavegacion);
 
@@ -166,7 +171,8 @@ public class BarcoZonaDAO {
             }
 
         } catch (SQLException e) {
-            System.err.println("Error al buscar registro por ID: " + e.getMessage());
+            System.err.println("Error al buscar registro por ID: " 
+                                + e.getMessage());
         }
 
         return barcoZona;

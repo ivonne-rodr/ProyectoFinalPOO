@@ -20,9 +20,10 @@ import java.util.List;
 public class BarcoCargaDAO {
     
      public boolean insertar(BarcoCarga barco) {
-        String sqlBarco = "INSERT INTO Barco(matricula, bandera, nombre, peso, botadura) VALUES(?, ?, ?, ?, ?)";
+        String sqlBarco = "INSERT INTO Barco(matricula, bandera, nombre, peso,"
+                            + " botadura) VALUES(?, ?, ?, ?, ?)";
         String sqlCarga = "INSERT INTO BarcoCarga(matricula, "
-                + "cantidadContenedores) VALUES(?, ?)";
+                            + "cantidadContenedores) VALUES(?, ?)";
 
         try (Connection con = ConexionBD.conectar()) {
             con.setAutoCommit(false); // Iniciamos transacción
@@ -44,7 +45,8 @@ public class BarcoCargaDAO {
             return true;
 
         } catch (SQLException e) {
-            System.err.println("Error al insertar barco de carga: " + e.getMessage());
+            System.err.println("Error al insertar barco de carga: " 
+                                + e.getMessage());
             return false;
         }
     }
@@ -56,8 +58,8 @@ public class BarcoCargaDAO {
                + "FROM Barco b JOIN BarcoCarga c ON b.matricula = c.matricula";
 
     try (Connection con = ConexionBD.conectar();
-         PreparedStatement pstmt = con.prepareStatement(sql);
-         ResultSet rs = pstmt.executeQuery()) {
+        PreparedStatement pstmt = con.prepareStatement(sql);
+        ResultSet rs = pstmt.executeQuery()) {
 
         while (rs.next()) {
             BarcoCarga barco = new BarcoCarga();
@@ -73,7 +75,8 @@ public class BarcoCargaDAO {
         }
 
     } catch (SQLException e) {
-        System.err.println("Error al listar barcos de carga: " + e.getMessage());
+        System.err.println("Error al listar barcos de carga: " 
+                            + e.getMessage());
     }
 
     return lista;
@@ -81,9 +84,9 @@ public class BarcoCargaDAO {
 
     public boolean actualizar(BarcoCarga barco) {
         String sqlBarco = "UPDATE Barco SET bandera = ?, nombre = ?, peso = ?, "
-                + "botadura = ? WHERE matricula = ?";
+                        + "botadura = ? WHERE matricula = ?";
         String sqlCarga = "UPDATE BarcoCarga SET cantidadContenedores = ? "
-                + "WHERE matricula = ?";
+                        + "WHERE matricula = ?";
 
         try (Connection con = ConexionBD.conectar()) {
             con.setAutoCommit(false);
@@ -147,7 +150,7 @@ public class BarcoCargaDAO {
         BarcoCarga barco = null;
 
         try (Connection con = ConexionBD.conectar(); PreparedStatement pstmt
-                = con.prepareStatement(sql)) {
+                                                  = con.prepareStatement(sql)) {
 
             pstmt.setString(1, matricula);
 

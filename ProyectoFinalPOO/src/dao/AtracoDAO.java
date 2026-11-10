@@ -20,10 +20,10 @@ import java.util.List;
 public class AtracoDAO {
     public boolean insertar(Atraco atraco){
         String sql = "INSERT INTO Atraco( fecha, matricula_FK, "
-                + "codigo_FK )VALUES(?, ?, ?)";
+                    + "codigo_FK )VALUES(?, ?, ?)";
         // try-with-resources cierra automáticamente la conexión y el statement al terminar
         try (Connection con = ConexionBD.conectar();
-             PreparedStatement pstmt = con.prepareStatement(sql)) {
+            PreparedStatement pstmt = con.prepareStatement(sql)) {
             
             pstmt.setDate(1, new java.sql.Date(atraco.getFecha().getTime()));
             pstmt.setString(2, atraco.getMatricula_FK());
@@ -31,7 +31,7 @@ public class AtracoDAO {
                        
             int filasAfectadas = pstmt.executeUpdate();
             return filasAfectadas > 0;
-    } catch (SQLException e) {
+        } catch (SQLException e) {
             System.err.println("Error al insertar atraco: " + e.getMessage());
             return false;
         }
@@ -41,19 +41,17 @@ public class AtracoDAO {
         String sql = "SELECT * FROM Atraco";
 
         try (Connection con = ConexionBD.conectar();
-             java.sql.Statement stmt = con.createStatement();
-             java.sql.ResultSet rs = stmt.executeQuery(sql)) {
+            java.sql.Statement stmt = con.createStatement();
+            java.sql.ResultSet rs = stmt.executeQuery(sql)) {
 
             while (rs.next()) {
                 Atraco atraco = new Atraco();
 
-                
                 atraco.setIdAtraco(rs.getInt("idAtraco"));
                 atraco.setFecha(rs.getDate("fecha")); 
                 atraco.setMatricula_FK(rs.getString("matricula_FK"));
                 atraco.setCodigo_FK(rs.getString("codigo_FK"));
                 
-
                 lista.add(atraco);
             }
 
@@ -63,15 +61,15 @@ public class AtracoDAO {
 
         return lista;
     }
+    
     // 3. MÉTODO PARA ACTUALIZAR UN ATRACO
     public boolean actualizar(Atraco atraco) {
         String sql = "UPDATE Atraco SET fecha = ?, matricula_FK = ?, "
-                + "codigo_FK = ? WHERE idAtraco = ?";
+                    + "codigo_FK = ? WHERE idAtraco = ?";
 
         try (Connection con = ConexionBD.conectar();
-             PreparedStatement pstmt = con.prepareStatement(sql)) {
+            PreparedStatement pstmt = con.prepareStatement(sql)) {
 
-                
             pstmt.setDate(1, new java.sql.Date(atraco.getFecha().getTime()));
             pstmt.setString(2, atraco.getMatricula_FK());
             pstmt.setString(3, atraco.getCodigo_FK());
@@ -91,7 +89,7 @@ public class AtracoDAO {
         String sql = "DELETE FROM Atraco WHERE idAtraco = ?";
 
         try (Connection con = ConexionBD.conectar();
-             PreparedStatement pstmt = con.prepareStatement(sql)) {
+            PreparedStatement pstmt = con.prepareStatement(sql)) {
 
             pstmt.setInt(1, idAtraco);
 
@@ -110,7 +108,7 @@ public class AtracoDAO {
         Atraco atraco = null;
 
         try (Connection con = ConexionBD.conectar();
-             PreparedStatement pstmt = con.prepareStatement(sql)) {
+            PreparedStatement pstmt = con.prepareStatement(sql)) {
 
             pstmt.setInt(1, idAtraco);
             
@@ -126,7 +124,8 @@ public class AtracoDAO {
             }
 
         } catch (SQLException e) {
-            System.err.println("Error al buscar atraco por ID: " + e.getMessage());
+            System.err.println("Error al buscar atraco por ID: " 
+                                + e.getMessage());
         }
 
         return atraco; // Retorna el atraco encontrado o null si no existe

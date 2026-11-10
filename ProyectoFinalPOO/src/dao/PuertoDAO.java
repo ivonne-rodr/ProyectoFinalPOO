@@ -20,10 +20,10 @@ public class PuertoDAO {
     
     public boolean insertar(Puerto puerto){
         String sql = "INSERT INTO puerto(codigo, pais, cantidadBarcos, ciudad, "
-                + "nombre)VALUES(?, ?, ?, ?, ?)";
+                    + "nombre)VALUES(?, ?, ?, ?, ?)";
         // try-with-resources cierra automáticamente la conexión y el statement al terminar
         try (Connection con = ConexionBD.conectar();
-             PreparedStatement pstmt = con.prepareStatement(sql)) {
+            PreparedStatement pstmt = con.prepareStatement(sql)) {
             
             pstmt.setString(1, puerto.getCodigo());
             pstmt.setString(2, puerto.getPais());
@@ -42,8 +42,8 @@ public class PuertoDAO {
         String sql = "SELECT * FROM Puerto";
 
         try (Connection con = ConexionBD.conectar();
-             java.sql.Statement stmt = con.createStatement();
-             java.sql.ResultSet rs = stmt.executeQuery(sql)) {
+            java.sql.Statement stmt = con.createStatement();
+            java.sql.ResultSet rs = stmt.executeQuery(sql)) {
 
             while (rs.next()) {
                 Puerto puerto = new Puerto();
@@ -69,7 +69,7 @@ public class PuertoDAO {
                 + "?, ciudad = ?, nombre = ? WHERE codigo = ?";
 
         try (Connection con = ConexionBD.conectar();
-             PreparedStatement pstmt = con.prepareStatement(sql)) {
+            PreparedStatement pstmt = con.prepareStatement(sql)) {
 
                 
             pstmt.setString(1, puerto.getPais());
@@ -92,7 +92,7 @@ public class PuertoDAO {
         String sql = "DELETE FROM Puerto WHERE codigo = ?";
 
         try (Connection con = ConexionBD.conectar();
-             PreparedStatement pstmt = con.prepareStatement(sql)) {
+            PreparedStatement pstmt = con.prepareStatement(sql)) {
 
             pstmt.setString(1, codigo);
 
@@ -111,7 +111,7 @@ public class PuertoDAO {
         Puerto puerto = null;
 
         try (Connection con = ConexionBD.conectar();
-             PreparedStatement pstmt = con.prepareStatement(sql)) {
+            PreparedStatement pstmt = con.prepareStatement(sql)) {
 
             pstmt.setString(1, codigo);
             
@@ -127,7 +127,8 @@ public class PuertoDAO {
             }
 
         } catch (SQLException e) {
-            System.err.println("Error al buscar puerto por código: " + e.getMessage());
+            System.err.println("Error al buscar puerto por código: " 
+                                + e.getMessage());
         }
 
         return puerto; // Retorna el puerto encontrado o null si no existe

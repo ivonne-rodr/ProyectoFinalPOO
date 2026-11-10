@@ -18,7 +18,8 @@ public class Puerto {
     public Puerto(){
     }
     
-    public Puerto( String nombre, Integer cantidadBarcos, String ciudad, String pais){
+    public Puerto( String nombre, Integer cantidadBarcos, String ciudad,
+                    String pais){
         this.codigo = GeneradorCodigo.generarCodigoPuerto();
         //El código se crea automaticamente
         this.nombre = nombre;

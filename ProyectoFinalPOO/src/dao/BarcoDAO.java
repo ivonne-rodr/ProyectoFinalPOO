@@ -27,7 +27,7 @@ public class BarcoDAO {
                 + "botadura)VALUES(?, ?, ?, ?, ?)";
         // try-with-resources cierra automáticamente la conexión y el statement al terminar
         try (Connection con = ConexionBD.conectar();
-             PreparedStatement pstmt = con.prepareStatement(sql)) {
+            PreparedStatement pstmt = con.prepareStatement(sql)) {
             
             pstmt.setString(1, barco.getMatricula());
             pstmt.setString(2, barco.getBandera());
@@ -49,7 +49,7 @@ public class BarcoDAO {
                 + "botadura = ? WHERE matricula = ?";
 
         try (Connection con = ConexionBD.conectar();
-             PreparedStatement pstmt = con.prepareStatement(sql)) {
+            PreparedStatement pstmt = con.prepareStatement(sql)) {
 
             pstmt.setString(1, barco.getBandera());
             pstmt.setString(2, barco.getNombre());
@@ -71,7 +71,7 @@ public class BarcoDAO {
         String sql = "DELETE FROM Barco WHERE matricula = ?";
 
         try (Connection con = ConexionBD.conectar();
-             PreparedStatement pstmt = con.prepareStatement(sql)) {
+            PreparedStatement pstmt = con.prepareStatement(sql)) {
 
             pstmt.setString(1, matricula);
 
@@ -88,15 +88,16 @@ public class BarcoDAO {
     public List<Barco> listar(){
         
         List <Barco> barcos = new ArrayList();
-        String sql = "SELECT b.*, c.cantidadContenedores, p.cantidadPasajeros, p.numeroPisos, p.tipoViaje, ps.cantidadToneladas " +
-             "FROM Barco b " +
-             "LEFT JOIN BarcoCarga c ON b.matricula = c.matricula " +
-             "LEFT JOIN BarcoPasajero p ON b.matricula = p.matricula " +
-             "LEFT JOIN BarcoPesca ps ON b.matricula = ps.matricula";
+        String sql = "SELECT b.*, c.cantidadContenedores, p.cantidadPasajeros,"
+                    + " p.numeroPisos, p.tipoViaje, ps.cantidadToneladas " +
+                    "FROM Barco b " +
+                    "LEFT JOIN BarcoCarga c ON b.matricula = c.matricula " +
+                    "LEFT JOIN BarcoPasajero p ON b.matricula = p.matricula " +
+                    "LEFT JOIN BarcoPesca ps ON b.matricula = ps.matricula";
         
         try (Connection con = ConexionBD.conectar();
-             java.sql.Statement stmt = con.createStatement();
-             java.sql.ResultSet rs = stmt.executeQuery(sql)) {
+            java.sql.Statement stmt = con.createStatement();
+            java.sql.ResultSet rs = stmt.executeQuery(sql)) {
 
             while (rs.next()) {
 
@@ -111,7 +112,8 @@ public class BarcoDAO {
                 if (rs.getObject("cantidadContenedores") != null) {
    
                     Integer contenedores = rs.getInt("cantidadContenedores");
-                    BarcoCarga carga = new BarcoCarga(bandera, nombre, peso, botadura);
+                    BarcoCarga carga = new BarcoCarga(bandera, nombre, peso,
+                                                        botadura);
                     carga.setCantidadContenedores(contenedores);
                     carga.setMatricula(matricula);
                     barco = carga;
@@ -121,7 +123,8 @@ public class BarcoDAO {
                     Integer cantPasajeros = rs.getInt("cantidadPasajeros");
                     Integer  numPisos = rs.getInt("numeroPisos");
                     String tipoViaje = rs.getString("tipoViaje");
-                    BarcoPasajero pasajeros = new BarcoPasajero(bandera, nombre, peso, botadura);
+                    BarcoPasajero pasajeros = new BarcoPasajero(bandera, nombre,
+                                                                peso, botadura);
                     
                     pasajeros.setMatricula(matricula);
                     pasajeros.setCantidadPasajeros(cantPasajeros);
@@ -134,7 +137,8 @@ public class BarcoDAO {
                    EspeciesPecesDAO dao = new EspeciesPecesDAO();
                    List<Especie> especies = dao.listar();
                     
-                    BarcoPesca pesca = new BarcoPesca(bandera, nombre, peso, botadura);
+                    BarcoPesca pesca = new BarcoPesca(bandera, nombre, peso,
+                                                        botadura);
                     pesca.setMatricula(matricula);
                     pesca.setCantidadToneladas(cantToneladas);
                     pesca.setEspecies((List<Especie>) especies);

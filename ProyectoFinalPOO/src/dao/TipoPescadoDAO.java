@@ -20,7 +20,7 @@ public class TipoPescadoDAO {
                 + "VALUES (?, ?)";
         // try-with-resources cierra automáticamente la conexión y el statement al terminar
         try (Connection con = ConexionBD.conectar();
-             PreparedStatement pstmt = con.prepareStatement(sql)) {
+            PreparedStatement pstmt = con.prepareStatement(sql)) {
             
             pstmt.setString(1, especie.getNombreEspeciePez());
             pstmt.setString(2, especie.getMatricula_FK());
@@ -28,7 +28,7 @@ public class TipoPescadoDAO {
             return filasAfectadas > 0;
     } catch (SQLException e) {
             System.err.println("Error al insertar tipo de pescado: "
-                    + e.getMessage());
+                                + e.getMessage());
             return false;
         }
     }
@@ -37,22 +37,21 @@ public class TipoPescadoDAO {
         String sql = "SELECT * FROM TipoPescado";
 
         try (Connection con = ConexionBD.conectar();
-             java.sql.Statement stmt = con.createStatement();
-             java.sql.ResultSet rs = stmt.executeQuery(sql)) {
+            java.sql.Statement stmt = con.createStatement();
+            java.sql.ResultSet rs = stmt.executeQuery(sql)) {
 
             while (rs.next()) {
                 Especie especie = new Especie();
                 
                 especie.setNombreEspeciePez(rs.getString("nombre"));
-                especie.setMatricula_FK(rs.getString
-                                        ("matricula_FK"));
+                especie.setMatricula_FK(rs.getString("matricula_FK"));
 
                 lista.add(especie);
             }
 
         } catch (SQLException e) {
             System.err.println("Error al listar tipos de peces: " 
-                    + e.getMessage());
+                                + e.getMessage());
         }
 
         return lista;
@@ -63,7 +62,7 @@ public class TipoPescadoDAO {
                 + " = ? WHERE nombre = ?";
 
         try (Connection con = ConexionBD.conectar();
-             PreparedStatement pstmt = con.prepareStatement(sql)) {
+            PreparedStatement pstmt = con.prepareStatement(sql)) {
 
             pstmt.setString(1, especie.getNombreEspeciePez());
             pstmt.setString(2, especie.getMatricula_FK());
@@ -85,7 +84,7 @@ public class TipoPescadoDAO {
         String sql = "DELETE FROM TipoPescado WHERE nombre = ?";
 
         try (Connection con = ConexionBD.conectar();
-             PreparedStatement pstmt = con.prepareStatement(sql)) {
+            PreparedStatement pstmt = con.prepareStatement(sql)) {
 
             pstmt.setString(1, nombreEspeciePez);
 
@@ -93,7 +92,8 @@ public class TipoPescadoDAO {
             return filasAfectadas > 0;
 
         } catch (SQLException e) {
-            System.err.println("Error al eliminar tipo de pez: " + e.getMessage());
+            System.err.println("Error al eliminar tipo de pez: " 
+                                + e.getMessage());
             return false;
         }
     }
@@ -104,7 +104,7 @@ public class TipoPescadoDAO {
         Especie especie = null;
 
         try (Connection con = ConexionBD.conectar();
-             PreparedStatement pstmt = con.prepareStatement(sql)) {
+            PreparedStatement pstmt = con.prepareStatement(sql)) {
 
             pstmt.setString(1, nombreEspeciePez);
             
@@ -112,8 +112,7 @@ public class TipoPescadoDAO {
                 if (rs.next()) {
                     especie = new   Especie();
                     especie.setNombreEspeciePez(rs.getString("nombre"));
-                    especie.setMatricula_FK(rs.getString
-                                                ("matricula_FK"));
+                    especie.setMatricula_FK(rs.getString("matricula_FK"));
                 }
             }
 

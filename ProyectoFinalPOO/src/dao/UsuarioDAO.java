@@ -17,10 +17,10 @@ package dao;
 public class UsuarioDAO {
     public boolean insertar(Usuario usuario){
         String sql = "INSERT INTO Usuario(idUsuario, usuario, contrasena, "
-                + "tipoUsuario)VALUES(?, ?, ?, ?)";
+                    + "tipoUsuario)VALUES(?, ?, ?, ?)";
         // try-with-resources cierra automáticamente la conexión y el statement al terminar
         try (Connection con = ConexionBD.conectar();
-             PreparedStatement pstmt = con.prepareStatement(sql)) {
+            PreparedStatement pstmt = con.prepareStatement(sql)) {
             
             pstmt.setString(1, usuario.getIdUsuario());
             pstmt.setString(2, usuario.getUsername());
@@ -33,13 +33,14 @@ public class UsuarioDAO {
             return false;
         }
     }
+    
     public java.util.List<Usuario> usuario() {
         java.util.List<Usuario> lista = new java.util.ArrayList<>();
         String sql = "SELECT * FROM Usuario";
 
         try (Connection con = ConexionBD.conectar();
-             java.sql.Statement stmt = con.createStatement();
-             java.sql.ResultSet rs = stmt.executeQuery(sql)) {
+            java.sql.Statement stmt = con.createStatement();
+            java.sql.ResultSet rs = stmt.executeQuery(sql)) {
 
             while (rs.next()) {
                 Usuario usuario = new Usuario();
@@ -58,13 +59,14 @@ public class UsuarioDAO {
 
         return lista;
     }
+    
     // 3. MÉTODO PARA ACTUALIZAR UN USUARIO
     public boolean actualizar(Usuario usuario) {
         String sql = "UPDATE Usuario SET usuario = ?, "
                 + "contrasena = ?, tipoUsuario = ? WHERE idUsuario = ?";
 
         try (Connection con = ConexionBD.conectar();
-             PreparedStatement pstmt = con.prepareStatement(sql)) {
+            PreparedStatement pstmt = con.prepareStatement(sql)) {
 
             pstmt.setString(1, usuario.getUsername());
             pstmt.setString(2, usuario.getPassword());
@@ -75,7 +77,8 @@ public class UsuarioDAO {
             return filasAfectadas > 0;
 
         } catch (SQLException e) {
-            System.err.println("Error al actualizar usuario: " + e.getMessage());
+            System.err.println("Error al actualizar usuario: " 
+                                + e.getMessage());
             return false;
         }
     }
@@ -85,7 +88,7 @@ public class UsuarioDAO {
         String sql = "DELETE FROM Usuario WHERE idUsuario = ?";
 
         try (Connection con = ConexionBD.conectar();
-             PreparedStatement pstmt = con.prepareStatement(sql)) {
+            PreparedStatement pstmt = con.prepareStatement(sql)) {
 
             pstmt.setString(1, idUsuario);
 
@@ -104,7 +107,7 @@ public class UsuarioDAO {
         Usuario usuario = null;
 
         try (Connection con = ConexionBD.conectar();
-             PreparedStatement pstmt = con.prepareStatement(sql)) {
+            PreparedStatement pstmt = con.prepareStatement(sql)) {
 
             pstmt.setString(1, idUsuario);
             
@@ -125,12 +128,13 @@ public class UsuarioDAO {
 
         return usuario; // Retorna el usuario encontrado o null si no existe
     }
-      public Usuario buscarPorUsuario(String usuario) {
+    
+    public Usuario buscarPorUsuario(String usuario) {
         String sql = "SELECT * FROM Usuario WHERE usuario = ?";
         Usuario user = null;
 
         try (Connection con = ConexionBD.conectar();
-             PreparedStatement pstmt = con.prepareStatement(sql)) {
+            PreparedStatement pstmt = con.prepareStatement(sql)) {
 
             pstmt.setString(1, usuario);
             
@@ -146,7 +150,7 @@ public class UsuarioDAO {
 
         } catch (SQLException e) {
             System.err.println("Error al buscar usuario por nombre de usuario: "
-                    + e.getMessage());
+                                + e.getMessage());
         }
 
         return user; // Retorna el usuario encontrado o null si no existe

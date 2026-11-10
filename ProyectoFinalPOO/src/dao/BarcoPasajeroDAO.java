@@ -20,8 +20,11 @@ import java.util.List;
 public class BarcoPasajeroDAO {
 
     public boolean insertar(BarcoPasajero barco) {
-        String sqlBarco = "INSERT INTO Barco(matricula, bandera, nombre, peso, botadura) VALUES(?, ?, ?, ?, ?)";
-        String sqlPasajero = "INSERT INTO BarcoPasajero(matricula, cantidadPasajeros, numeroPisos, tipoViaje) VALUES(?, ?, ?, ?)";
+        String sqlBarco = "INSERT INTO Barco(matricula, bandera, nombre, peso,"
+                        + " botadura) VALUES(?, ?, ?, ?, ?)";
+        String sqlPasajero = "INSERT INTO BarcoPasajero(matricula,"
+                            + " cantidadPasajeros, numeroPisos, tipoViaje)"
+                            + " VALUES(?, ?, ?, ?)";
 
         try (Connection con = ConexionBD.conectar()) {
             con.setAutoCommit(false); // Iniciamos transacción
@@ -45,7 +48,8 @@ public class BarcoPasajeroDAO {
             return true;
 
         } catch (SQLException e) {
-            System.err.println("Error al insertar barco pasajero: " + e.getMessage());
+            System.err.println("Error al insertar barco pasajero: " 
+                                + e.getMessage());
             return false;
         }
     }
@@ -55,11 +59,12 @@ public class BarcoPasajeroDAO {
     List<BarcoPasajero> lista = new java.util.ArrayList<>();
     String sql = "SELECT b.matricula, b.bandera, b.nombre, b.peso, "
                + "b.botadura, p.cantidadPasajeros, p.numeroPisos, p.tipoViaje "
-               + "FROM Barco b JOIN BarcoPasajero p ON b.matricula = p.matricula";
+               + "FROM Barco b JOIN BarcoPasajero p ON b.matricula "
+               + "= p.matricula";
 
     try (Connection con = ConexionBD.conectar();
-         PreparedStatement pstmt = con.prepareStatement(sql);
-         ResultSet rs = pstmt.executeQuery()) {
+        PreparedStatement pstmt = con.prepareStatement(sql);
+        ResultSet rs = pstmt.executeQuery()) {
 
         while (rs.next()) {
             BarcoPasajero barco = new BarcoPasajero();
@@ -77,15 +82,18 @@ public class BarcoPasajeroDAO {
         }
 
     } catch (SQLException e) {
-        System.err.println("Error al listar barcos pasajeros: " + e.getMessage());
+        System.err.println("Error al listar barcos pasajeros: " 
+                            + e.getMessage());
     }
 
     return lista;
 }
 
     public boolean actualizar(BarcoPasajero barco) {
-        String sqlBarco = "UPDATE Barco SET bandera = ?, nombre = ?, peso = ?, botadura = ? WHERE matricula = ?";
-        String sqlPasajero = "UPDATE BarcoPasajero SET cantidadPasajeros = ?, numeroPisos = ?, tipoViaje = ? WHERE matricula = ?";
+        String sqlBarco = "UPDATE Barco SET bandera = ?, nombre = ?, peso = ?,"
+                        + " botadura = ? WHERE matricula = ?";
+        String sqlPasajero = "UPDATE BarcoPasajero SET cantidadPasajeros = ?,"
+                        + " numeroPisos = ?, tipoViaje = ? WHERE matricula = ?";
 
         try (Connection con = ConexionBD.conectar()) {
             con.setAutoCommit(false);
@@ -111,7 +119,8 @@ public class BarcoPasajeroDAO {
             return true;
 
         } catch (SQLException e) {
-            System.err.println("Error al actualizar barco pasajero: " + e.getMessage());
+            System.err.println("Error al actualizar barco pasajero: " 
+                                + e.getMessage());
             return false;
         }
     }
@@ -138,19 +147,23 @@ public class BarcoPasajeroDAO {
         return true;
 
     } catch (SQLException e) {
-        System.err.println("Error al eliminar barco pasajero: " + e.getMessage());
+        System.err.println("Error al eliminar barco pasajero: " 
+                            + e.getMessage());
         return false;
     }
 } 
 
     public BarcoPasajero buscarPorId(String matricula) {
         String sql = "SELECT b.matricula, b.bandera, b.nombre, b.peso, "
-                + "b.botadura, p.cantidadPasajeros, p.numeroPisos, p.tipoViaje"
-                + " FROM Barco b JOIN BarcoPasajero p ON b.matricula = p.matricula"
-                + " WHERE b.matricula = ?";
+                    + "b.botadura, p.cantidadPasajeros, "
+                    + "p.numeroPisos, p.tipoViaje"
+                    + " FROM Barco b JOIN BarcoPasajero p ON b.matricula "
+                    + "= p.matricula"
+                    + " WHERE b.matricula = ?";
         BarcoPasajero barco = null;
 
-        try (Connection con = ConexionBD.conectar(); PreparedStatement pstmt = con.prepareStatement(sql)) {
+        try (Connection con = ConexionBD.conectar(); PreparedStatement pstmt 
+                                                = con.prepareStatement(sql)) {
 
             pstmt.setString(1, matricula);
 
@@ -171,7 +184,7 @@ public class BarcoPasajeroDAO {
 
         } catch (SQLException e) {
             System.err.println("Error al buscar barco por matricula: "
-                    + e.getMessage());
+                                + e.getMessage());
         }
 
         return barco; // Retorna el usuario encontrado o null si no existe

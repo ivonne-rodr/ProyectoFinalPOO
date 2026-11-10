@@ -24,7 +24,8 @@ public class ConexionBD {
         String password = "PasswordFEI2026!";
 
         try {
-            Connection conexion = DriverManager.getConnection(url, usuario, password);
+            Connection conexion = DriverManager.getConnection(url, usuario,
+                                                                password);
             System.out.println("¡Conexión exitosa a SQL Server en Docker!");
             return conexion; // Retornamos la conexión activa
         } catch (SQLException e) {
