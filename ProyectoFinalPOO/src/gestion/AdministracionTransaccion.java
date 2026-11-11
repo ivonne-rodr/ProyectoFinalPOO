@@ -292,7 +292,7 @@ public class AdministracionTransaccion {
                 editable.setCantidadElementosCarga(valorfloat);
             }
 
-            System.out.println(String.format("Cantidade de elementos de"
+            System.out.println(String.format("Cantidad de elementos de"
                                             + " descarga:%s, Cambiar por: ",
                     editable.getCantidadElementosDescarga()));
             valorfloat = Utilidades.leerFloat(leer);

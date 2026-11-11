@@ -132,10 +132,10 @@ public class AdministracionUsuario {
         //Ingreso de los datos del usuario
         System.out.println("Ingresa el nombre del usuario: ");
         String usuario;
-        Integer opcion;
-        boolean band;
+        boolean band = true;
 
         do {
+            do {
             usuario = Utilidades.leer.nextLine().trim();
 
             if (usuario.isBlank()) {
@@ -206,28 +206,15 @@ public class AdministracionUsuario {
                                         usuarionuevo.getUsername(),
                                         usuarionuevo.getPassword(),
                                         usuarionuevo.getTipoUsuario()));
-
-        do {
+        
+        
+        if(Utilidades.editarDatos()){
+            editarUsuario();
+        } else {
             band = false;
-            System.out.println("Si un dato es incorrecto teclea 1 para editarlo"
-                    + " sino, presiona cero 0");
-
-            opcion = Utilidades.validaicionIntTry(leer);
-
-            if (opcion != 1 && opcion != 0) {
-                System.out.println("Solo puedes ingresar 1 / 0");
-                band = true;
-            }
-
-            if (opcion == 1) {
-                editarUsuario();
-            }
-
-            if (opcion == 0) {
-                System.out.println("Ingresando...");
-            }
-
-        } while (band);
+        }
+        
+        } while (!band);
     }//Se cierra en metodo registrarUsuario
 
     public String iniciarSesion() {
