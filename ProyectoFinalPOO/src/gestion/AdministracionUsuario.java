@@ -93,11 +93,11 @@ public class AdministracionUsuario {
                                              Contraseña:%s
                                              Tipo de usuario:%s
                                              """,
-                                            identificador,
-                                            u.getIdUsuario(),
-                                            u.getUsername(),
-                                            u.getPassword(),
-                                            u.getTipoUsuario()));
+                    identificador,
+                    u.getIdUsuario(),
+                    u.getUsername(),
+                    u.getPassword(),
+                    u.getTipoUsuario()));
             identificador++;
         }
     }//Se cierra funcion mostrarPuertos();
@@ -132,15 +132,14 @@ public class AdministracionUsuario {
         //Ingreso de los datos del usuario
         System.out.println("Ingresa el nombre del usuario: ");
         String usuario;
-        boolean band = true;
+        boolean band;
 
         do {
-            do {
             usuario = Utilidades.leer.nextLine().trim();
 
             if (usuario.isBlank()) {
                 System.out.println("Ingresa un nombre de usuario, el espacio"
-                                    + " no puede quedar vacio...");
+                        + " no puede quedar vacio...");
             }
         } while (usuario.isBlank());
 
@@ -151,7 +150,7 @@ public class AdministracionUsuario {
 
             if (contrasena.isBlank()) {
                 System.out.println("Ingresa una contraseña, el espacio"
-                                    + " no puede quedar vacio...");
+                        + " no puede quedar vacio...");
             }
         } while (contrasena.isBlank());
 
@@ -206,15 +205,16 @@ public class AdministracionUsuario {
                                         usuarionuevo.getUsername(),
                                         usuarionuevo.getPassword(),
                                         usuarionuevo.getTipoUsuario()));
-        
-        
-        if(Utilidades.editarDatos()){
-            editarUsuario();
-        } else {
-            band = false;
-        }
-        
-        } while (!band);
+
+        do {
+            band = Utilidades.editarDatos();
+            if (band ==true) {
+                editarUsuario();
+            } else {
+                band = false;
+            }
+
+        } while (band);
     }//Se cierra en metodo registrarUsuario
 
     public String iniciarSesion() {
@@ -304,7 +304,7 @@ public class AdministracionUsuario {
         }
 
         System.out.print(String.format("Contraseña: %s, cambiar por: ",
-                 editable.getPassword()));
+                editable.getPassword()));
         valor = Utilidades.leer.nextLine().trim();
         if (valor != null && !valor.isEmpty()) {
             editable.setPassword(valor);
@@ -314,7 +314,7 @@ public class AdministracionUsuario {
         do {
 
             System.out.print(String.format("Tipo de Usuario: %s, cambiar por: ",
-                     editable.getTipoUsuario()));
+                    editable.getTipoUsuario()));
             menuTipo();
             opc = Utilidades.validaicionIntTry(leer);
 
@@ -425,13 +425,13 @@ public class AdministracionUsuario {
                                                 -Tipo de Usuario:%s
                                          
                                                 """,
-                                                imprimible.getIdUsuario(),
-                                                imprimible.getUsername(),
-                                                imprimible.getPassword(),
-                                                imprimible.getTipoUsuario()));
+                    imprimible.getIdUsuario(),
+                    imprimible.getUsername(),
+                    imprimible.getPassword(),
+                    imprimible.getTipoUsuario()));
         } else {
             System.out.println("¡ADVERTENCIA NO EXISTE EL USUARIO "
-                                + "SOLICITADO!!!");
+                    + "SOLICITADO!!!");
         }
 
     }//Se cierra la funcion busquedaPorId();
@@ -460,10 +460,10 @@ public class AdministracionUsuario {
                                                 -Tipo de Usuario:%s
                                          
                                                 """,
-                                                imprimible.getIdUsuario(),
-                                                imprimible.getUsername(),
-                                                imprimible.getPassword(),
-                                                imprimible.getTipoUsuario()));
+                    imprimible.getIdUsuario(),
+                    imprimible.getUsername(),
+                    imprimible.getPassword(),
+                    imprimible.getTipoUsuario()));
         } else {
             System.out.println("¡ADVERTENCIA NO EXISTE EL USUARIO "
                     + "SOLICITADO!!!");
