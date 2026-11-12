@@ -89,6 +89,7 @@ public class AdministracionTransaccion {
     public void mostrarTransacciones() {
 
         TransaccionDAO transaccionDAO = new TransaccionDAO();
+        AtracoDAO atracoDAO = new AtracoDAO();
         if (transaccionDAO.Listar().isEmpty()) {
             System.out.println("No hay transacciones registradas: ");
         }
@@ -110,6 +111,16 @@ public class AdministracionTransaccion {
                                             t.getCantidadElementosCarga(),
                                             t.getCantidadElementosDescarga(),
                                             t.getIdAtraco_FK()));
+            
+            for (Atraco a : atracoDAO.listar()){
+                if (a.getIdAtraco() == t.getIdAtraco_FK())
+                System.out.println(String.format("""
+                                                 Matricula del barco: %s
+                                                 Código del puerto: %s
+                                                 """, 
+                                                a.getMatricula_FK(),
+                                                a.getCodigo_FK()));
+            }
         }
     }
 
