@@ -10,6 +10,7 @@ import clases.Puerto;
 import dao.AtracoDAO;
 import dao.BarcoDAO;
 import dao.PuertoDAO;
+import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.List;
 import utilidades.Utilidades;
@@ -103,6 +104,8 @@ public class AdministracionPuerto {
             return;
         }
         List<Puerto> puertos = puertoDAO.listar();
+        AtracoDAO atracoDAO = new AtracoDAO();
+        BarcoDAO barcoDAO = new BarcoDAO();
         Integer identificador = 1;
         for (Puerto p : puertos) {
             System.out.println(String.format("""
@@ -118,6 +121,47 @@ public class AdministracionPuerto {
                                                 p.getCiudad(),
                                                 p.getPais(),
                                                 p.getCantidadBarcos()));
+            
+            for (Atraco a : atracoDAO.listar()){
+                if(a.getCodigo_FK().equals(p.getCodigo())){
+                    Date fechaOriginal = a.getFecha();
+                    SimpleDateFormat formato = new SimpleDateFormat("yyyy-MM-dd"
+                            + " HH:mm");
+                    String fechaString = formato.format(fechaOriginal);
+                    System.out.println(String.format("""
+                                                     
+                                                     Código del atraco: %s
+                                                     Fecha: %
+                                                     Código del puerto: %s
+                                                     Matrícula del Barco: %s
+                                                     """, 
+                                                    a.getIdAtraco(),
+                                                    fechaString,
+                                                    a.getCodigo_FK(),
+                                                    a.getMatricula_FK()));
+                    for(Barco b : barcoDAO.listar()){
+                        if(b.getMatricula().equals(a.getMatricula_FK())){
+                            Date fechaBotadura = b.getBotadura();
+                            String fechaBotString = formato.format(fechaBotadura);
+                            System.out.println(String.format("""
+                                                             
+                                                             Matrícula: %s
+                                                             Bandera: %s
+                                                             Nombre: %s
+                                                             Peso: %.2f
+                                                             Botadura: %s
+                                                             """, 
+                                                            b.getMatricula(),
+                                                            b.getBandera(),
+                                                            b.getNombre(),
+                                                            b.getPeso(),
+                                                            fechaBotString));
+                        }
+                    }
+                }
+            }
+            
+            
         }
 
     }
