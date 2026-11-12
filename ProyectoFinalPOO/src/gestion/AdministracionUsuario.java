@@ -129,17 +129,15 @@ public class AdministracionUsuario {
             return;
         }
 
-        //Ingreso de los datos del usuario
+        // Ingreso de los datos del usuario
         System.out.println("Ingresa el nombre del usuario: ");
         String usuario;
-        boolean band;
 
         do {
             usuario = Utilidades.leer.nextLine().trim();
 
             if (usuario.isBlank()) {
-                System.out.println("Ingresa un nombre de usuario, el espacio"
-                        + " no puede quedar vacio...");
+                System.out.println("Ingresa un nombre de usuario, el espacio no puede quedar vacio...");
             }
         } while (usuario.isBlank());
 
@@ -149,8 +147,7 @@ public class AdministracionUsuario {
             contrasena = Utilidades.leer.nextLine().trim();
 
             if (contrasena.isBlank()) {
-                System.out.println("Ingresa una contraseña, el espacio"
-                        + " no puede quedar vacio...");
+                System.out.println("Ingresa una contraseña, el espacio no puede quedar vacio...");
             }
         } while (contrasena.isBlank());
 
@@ -160,15 +157,12 @@ public class AdministracionUsuario {
             contrasenaVerificacion = Utilidades.leer.nextLine().trim();
 
             if (contrasenaVerificacion.isBlank()) {
-                System.out.println("Ingresa una contraseña, el espacio"
-                        + " no puede quedar vacio...");
+                System.out.println("Ingresa una contraseña, el espacio no puede quedar vacio...");
             }
             if (!contrasenaVerificacion.equals(contrasena)) {
-                System.out.println("La contraseña ingresada no coincide intente"
-                        + "de nuevo...");
+                System.out.println("La contraseña ingresada no coincide, intente de nuevo...");
             }
-        } while (contrasenaVerificacion.isBlank()
-                || !contrasenaVerificacion.equals(contrasena));
+        } while (contrasenaVerificacion.isBlank() || !contrasenaVerificacion.equals(contrasena));
 
         System.out.println("Seleccione el tipo de usuario: ");
         String tipoUsuario = null;
@@ -182,12 +176,13 @@ public class AdministracionUsuario {
                 case 2 ->
                     tipoUsuario = "GENERAL";
                 default ->
-                    System.out.println("Error. Opción elegida erronea ");
+                    System.out.println("Error. Opción elegida errónea ");
             }
         } while (opcionUsuario != 1 && opcionUsuario != 2);
 
         var usuarionuevo = new Usuario(usuario, contrasena, tipoUsuario);
         boolean exito = usuarioDAO.insertar(usuarionuevo);
+        
         if (exito) {
             System.out.println("Registro exitoso...");
         } else {
@@ -206,16 +201,12 @@ public class AdministracionUsuario {
                                         usuarionuevo.getPassword(),
                                         usuarionuevo.getTipoUsuario()));
 
-        do {
-            band = Utilidades.editarDatos();
-            if (band ==true) {
-                editarUsuario();
-            } else {
-                band = false;
-            }
-
-        } while (band);
-    }//Se cierra en metodo registrarUsuario
+        // Preguntar si desea editar justo después de registrar
+        if (Utilidades.editarDatos()) {
+            editarUsuario();
+        }
+    }
+//Se cierra en metodo registrarUsuario
 
     public String iniciarSesion() {
         if (Utilidades.abortarFuncion(leer)) {
@@ -327,7 +318,9 @@ public class AdministracionUsuario {
                     System.out.println("Error. Opción elegida erronea ");
             }
         } while (opc != 1 && opc != 2);
+        
         boolean actualizado = usuarioDAO.actualizar(editable);
+        
         if (actualizado) {
             System.out.println("Usuario actualizado con exito...");
         } else {
