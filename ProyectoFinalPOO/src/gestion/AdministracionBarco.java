@@ -227,16 +227,31 @@ public class AdministracionBarco {
             exito = true;
             System.out.println("Ingresa la bandera del barco (Pais): ");
             String bandera = Utilidades.leer.nextLine();
+            
+            if(Utilidades.salir(bandera)){
+                System.out.println("Operación cancelada por el usuario.");
+                return;
+            }
 
             System.out.println("Ingresa el nombre del barco: ");
             String nombre = Utilidades.leer.nextLine();
 
+            if(Utilidades.salir(nombre)){
+                System.out.println("Operación cancelada por el usuario.");
+                return;
+            }
+            
             System.out.println("Ingresa el peso del barco: ");
             Double peso = Utilidades.leerDouble(leer);
 
+            if(Utilidades.salir(nombre)){
+                System.out.println("Operación cancelada por el usuario.");
+                return;
+            }
+            
             System.out.println("Ingresa la botadura del barco: ");
             Date botadura = Utilidades.verificarConvertirFecha();
-
+            
             switch (opc) {
 
                 case 1 -> {

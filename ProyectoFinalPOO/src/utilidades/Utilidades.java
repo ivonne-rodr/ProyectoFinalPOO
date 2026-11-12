@@ -264,4 +264,7 @@ public class Utilidades {
         return fechaHr;
     }
 
+    public static boolean salir(String comando){
+        return comando != null && comando.trim().equalsIgnoreCase("<salir>");
+    }
 }
