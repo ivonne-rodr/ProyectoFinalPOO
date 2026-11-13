@@ -96,6 +96,12 @@ public class Utilidades {
 
             try {
                 dato = leer.nextLine();
+                
+                if(salir(dato)){
+                    System.out.println("Operación cancelada por el usuario.");
+                    return -1;
+                }
+                
                 if (dato == null || dato.isBlank()) {
                     return -1;
                 }
@@ -119,6 +125,11 @@ public class Utilidades {
 
             try {
                 dato = leer.nextLine();
+                
+                if(salir(dato)){
+                    System.out.println("Operación cancelada por el usuario.");
+                    return -1.0;
+                }
                 if (dato == null || dato.isBlank()) {
                     return -1.0;
                 }
@@ -142,6 +153,12 @@ public class Utilidades {
 
             try {
                 dato = leer.nextLine();
+                
+                if(salir(dato)){
+                    System.out.println("Operación cancelada por el usuario.");
+                    return -1.0f;
+                }
+                
                 if (dato == null || dato.isBlank()) {
                     return -1.0f;
                 }
@@ -185,6 +202,11 @@ public class Utilidades {
             band = false;
             fecha = null;
             fechastring = leer.nextLine();
+            
+            if (salir(fechastring)){
+                System.out.println("Operación cancelada por el usuario.");
+                return null;
+            }
             if (!fechastring.isBlank() && !fechastring.isEmpty()) {
                 try {
                     fecha = sdf.parse(fechastring);
@@ -211,6 +233,10 @@ public class Utilidades {
 
             opcion = leer.nextLine();
 
+            if (salir(opcion)){
+                System.out.println("Operación cancelada por el usuario.");
+                return false;
+            }
             if (!opcion.equalsIgnoreCase("si") 
                     && !opcion.equalsIgnoreCase("no")) {
                 System.out.println("Solo puedes ingresar si/no");
@@ -242,6 +268,11 @@ public class Utilidades {
             System.out.println("Ingresa la fecha y hora en el siguiente "
                                 + "formato: yyyy-MM-dd HH:mm");
             fechaHrString = leer.nextLine();
+            
+            if(salir(fechaHrString)){
+                System.out.println("Operación cancelada por el usuario.");
+                return null;
+            }
 
             if (!fechaHrString.isBlank() && !fechaHrString.isEmpty()) {
                 try {
@@ -278,6 +309,12 @@ public class Utilidades {
                 System.out.println("La contraseña debe de tener una longitud de"
                                     + "8 caracteres.");
                 contrasenaLongitud = leer.nextLine();
+                
+                if(salir(contrasenaLongitud)){
+                    System.out.println("Operación cancelada por el usuario.");
+                    return null;
+                }
+                
                 bandera = true;
             }
         } while (bandera);
