@@ -17,15 +17,16 @@ import static utilidades.Utilidades.leer;
  * @author jimiv
  */
 public class BarcoPesca extends Barco {
+
     private Double cantidadToneladas;
     private List<Especie> especies = new ArrayList();
-    
-    public BarcoPesca(){
+
+    public BarcoPesca() {
         especies = new ArrayList();
     }
 
-    public BarcoPesca(String bandera, String nombre, Double peso, 
-                        Date botadura){
+    public BarcoPesca(String bandera, String nombre, Double peso,
+            Date botadura) {
         super(bandera, nombre, peso, botadura);
     }
 
@@ -44,41 +45,41 @@ public class BarcoPesca extends Barco {
     public void setEspecies(List<Especie> especies) {
         this.especies = especies;
     }
-    
+
     @Override
     public void mostrarAtributosUnicos() {
         BarcoPescaDAO barcopescaDAO = new BarcoPescaDAO();
         BarcoZonaDAO bzDAO = new BarcoZonaDAO();
-        
+
         if (this.getMatricula() != null) {
             BarcoPesca fresco = barcopescaDAO.buscarPorId(this.getMatricula());
             if (fresco != null && fresco.getEspecies() != null) {
                 this.setEspecies(fresco.getEspecies());
             }
         }
-        
-       System.out.println(String.format("""
+
+        System.out.println(String.format("""
                                         Cantidad de Toneladas:%s
                                         """, cantidadToneladas));
-        System.out.println("Especies de la zona: " );
-                for(Especie e : getEspecies()){
-                    System.out.println(String.format("""
+        System.out.println("Especies de la zona: ");
+        for (Especie e : getEspecies()) {
+            System.out.println(String.format("""
                                                       Nombre de especie:%s
                                                       """,
-                                                      e.getNombreEspeciePez()));
-                    }
-                
+                    e.getNombreEspeciePez()));
+        }
+
         System.out.println("Estas son las zonas a las "
-                            + "que ha entrado el barco:");
-        List <BarcoZonaPesquera > zonas = bzDAO.Listar();
-        List <BarcoZonaPesquera> auxiliar = new ArrayList();
-        for(BarcoZonaPesquera b : zonas){
-            if(b.getMatricula_FK().equalsIgnoreCase(this.getMatricula())){
+                + "que ha entrado el barco:");
+        List<BarcoZonaPesquera> zonas = bzDAO.Listar();
+        List<BarcoZonaPesquera> auxiliar = new ArrayList();
+        for (BarcoZonaPesquera b : zonas) {
+            if (b.getMatricula_FK().equalsIgnoreCase(this.getMatricula())) {
                 auxiliar.add(b);
             }
         }
-        
-        for(BarcoZonaPesquera b : auxiliar){
+
+        for (BarcoZonaPesquera b : auxiliar) {
             System.out.println(String.format("""
                                              Id Navegacion:%s
                                              Fecha entrada:%s
@@ -86,14 +87,15 @@ public class BarcoPesca extends Barco {
                                              Matricula del barco:%S
                                              Clave geolocalizacion:%s
                                              """,
-                                                b.getIdNavegacion(),
-                                                b.getFechaHoraEntrada(),
-                                                b.getFechaHoaraSalida(),
-                                                b.getMatricula_FK(),
-                                                b.getClaveGeolocalizacion_FK()));
-        }     
-      
+                    b.getIdNavegacion(),
+                    b.getFechaHoraEntrada(),
+                    b.getFechaHoaraSalida(),
+                    b.getMatricula_FK(),
+                    b.getClaveGeolocalizacion_FK()));
+        }
+
     }
+
     /*
     @Override
     public void editarAtributosUnicos() {
@@ -127,17 +129,17 @@ public class BarcoPesca extends Barco {
     public void editarAtributosUnicos() {
         String valor;
         Double valorD;
-        
+
         System.out.format("La cantidad de toneladas es: %s, Cambiar por "
-                            + "(Enter para dejar igual): ", 
-                            this.cantidadToneladas);
+                + "(Enter para dejar igual): ",
+                this.cantidadToneladas);
         // Ojo: si tu Utilidades.leerDouble() no maneja bien los Enters vacíos, 
         // asegúrate de validarlo, pero supongamos que tu lógica actual funciona bien para el número:
         valorD = Utilidades.leerDouble(leer);
-        if(valorD != null && valorD >= 0){
+        if (valorD != null && valorD >= 0) {
             this.setCantidadToneladas(valorD);
         }
-        
+
         // --- MOSTRAR LAS ESPECIES ACTUALES BONITAS ---
         System.out.println("\nEspecies actuales del barco:");
         if (getEspecies() != null && !getEspecies().isEmpty()) {
@@ -149,20 +151,30 @@ public class BarcoPesca extends Barco {
         }
 
         System.out.println("\n¿Deseas reemplazar las especies? (Escribe 'si' "
-                            + "para cambiarlas o presiona Enter "
-                            + "para conservarlas): ");
+                + "para cambiarlas o presiona Enter "
+                + "para conservarlas): ");
         String decision = Utilidades.leer.nextLine();
+        if (Utilidades.salir(decision)) {
+            System.out.println("Operación cancelada por el usuario.");
+            return;
+        }
 
         if (decision.equalsIgnoreCase("si")) {
             List<Especie> nuevasEspecies = new ArrayList<>();
             Integer contador = 1;
             System.out.println("Ingresa las nuevas especies (Deje un salto de"
-                                + " línea en blanco para terminar): ");
-            
+                    + " línea en blanco para terminar): ");
+
             String especimen;
             do {
                 System.out.print(contador++ + ".- ");
                 especimen = Utilidades.leer.nextLine();
+
+                if (Utilidades.salir(especimen)) {
+                    System.out.println("Operación cancelada por el usuario.");
+                    return;
+                }
+
                 if (!especimen.isBlank()) {
                     nuevasEspecies.add(new Especie(especimen));
                 }
@@ -177,29 +189,32 @@ public class BarcoPesca extends Barco {
             System.out.println("Se conservan las especies anteriores.");
         }
     }
-    
-    
+
     @Override
     public void registrarAtributosUnicos() {
 
-                System.out.println("Ingresa la cantidad de toneladas"
-                                    + " del barco: ");
-                this.cantidadToneladas = Utilidades.leerDouble(leer);
-                
-                Integer contador=1;
-                System.out.println("Ingresa especies que tiene el barco "
-                        + "(Deje un salto de linea para terminar): ");
-                 String especimen;
-                 
-                 do{
-                     System.out.print(contador++ + ".-" );
-                     especimen = Utilidades.leer.nextLine();
-                     if( !especimen.isBlank() ){
-                         this.especies.add(new Especie(especimen));
+        System.out.println("Ingresa la cantidad de toneladas"
+                + " del barco: ");
+        this.cantidadToneladas = Utilidades.leerDouble(leer);
 
-                     }
-                 }while( !especimen.isBlank() );
+        Integer contador = 1;
+        System.out.println("Ingresa especies que tiene el barco "
+                + "(Deje un salto de linea para terminar): ");
+        String especimen;
+
+        do {
+            System.out.print(contador++ + ".-");
+            especimen = Utilidades.leer.nextLine();
+
+            if (Utilidades.salir(especimen)) {
+                System.out.println("Operación cancelada por el usuario.");
+                return;
+            }
+            if (!especimen.isBlank()) {
+                this.especies.add(new Especie(especimen));
+
+            }
+        } while (!especimen.isBlank());
     }
-    
-    
+
 }

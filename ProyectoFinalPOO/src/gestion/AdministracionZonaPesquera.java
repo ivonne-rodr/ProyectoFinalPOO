@@ -170,6 +170,11 @@ public class AdministracionZonaPesquera {
             do {
                 System.out.print(contador++ + ".-");
                 especimen = Utilidades.leer.nextLine();
+                
+                if(Utilidades.salir(especimen)){
+                    System.out.println("Operación cancelada por el usuario.");
+                    return;
+                }
                 if (!especimen.isBlank()) {
                     especies.add(new Especie(especimen));
 
@@ -309,6 +314,12 @@ public class AdministracionZonaPesquera {
                                                 + "(Km): ",
                         editar.getRadioKm()));
                 entrada = Utilidades.leer.nextLine();
+                
+                if(Utilidades.salir(entrada)){
+                    System.out.println("Operación cancelada por el usuario.");
+                    return;
+                }
+                
                 if (entrada.isBlank()) {
                     break;
                 }
@@ -327,6 +338,12 @@ public class AdministracionZonaPesquera {
 
             do {
                 entrada = Utilidades.leer.nextLine();
+                
+                if(Utilidades.salir(entrada)){
+                    System.out.println("Operación cancelada por el usuario.");
+                    return;
+                }
+                
                 if (!entrada.isBlank()) {
                     especies.add(new Especie(entrada));
                     editar.setEspecies(especies);
@@ -369,6 +386,11 @@ public class AdministracionZonaPesquera {
             System.out.println("Ingrese la clave de geolocalización de la zona "
                     + "pesquera a buscar: ");
             idAbuscar = Utilidades.leer.nextLine();
+            
+            if(Utilidades.salir(idAbuscar)){
+                System.out.println("Operación cancelada por el usuario.");
+                return;
+            }
 
             for (ZonaPesquera zona : zonaPesqueraDAO.zonaPesquera()) {
 

@@ -267,4 +267,22 @@ public class Utilidades {
     public static boolean salir(String comando){
         return comando != null && comando.trim().equalsIgnoreCase("<salir>");
     }
+
+    public static String largoContrasena(String contrasena){
+        boolean bandera;
+        String contrasenaLongitud = null;
+        
+        do{
+            bandera = false;
+            if (contrasena.length() != 8){
+                System.out.println("La contraseña debe de tener una longitud de"
+                                    + "8 caracteres.");
+                contrasenaLongitud = leer.nextLine();
+                bandera = true;
+            }
+        } while (bandera);
+        
+        return contrasenaLongitud;
+    }
+    
 }

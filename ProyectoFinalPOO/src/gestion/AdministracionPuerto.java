@@ -182,11 +182,14 @@ public class AdministracionPuerto {
 
             System.out.println("Ingresa el nombre del puerto: ");
             String nombre;
-
+            
             do {
 
                 nombre = Utilidades.leer.nextLine();
-
+                if(Utilidades.salir(nombre)){
+                    System.out.println("Operación cancelada por el usuario.");
+                    return;
+                }
                 if (nombre.isBlank()) {
                     System.out.println("Ingresa un nombre, el espacio no puede "
                             + "quedar vacio...");
@@ -203,6 +206,11 @@ public class AdministracionPuerto {
             do {
                 ciudad = Utilidades.leer.nextLine();
 
+                if(Utilidades.salir(ciudad)){
+                    System.out.println("Operación cancelada por el usuario.");
+                    return;
+                }
+                
                 if (ciudad.isBlank()) {
                     System.out.println("Ingresa una ciudad, el espacio no puede"
                             + " quedar vacio...");
@@ -215,6 +223,11 @@ public class AdministracionPuerto {
             do {
                 pais = Utilidades.leer.nextLine();
 
+                if (Utilidades.salir(pais)){
+                    System.out.println("Operación cancelada por el usuario.");
+                    return;
+                }
+                
                 if (pais.isBlank()) {
                     System.out.println("Ingresa un pais, el espacio no puede "
                             + "quedar vacio...");
@@ -301,6 +314,11 @@ public class AdministracionPuerto {
             System.out.print(String.format("Nombre: %s, cambiar por: ",
                      editable.getNombre()));
             valor = Utilidades.leer.nextLine();
+            
+            if(Utilidades.salir(valor)){
+                System.out.println("Operación cancelada por el usuario.");
+                return;
+            }
             if (valor != null && !valor.isEmpty()) {
                 editable.setNombre(valor);
             }
@@ -308,6 +326,11 @@ public class AdministracionPuerto {
             System.out.print(String.format("Ciudad: %s, cambiar por: ",
                      editable.getCiudad()));
             valor = Utilidades.leer.nextLine();
+            
+            if(Utilidades.salir(valor)){
+                System.out.println("Operación cancelada por el usuario.");
+                return;
+            }
             if (valor != null && !valor.isEmpty()) {
                 editable.setCiudad(valor);
             }
@@ -315,6 +338,11 @@ public class AdministracionPuerto {
             System.out.print(String.format("Pais: %s, cambiar por: ",
                      editable.getPais()));
             valor = Utilidades.leer.nextLine();
+            
+            if(Utilidades.salir(valor)){
+                System.out.println("Operación cancelada por el usuario.");
+                return;
+            }
             if (valor != null && !valor.isEmpty()) {
                 editable.setPais(valor);
             }
@@ -398,6 +426,12 @@ public class AdministracionPuerto {
         String codigoAbuscar;
         System.out.println("Ingresa el codigo del puerto a consultar: ");
         codigoAbuscar = Utilidades.leer.nextLine();
+        
+        if(Utilidades.salir(codigoAbuscar)){
+            System.out.println("Operación cancelada por el usuario.");
+            return;
+        }
+        
         Puerto imprimible = puertoDAO.buscarPorCodigo(codigoAbuscar);
 
         if (imprimible == null) {
@@ -458,11 +492,23 @@ public class AdministracionPuerto {
             System.out.println("introduce el codigo del barco que va"
                                 + " a atracar: ");
             String matricula = Utilidades.leer.nextLine();
+            
+            if(Utilidades.salir(matricula)){
+                System.out.println("Operación cancelada por el usuario.");
+                return;
+            }
+            
             atracoregistrado.setMatricula_FK(matricula);
 
             System.out.println("Introduce el codigo del puerto que va "
                                 + "a ser atracado: ");
             String codigo = Utilidades.leer.nextLine();
+            
+            if(Utilidades.salir(codigo)){
+                System.out.println("Operación cancelada por el usuario.");
+                return;
+            }
+            
             atracoregistrado.setCodigo_FK(codigo);
 
             System.out.println("Ingresa la fecha del atraco: (MM/DD/AA) ");

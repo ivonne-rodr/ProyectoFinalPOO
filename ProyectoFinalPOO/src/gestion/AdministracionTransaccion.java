@@ -151,6 +151,11 @@ public class AdministracionTransaccion {
             System.out.println("Ingresa el tipo de transaccion"
                                 + " que se realizó:");
             String tipoT = Utilidades.leer.nextLine();
+            
+            if(Utilidades.salir(tipoT)){
+                System.out.println("Operación cancelada por el usuario.");
+                return;
+            }
 
             System.out.println("Ingresa la cantidad de elementos de carga: ");
             Float elemCarga = Utilidades.leerFloat(leer);
@@ -291,6 +296,12 @@ public class AdministracionTransaccion {
                                                 + "Cambiar por:  ",
                     editable.getTipoTransaccion()));
             valor = Utilidades.leer.nextLine();
+            
+            if(Utilidades.salir(valor)){
+                System.out.println("Operación cancelada por el usuario.");
+                return;
+            }
+            
             if (!valor.isBlank() && !valor.isEmpty()) {
                 editable.setTipoTransaccion(valor);
             }
@@ -436,6 +447,11 @@ public class AdministracionTransaccion {
             System.out.println("Ingresa la clave de la transaccion"
                                 + " a consultar: ");
             clave = Utilidades.leer.nextLine();
+            if(Utilidades.salir(clave)){
+                System.out.println("Operación cancelada por el usuario.");
+                return;
+            }
+            
             for (Transaccion t : transacciones) {
                 if (t.getClaveTransaccion().equalsIgnoreCase(clave)) {
                     transaccion = t;

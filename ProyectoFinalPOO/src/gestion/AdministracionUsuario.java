@@ -135,6 +135,10 @@ public class AdministracionUsuario {
 
         do {
             usuario = Utilidades.leer.nextLine().trim();
+            if(Utilidades.salir(usuario)){
+                System.out.println("Operación cancelada por el usuario.");
+                return;
+            }
 
             if (usuario.isBlank()) {
                 System.out.println("Ingresa un nombre de usuario, el espacio no puede quedar vacio...");
@@ -145,17 +149,28 @@ public class AdministracionUsuario {
         String contrasena;
         do {
             contrasena = Utilidades.leer.nextLine().trim();
-
+            
+            if (Utilidades.salir(contrasena)){
+                System.out.println("Operación cancelada por el usuario.");
+                return;
+            }
             if (contrasena.isBlank()) {
                 System.out.println("Ingresa una contraseña, el espacio no puede quedar vacio...");
             }
+            
         } while (contrasena.isBlank());
+        
+        Utilidades.largoContrasena(contrasena);
 
         System.out.println("Verifique contraseña: ");
         String contrasenaVerificacion;
         do {
             contrasenaVerificacion = Utilidades.leer.nextLine().trim();
-
+            
+            if(Utilidades.salir(contrasenaVerificacion)){
+                System.out.println("Operación cancelada por el usuario.");
+                return;
+            }
             if (contrasenaVerificacion.isBlank()) {
                 System.out.println("Ingresa una contraseña, el espacio no puede quedar vacio...");
             }
@@ -217,6 +232,11 @@ public class AdministracionUsuario {
         String usuario;
         do {
             usuario = Utilidades.leer.nextLine().trim();
+            
+            if (Utilidades.salir(usuario)){
+                System.out.println("Operación cancelada por el usuario.");
+                return null;
+            }
             if (usuario.isBlank()) {
                 System.out.println("Ingrese un usuario, el espacio"
                         + " no puede quedar vacio...");
@@ -226,6 +246,11 @@ public class AdministracionUsuario {
         String contrasena;
         do {
             contrasena = Utilidades.leer.nextLine().trim();
+            
+            if(Utilidades.salir(contrasena)){
+                System.out.println("Operación cancelada por el usuario.");
+                return null;
+            }
             if (contrasena.isBlank()) {
                 System.out.println("Ingresa una contraseña, el espacio"
                         + " no puede quedar vacio...");
@@ -290,6 +315,12 @@ public class AdministracionUsuario {
         System.out.print(String.format("Nombre de Usuario: %s, cambiar por: ",
                 editable.getUsername()));
         valor = Utilidades.leer.nextLine().trim();
+        
+        if (Utilidades.salir(valor)){
+            System.out.println("Operación cancelada por el usuario.");
+                return;
+        }
+        
         if (valor != null && !valor.isEmpty()) {
             editable.setUsername(valor);
         }
@@ -297,7 +328,13 @@ public class AdministracionUsuario {
         System.out.print(String.format("Contraseña: %s, cambiar por: ",
                 editable.getPassword()));
         valor = Utilidades.leer.nextLine().trim();
+        
+        if(Utilidades.salir(valor)){
+            System.out.println("Operación cancelada por el usuario.");
+            return;
+        }
         if (valor != null && !valor.isEmpty()) {
+            Utilidades.largoContrasena(valor);
             editable.setPassword(valor);
         }
 
@@ -403,6 +440,12 @@ public class AdministracionUsuario {
         String id;
         System.out.println("Ingresa el ID del usuario a consultar: ");
         id = Utilidades.leer.nextLine();
+        
+        if(Utilidades.salir(id)){
+            System.out.println("Operación cancelada por el usuario.");
+            return;
+        }
+        
         Usuario imprimible = usuarioDAO.buscarPorId(id);
 
         if (imprimible == null) {
@@ -438,6 +481,11 @@ public class AdministracionUsuario {
 
         System.out.println("Ingresa el nombre de usuario a consultar: ");
         usuario = Utilidades.leer.nextLine();
+        
+        if(Utilidades.salir(usuario)){
+            System.out.println("Operación cancelada por el usuario.");
+            return;
+        }
         Usuario imprimible = usuarioDAO.buscarPorUsuario(usuario);
 
         if (imprimible == null) {

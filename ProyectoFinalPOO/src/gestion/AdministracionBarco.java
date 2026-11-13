@@ -416,6 +416,12 @@ public class AdministracionBarco {
             if (!valor.isBlank() && !valor.isEmpty()) {
                 editable.setBandera(valor);
             }
+            
+            if(Utilidades.salir(valor)){
+                System.out.println("Operación cancelada por el usuario.");
+                return;
+            }
+            
             System.out.println(String.format("Nombre del barco:%s,"
                     + " Cambiar por: ", editable.getNombre()));
             valor = Utilidades.leer.nextLine();
@@ -423,6 +429,11 @@ public class AdministracionBarco {
                 editable.setNombre(valor);
             }
 
+            if(Utilidades.salir(valor)){
+                System.out.println("Operación cancelada por el usuario.");
+                return;
+            }
+            
             System.out.println(String.format("Peso del barco:%s, Cambiar por: ",
                     editable.getPeso()));
             valor1 = Utilidades.leerDouble(leer);
@@ -434,6 +445,11 @@ public class AdministracionBarco {
                     + "Cambiar por:", editable.getBotadura()));
             valor = Utilidades.leer.nextLine();
 
+            if(Utilidades.salir(valor)){
+                System.out.println("Operación cancelada por el usuario.");
+                return;
+            }
+            
             if (!valor.isBlank() && !valor.isEmpty()) {
                 boolean band;
                 Integer cont = 1;
@@ -551,6 +567,11 @@ public class AdministracionBarco {
             imprimible = null;
             System.out.println("Ingresa la matricula a buscar: ");
             matricula = Utilidades.leer.nextLine();
+            
+            if(Utilidades.salir(matricula)){
+                System.out.println("Operación cancelada por el usuario.");
+                return;
+            }
 
             for (Barco b : barcos) {
                 if (b.getMatricula().equalsIgnoreCase(matricula)) {
@@ -607,6 +628,12 @@ public class AdministracionBarco {
 
         System.out.println("Ingresa la matricula del barco de pesca: ");
         String matricula = Utilidades.leer.nextLine();
+        
+        if(Utilidades.salir(matricula)){
+                System.out.println("Operación cancelada por el usuario.");
+                return;
+            }
+        
         BarcoPesca bp;
         boolean estamatricula;
         do {
@@ -624,6 +651,12 @@ public class AdministracionBarco {
 
         System.out.println("Ingresa la clave de la zona de pesca: ");
         String clave = Utilidades.leer.nextLine();
+        
+        if(Utilidades.salir(clave)){
+                System.out.println("Operación cancelada por el usuario.");
+                return;
+        }
+        
         ZonaPesquera znPesca;
         boolean estaclave;
         do {

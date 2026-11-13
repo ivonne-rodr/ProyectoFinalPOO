@@ -83,6 +83,11 @@ public class BarcoPasajero extends Barco {
         System.out.println(String.format("Tipo de viaje: %s, Cambiar por: ",
                                         this.getTipoViaje()));
         valor1 = Utilidades.leer.nextLine();
+        
+        if(Utilidades.salir(valor1)){
+            System.out.println("Operación cancelada por el usuario.");
+            return;
+        }
         if(!valor1.isBlank() && !valor1.isEmpty()){
             this.setTipoViaje(valor1);
         }
@@ -96,7 +101,12 @@ public class BarcoPasajero extends Barco {
         System.out.println("Ingrese la cantidad de pisos: ");
         this.numeroPisos = Utilidades.leerInteger(leer);
         System.out.println("Ingresa el tipo de viaje: ");
-        this.tipoViaje = Utilidades.leer.nextLine();        
+        this.tipoViaje = Utilidades.leer.nextLine();
+        
+        if(Utilidades.salir(tipoViaje)){
+            System.out.println("Operación cancelada por el usuario.");
+            return;
+        }
     }
     
 }
