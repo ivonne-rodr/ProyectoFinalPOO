@@ -301,25 +301,27 @@ public class Utilidades {
 
     public static String largoContrasena(String contrasena){
         boolean bandera;
-        String contrasenaLongitud = null;
+        String contrasenaLongitud;
         
         do{
             bandera = false;
+            
             if (contrasena.length() != 8){
                 System.out.println("La contraseña debe de tener una longitud de"
-                                    + "8 caracteres.");
-                contrasenaLongitud = leer.nextLine();
+                                    + " 8 caracteres.");
+                contrasenaLongitud = leer.nextLine().trim();
                 
-                if(salir(contrasenaLongitud)){
+                if(salir(contrasena)){
                     System.out.println("Operación cancelada por el usuario.");
                     return null;
                 }
                 
+                contrasena = contrasenaLongitud;
                 bandera = true;
             }
         } while (bandera);
         
-        return contrasenaLongitud;
+        return contrasena;
     }
     
 }

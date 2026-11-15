@@ -147,6 +147,7 @@ public class AdministracionUsuario {
 
         System.out.println("Ingrese contraseña: ");
         String contrasena;
+        
         do {
             contrasena = Utilidades.leer.nextLine().trim();
             
@@ -160,8 +161,8 @@ public class AdministracionUsuario {
             
         } while (contrasena.isBlank());
         
-        Utilidades.largoContrasena(contrasena);
-
+        contrasena = Utilidades.largoContrasena(contrasena);
+        
         System.out.println("Verifique contraseña: ");
         String contrasenaVerificacion;
         do {
@@ -334,7 +335,7 @@ public class AdministracionUsuario {
             return;
         }
         if (valor != null && !valor.isEmpty()) {
-            Utilidades.largoContrasena(valor);
+            valor = Utilidades.largoContrasena(valor);
             editable.setPassword(valor);
         }
 
