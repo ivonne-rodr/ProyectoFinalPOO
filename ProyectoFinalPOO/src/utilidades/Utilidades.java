@@ -310,13 +310,13 @@ public class Utilidades {
                 System.out.println("La contraseña debe de tener una longitud de"
                                     + " 8 caracteres.");
                 contrasenaLongitud = leer.nextLine().trim();
+                contrasena = contrasenaLongitud;
                 
                 if(salir(contrasena)){
                     System.out.println("Operación cancelada por el usuario.");
                     return null;
                 }
                 
-                contrasena = contrasenaLongitud;
                 bandera = true;
             }
         } while (bandera);
