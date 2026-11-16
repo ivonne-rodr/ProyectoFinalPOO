@@ -244,13 +244,18 @@ public class AdministracionBarco {
             System.out.println("Ingresa el peso del barco: ");
             Double peso = Utilidades.leerDouble(leer);
 
-            if(Utilidades.salir(nombre)){
+            if(Utilidades.salirNumero(peso)){
                 System.out.println("Operación cancelada por el usuario.");
                 return;
             }
             
             System.out.println("Ingresa la botadura del barco: ");
             Date botadura = Utilidades.verificarConvertirFecha();
+            
+            if(botadura == null){
+                System.out.println("Operación cancelada por el usuario.");
+                    return;
+            }
             
             switch (opc) {
 
@@ -379,6 +384,10 @@ public class AdministracionBarco {
                 bandera = false;
                 System.out.println("Ingresa el indice del barco a editar: ");
                 id = Utilidades.validaicionIntTry(leer);
+                if( id == null){
+                    System.out.println("Operación cancelada por el usuario.");
+                    return;
+                }
                 id--;
                 if (id < 0 || id >= barcos.size()) {
                     System.out.println("Identificador no valido...");
@@ -437,6 +446,10 @@ public class AdministracionBarco {
             System.out.println(String.format("Peso del barco:%s, Cambiar por: ",
                     editable.getPeso()));
             valor1 = Utilidades.leerDouble(leer);
+            if(Utilidades.salirNumero(valor1)){
+                System.out.println("Operación cancelada por el usuario.");
+                return;
+            }
             if (valor1 >= 0) {
                 editable.setPeso(valor1);
             }
@@ -465,6 +478,13 @@ public class AdministracionBarco {
                         System.out.println("Ingresa una fecha valida "
                                             + "(MM/DD/AA): ");
                         valor = Utilidades.leer.nextLine();
+                        
+                        if(Utilidades.salir(valor)){
+                            System.out.println("Operación cancelada por el "
+                                                + "usuario.");
+                            return;
+                        }
+                        
                         band = true;
                     }
                     cont++;
@@ -519,6 +539,11 @@ public class AdministracionBarco {
                 System.out.println("Ingrese identificador del barco"
                                     + " a eliminar: ");
                 id = Utilidades.validaicionIntTry(leer);
+                
+                if(id == null){
+                    System.out.println("Operación cancelada por el usuario.");
+                    return;
+                }
                 id--;
 
                 if (id < 0 || id >= barcos.size()) {
@@ -621,10 +646,20 @@ public class AdministracionBarco {
         System.out.println("Ingresa la fecha y hora de entrada del barco a "
                             + "la zona de pesca: ");
         LocalDateTime fechaentrada = Utilidades.validarConvertirfechaHora();
+        
+        if (fechaentrada == null){
+            System.out.println("Operación cancelada por el usuario.");
+            return;
+        }
 
         System.out.println("Ingresa la fecha y hora de salida del barco "
                             + "de la zona de pesca: ");
         LocalDateTime fechasalida = Utilidades.validarConvertirfechaHora();
+        
+        if(fechasalida == null){
+            System.out.println("Operación cancelada por el usuario.");
+            return;
+        }
 
         System.out.println("Ingresa la matricula del barco de pesca: ");
         String matricula = Utilidades.leer.nextLine();
@@ -644,6 +679,11 @@ public class AdministracionBarco {
                 System.out.println("La matricula no se encuentra,"
                                     + " intente de nuevo:");
                 matricula = Utilidades.leer.nextLine();
+                
+                if(Utilidades.salir(matricula)){
+                    System.out.println("Operación cancelada por el usuario.");
+                    return;
+                }
                 estamatricula = false;
             }
 
@@ -668,6 +708,11 @@ public class AdministracionBarco {
                 System.out.println("La clave no se encuentra,"
                                     + " intente de nuevo:");
                 clave = Utilidades.leer.nextLine();
+                
+                if(Utilidades.salir(clave)){
+                    System.out.println("Operación cancelada por el usuario.");
+                    return;
+                }
                 estaclave = false;
             }
 

@@ -147,6 +147,10 @@ public class AdministracionTransaccion {
 
             System.out.println("Ingresa la fecha y la hora de la transaccion ");
             LocalDateTime fechaHr = Utilidades.validarConvertirfechaHora();
+            
+            if(fechaHr == null){
+                return;
+            }
 
             System.out.println("Ingresa el tipo de transaccion"
                                 + " que se realizó:");
@@ -159,10 +163,20 @@ public class AdministracionTransaccion {
 
             System.out.println("Ingresa la cantidad de elementos de carga: ");
             Float elemCarga = Utilidades.leerFloat(leer);
+            
+            if(Utilidades.salirNumero(elemCarga)){
+                System.out.println("Operación cancelada por el usuario.");
+                return;
+            }
 
             System.out.println("Ingrese la cantidad de elementos "
                                 + "de descarga: ");
             Float elemDescarga = Utilidades.leerFloat(leer);
+            
+            if(Utilidades.salirNumero(elemDescarga)){
+                System.out.println("Operación cancelada por el usuario.");
+                return;
+            }
 
             agregada = new Transaccion(fechaHr, tipoT, elemCarga, elemDescarga);
 
@@ -177,6 +191,11 @@ public class AdministracionTransaccion {
                 System.out.println("Ingresa el codigo del atraco:  ");
                 atraco = Utilidades.leerInteger(leer);
 
+                if(Utilidades.salirNumero(atraco)){
+                    System.out.println("Operación cancelada por el usuario.");
+                    return;
+                }
+                
                 if (atracos.buscarPorId(atraco) != null) {
                     agregada.setIdAtraco_FK(atraco);
                     break;
@@ -254,6 +273,11 @@ public class AdministracionTransaccion {
                 System.out.println("Ingresa el indice de la transaccion "
                                     + "a editar: ");
                 id = Utilidades.validaicionIntTry(leer);
+                
+                if (id == null){
+                    return;
+                }
+                
                 id--;
 
                 if (id < 0 || id >= transacciones.size()) {
@@ -277,6 +301,12 @@ public class AdministracionTransaccion {
             do {
                 bandera1 = false;
                 valor = Utilidades.leer.nextLine();
+                
+                if(Utilidades.salir(valor)){
+                    System.out.println("Operación cancelada por el usuario.");
+                    return;
+                }
+                
                 if (!valor.isBlank() && !valor.isEmpty()) {
                     try {
                         DateTimeFormatter formato = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
@@ -310,6 +340,12 @@ public class AdministracionTransaccion {
                                                 + " carga:%s, Cambiar por:",
                     editable.getCantidadElementosCarga()));
             valorfloat = Utilidades.leerFloat(leer);
+            
+            if (Utilidades.salirNumero(valorfloat)){
+                System.out.println("Operación cancelada por el usuario.");
+                return;
+            }
+            
             if (valorfloat >= 0) {
                 editable.setCantidadElementosCarga(valorfloat);
             }
@@ -318,6 +354,12 @@ public class AdministracionTransaccion {
                                             + " descarga:%s, Cambiar por: ",
                     editable.getCantidadElementosDescarga()));
             valorfloat = Utilidades.leerFloat(leer);
+            
+            if (Utilidades.salirNumero(valorfloat)){
+                System.out.println("Operación cancelada por el usuario.");
+                return;
+            }
+            
             if (valorfloat >= 0) {
                 editable.setCantidadElementosDescarga(valorfloat);
             }
@@ -333,6 +375,12 @@ public class AdministracionTransaccion {
                                             + " Cambiar por: ",
                     editable.getIdAtraco_FK()));
             valorint = Utilidades.leerInteger(leer);
+            
+            if(Utilidades.salirNumero(valorint)){
+                System.out.println("Operación cancelada por el usuario.");
+                return;
+            }
+            
             boolean bd;
             Integer cont = 1;
             if (valorint >= 0) {
@@ -346,6 +394,12 @@ public class AdministracionTransaccion {
                     } else {
                         System.out.println("Ese atraco no se encuentra...");
                         valorint = Utilidades.leerInteger(leer);
+                        
+                        if(valorint == null){
+                            System.out.println("Operación cancelada por el usuario.");
+                            return;
+                        }
+                        
                         bd = true;
                     }
                     cont++;
@@ -397,6 +451,11 @@ public class AdministracionTransaccion {
                 System.out.println("Ingresa el indice de la transaccion"
                                     + " a eliminar: ");
                 id = Utilidades.validaicionIntTry(leer);
+                
+                if(id == null){
+                    System.out.println("Operación cancelada por el usuario.");
+                    return;
+                }
                 id--;
 
                 if (id < 0 || id >= transacciones.size()) {

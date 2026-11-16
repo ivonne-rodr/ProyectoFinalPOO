@@ -199,6 +199,11 @@ public class AdministracionPuerto {
 
             System.out.println("Ingrese la cantidad de barcos del puerto: ");
             Integer cantidadbarcos = Utilidades.validaicionIntTry(leer);
+            
+            if( cantidadbarcos == null){
+                System.out.println("Operación cancelada por el usuario.");
+                return;
+            }
 
             System.out.println("Ingrese la ciudad del puerto: ");
             String ciudad;
@@ -294,6 +299,10 @@ public class AdministracionPuerto {
                 bandera = false;
                 System.out.println("Ingresa el indice del puerto a editar: ");
                 id = Utilidades.validaicionIntTry(leer);
+                if (Utilidades.salirNumero(id)){
+                    System.out.println("Operación cancelada por el usuario.");
+                    return;
+                }
                 id--;
 
                 if (id < 0 || id >= puertos.size()) {
@@ -350,6 +359,11 @@ public class AdministracionPuerto {
             System.out.print(String.format("Cantidad Barcos: %s, cambiar por: ",
                      editable.getCantidadBarcos()));
             valorInt = Utilidades.leerInteger(leer);
+            
+            if(Utilidades.salirNumero(valorInt)){
+                System.out.println("Operación cancelada por el usuario.");
+                return;
+            }
 
             if (valorInt >= 0) {
                 editable.setCantidadBarcos(valorInt);
@@ -390,6 +404,12 @@ public class AdministracionPuerto {
                 bandera = false;
                 System.out.println("Ingresa el indice del puerto a eliminar ");
                 id = Utilidades.validaicionIntTry(leer);
+                
+                if ( id == null){
+                    System.out.println("Operación cancelada por el usuario.");
+                    return;
+                }
+                
                 id--;
 
                 if (id < 0 || id >= puertos.size()) {
@@ -513,6 +533,12 @@ public class AdministracionPuerto {
 
             System.out.println("Ingresa la fecha del atraco: (MM/DD/AA) ");
             Date fecha = Utilidades.verificarConvertirFecha();
+            
+            if(fecha == null){
+                System.out.println("Operación cancelada por el usuario.");
+                return;
+            }
+            
             atracoregistrado.setFecha(fecha);
             exito = atraco.insertar(atracoregistrado);
 

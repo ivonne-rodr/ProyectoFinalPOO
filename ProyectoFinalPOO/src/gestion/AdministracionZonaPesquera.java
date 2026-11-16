@@ -132,6 +132,10 @@ public class AdministracionZonaPesquera {
                         + "utilice unicamente números: ");
 
                 latitud = Utilidades.validacionDoubleTry(leer);
+                
+                if (latitud == null){
+                    return;
+                }
 
                 if ((latitud > 90) || (latitud < -90)) {
                     System.out.println("Error. Valor invalido intente"
@@ -148,6 +152,10 @@ public class AdministracionZonaPesquera {
                 System.out.println("Ingrese longitud (180° - -180°) utilice "
                         + "unicamente números: ");
                 longitud = Utilidades.validacionDoubleTry(leer);
+                
+                if (longitud == null){
+                    return;
+                }
 
                 if ((longitud > 180) || (longitud < -180)) {
                     System.out.println("Error. Valor invalido intente de"
@@ -161,6 +169,10 @@ public class AdministracionZonaPesquera {
             //lectura del radio 
             System.out.println("Ingrese el radio de la zona en Kilometros: ");
             Double radioKm = Utilidades.validacionDoubleTry(leer);
+            
+            if( radioKm == null){
+                return;
+            }
 
             Integer contador = 1;
             System.out.println("Ingrese especies que habitan la zona pesquera "
@@ -245,6 +257,11 @@ public class AdministracionZonaPesquera {
                 System.out.println("Ingrese identificador de la zona a "
                                     + "modificar: ");
                 id = Utilidades.validaicionIntTry(leer);
+                
+                if (id == null){
+                    return;
+                }
+                    
                 id--;
 
                 if (id < 0 || id >= zonaPesqueraDAO.zonaPesquera().size()) {
@@ -273,6 +290,11 @@ public class AdministracionZonaPesquera {
                         + "(90 a -90): ",
                         editar.getLatitud()));
                 Double valor = Utilidades.leerDouble(leer);
+                
+                if(Utilidades.salirNumero(valor)){
+                    System.out.println("Operación cancelada por el usuario.");
+                    return;
+                }
 
                 if (valor != -1.0) {
 
@@ -294,6 +316,11 @@ public class AdministracionZonaPesquera {
                         + " (180 a -180): ",
                         editar.getLongitud()));
                 Double valor = Utilidades.leerDouble(leer);
+                
+                if(Utilidades.salirNumero(valor)){
+                    System.out.println("Operación cancelada por el usuario.");
+                    return;
+                }
 
                 if (valor != -1.0) {
 
@@ -461,6 +488,11 @@ public class AdministracionZonaPesquera {
                 System.out.println("Ingrese identificador de la zona a "
                                     + "eliminar: ");
                 id = Utilidades.validaicionIntTry(leer);
+                
+                if (id == null){
+                    return;
+                }
+                 
                 id--;
 
                 if (id < 0 || id >= zonasPesqueras.size()) {

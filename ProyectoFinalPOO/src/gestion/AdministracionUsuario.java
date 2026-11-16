@@ -189,6 +189,11 @@ public class AdministracionUsuario {
         do {
             menuTipo();
             opcionUsuario = Utilidades.validaicionIntTry(leer);
+            
+            if(opcionUsuario == null){
+                return;
+            }
+            
             switch (opcionUsuario) {
                 case 1 ->
                     tipoUsuario = "ADMINISTRATIVO";
@@ -300,6 +305,10 @@ public class AdministracionUsuario {
             bandera = false;
             System.out.println("Ingresa el indice del usuario a editar: ");
             id = Utilidades.validaicionIntTry(leer);
+            
+            if (id == null){
+                return;
+            }
             id--;
 
             if (id < 0 || id >= usuarios.size()) {
@@ -352,6 +361,10 @@ public class AdministracionUsuario {
                     editable.getTipoUsuario()));
             menuTipo();
             opc = Utilidades.validaicionIntTry(leer);
+            
+            if(opc == null){
+                return;
+            }
 
             switch (opc) {
                 case 1 ->
@@ -392,6 +405,10 @@ public class AdministracionUsuario {
             bandera = false;
             System.out.println("Ingresa el indice del usuario a eliminar ");
             id = Utilidades.validaicionIntTry(leer);
+            if (id == null){
+                return;
+            }
+            
             id--;
 
             if (id < 0 || id >= usuarios.size()) {
@@ -427,6 +444,10 @@ public class AdministracionUsuario {
         do {
             menuConsulta();
             opcion = Utilidades.validaicionIntTry(leer);
+            
+            if(opcion == null){
+                return;
+            }
 
             switch (opcion) {
                 case 1 ->

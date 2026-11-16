@@ -49,6 +49,11 @@ public class Utilidades {
                 leer.nextLine();
             }
 
+            if(Utilidades.salirNumero(numIngresado)){
+                System.out.println("Operación cancelada por el usuario.");
+                return null;
+            }
+            
             if (numIngresado < 0) {
                 bandera = true;
                 System.out.println("Ingresa solamente numeros [positivos]...");
@@ -76,6 +81,11 @@ public class Utilidades {
                 leer.nextLine();
             }
 
+            if(Utilidades.salirNumero(numIngresado)){
+                System.out.println("Operación cancelada por el usuario.");
+                return null;
+            }
+            
             if (numIngresado < 0) {
                 bandera = true;
                 System.out.println("Ingresa solamente numeros [positivos]...");
@@ -99,7 +109,7 @@ public class Utilidades {
                 
                 if(salir(dato)){
                     System.out.println("Operación cancelada por el usuario.");
-                    return -1;
+                    return null;
                 }
                 
                 if (dato == null || dato.isBlank()) {
@@ -128,7 +138,7 @@ public class Utilidades {
                 
                 if(salir(dato)){
                     System.out.println("Operación cancelada por el usuario.");
-                    return -1.0;
+                    return null;
                 }
                 if (dato == null || dato.isBlank()) {
                     return -1.0;
@@ -156,7 +166,7 @@ public class Utilidades {
                 
                 if(salir(dato)){
                     System.out.println("Operación cancelada por el usuario.");
-                    return -1.0f;
+                    return null;
                 }
                 
                 if (dato == null || dato.isBlank()) {
@@ -323,5 +333,12 @@ public class Utilidades {
         
         return contrasena;
     }
-    
+ 
+    public static boolean salirNumero(Number numero){
+        if(numero == null){
+            return false;
+        }
+        
+        return numero.doubleValue() < 0;
+    }
 }
