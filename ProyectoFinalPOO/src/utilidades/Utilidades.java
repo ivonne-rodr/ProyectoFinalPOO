@@ -339,6 +339,29 @@ public class Utilidades {
             return false;
         }
         
-        return numero.doubleValue() < 0;
+        return numero.doubleValue() == -1.0;
     }
+
+    public static Double validacionDoubleLatitudLongitud(Scanner leer) {
+
+        boolean bandera;
+        Double numIngresado = 0.0;
+
+        do {
+            bandera = false;
+            try {
+                numIngresado = leer.nextDouble();
+            } catch (InputMismatchException ex) {
+
+                System.out.println("Ingresa solamente números...");
+                bandera = true;
+                leer.nextLine();
+            }
+
+        } while (bandera);
+
+        leer.nextLine();
+        return numIngresado;
+    }
+
 }

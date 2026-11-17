@@ -131,9 +131,10 @@ public class AdministracionZonaPesquera {
                 System.out.println("Ingrese latitud (90° - -90°) "
                         + "utilice unicamente números: ");
 
-                latitud = Utilidades.validacionDoubleTry(leer);
+                latitud = Utilidades.validacionDoubleLatitudLongitud(leer);
                 
-                if (latitud == null){
+                if (latitud == -91.0){
+                    System.out.println("Operación cancelada por el usuario.");
                     return;
                 }
 
@@ -151,9 +152,10 @@ public class AdministracionZonaPesquera {
             do {
                 System.out.println("Ingrese longitud (180° - -180°) utilice "
                         + "unicamente números: ");
-                longitud = Utilidades.validacionDoubleTry(leer);
+                longitud = Utilidades.validacionDoubleLatitudLongitud(leer);
                 
-                if (longitud == null){
+                if (longitud == -181.0){
+                    System.out.println("Operación cancelada por el usuario.");
                     return;
                 }
 
@@ -289,9 +291,9 @@ public class AdministracionZonaPesquera {
                 System.out.println(String.format("Latitud: %.2f, Cambiar por "
                         + "(90 a -90): ",
                         editar.getLatitud()));
-                Double valor = Utilidades.leerDouble(leer);
+                Double valor = Utilidades.validacionDoubleLatitudLongitud(leer);
                 
-                if(Utilidades.salirNumero(valor)){
+                if(valor == -91.0){
                     System.out.println("Operación cancelada por el usuario.");
                     return;
                 }
@@ -315,9 +317,9 @@ public class AdministracionZonaPesquera {
                 System.out.println(String.format("Longitud: %.2f, Cambiar por"
                         + " (180 a -180): ",
                         editar.getLongitud()));
-                Double valor = Utilidades.leerDouble(leer);
+                Double valor = Utilidades.validacionDoubleLatitudLongitud(leer);
                 
-                if(Utilidades.salirNumero(valor)){
+                if(valor == -181.0){ 
                     System.out.println("Operación cancelada por el usuario.");
                     return;
                 }
