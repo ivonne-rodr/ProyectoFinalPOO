@@ -58,18 +58,27 @@ public class BarcoZonaDAOTest {
     private void insertarPadresDePrueba(String matricula, String claveZona) {
         try (Connection con = ConexionBD.conectar()) {
             if (con != null) {
-                try (PreparedStatement ps1 = con.prepareStatement(
-                        "INSERT IGNORE INTO Barco (matricula, bandera, nombre, peso, botadura) VALUES (?, 'Mexicana', 'Barco Zona Test', 2000.00, '2022-01-01')")) {
+                String barcoPrueba = "IF NOT EXISTS (SELECT 1 FROM Barco WHERE matricula = 'TEST-PESCA-ZONA') "
+                                    + "INSERT INTO Barco (matricula, bandera, nombre, peso, botadura) "
+                                    + "VALUES (?, 'Mexicana', 'Barco Zona Test', 2000.00, '2022-01-01')";
+                try (PreparedStatement ps1 = con.prepareStatement(barcoPrueba)){
+                        //"INSERT IGNORE INTO Barco (matricula, bandera, nombre, peso, botadura) VALUES (?, 'Mexicana', 'Barco Zona Test', 2000.00, '2022-01-01')")) {
                     ps1.setString(1, matricula);
                     ps1.executeUpdate();
                 }
-                try (PreparedStatement ps2 = con.prepareStatement(
-                        "INSERT IGNORE INTO BarcoPesca (matricula, cantidadToneladas) VALUES (?, 10.0)")) {
+                String barcoPescaPrueba = "IF NOT EXISTS (SELECT 1 FROM BarcoPesca WHERE matricula = 'TEST-PESCA-ZONA') "
+                                        + "INSERT INTO BarcoPesca (matricula, cantidadToneladas) "
+                                        + "VALUES (?, 10.0)";
+                try (PreparedStatement ps2 = con.prepareStatement(barcoPescaPrueba)){
+                        //"INSERT IGNORE INTO BarcoPesca (matricula, cantidadToneladas) VALUES (?, 10.0)")) {
                     ps2.setString(1, matricula);
                     ps2.executeUpdate();
                 }
-                try (PreparedStatement ps3 = con.prepareStatement(
-                        "INSERT IGNORE INTO ZonaPesquera (claveGeolocalizacion, latitud, longitud, radioKm) VALUES (?, 19.5, -96.1, 5.0)")) {
+                String zonaPesqueraPrueba = "IF NOT EXISTS (SELECT 1 FROM ZonaPesquera WHERE claveGeolocalizacion = 'ZONA-GEO-01') "
+                                            + "INSERT INTO ZonaPesquera (claveGeolocalizacion, latitud, longitud, radioKm) "
+                                            + "VALUES (?, 19.5, -96.1, 5.0)";
+                try (PreparedStatement ps3 = con.prepareStatement(zonaPesqueraPrueba)){
+                        //"INSERT IGNORE INTO ZonaPesquera (claveGeolocalizacion, latitud, longitud, radioKm) VALUES (?, 19.5, -96.1, 5.0)")) {
                     ps3.setString(1, claveZona);
                     ps3.executeUpdate();
                 }

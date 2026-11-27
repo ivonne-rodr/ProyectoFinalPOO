@@ -55,14 +55,22 @@ public class TipoPescadoDAOTest {
     private void insertarPadreBarco(String matricula) {
         try (Connection con = ConexionBD.conectar()) {
             if (con != null) {
-                try (PreparedStatement ps1 = con.prepareStatement(
-                        "INSERT IGNORE INTO Barco (matricula, bandera, nombre, peso, botadura) VALUES (?, 'Mexicana', 'Barco Tipo Test', 1500.00, '2022-01-01')")) {
+                String barcoPrueba = "IF NOT EXISTS (SELECT 1 FROM Barco WHERE matricula = ?) "
+                                    + "INSERT INTO Barco (matricula, bandera, nombre, peso, botadura) "
+                                    + "VALUES (?, 'Mexicana', 'Barco Tipo Test', 1500.00, '2022-01-01')";
+                try (PreparedStatement ps1 = con.prepareStatement(barcoPrueba)){
+                        //"INSERT IGNORE INTO Barco (matricula, bandera, nombre, peso, botadura) VALUES (?, 'Mexicana', 'Barco Tipo Test', 1500.00, '2022-01-01')")) {
                     ps1.setString(1, matricula);
+                    ps1.setString(2, matricula);
                     ps1.executeUpdate();
                 }
-                try (PreparedStatement ps2 = con.prepareStatement(
-                        "INSERT IGNORE INTO BarcoPesca (matricula, cantidadToneladas) VALUES (?, 5.0)")) {
+                String barcoPescaPrueba = "IF NOT EXISTS (SELECT 1 FROM BarcoPesca WHERE matricula = ?)"
+                                        + "INSERT INTO BarcoPesca (matricula, cantidadToneladas)"
+                                        + "VALUES (?, 5.0)";
+                try (PreparedStatement ps2 = con.prepareStatement(barcoPescaPrueba)){
+                        //"INSERT IGNORE INTO BarcoPesca (matricula, cantidadToneladas) VALUES (?, 5.0)")) {
                     ps2.setString(1, matricula);
+                    ps2.setString(2, matricula);
                     ps2.executeUpdate();
                 }
             }

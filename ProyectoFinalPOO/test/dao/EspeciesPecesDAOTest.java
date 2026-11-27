@@ -56,8 +56,11 @@ public class EspeciesPecesDAOTest {
     private void insertarZonaPadre(String claveZona) {
         try (Connection con = ConexionBD.conectar()) {
             if (con != null) {
-                try (PreparedStatement ps = con.prepareStatement(
-                        "INSERT IGNORE INTO ZonaPesquera (claveGeolocalizacion, latitud, longitud, radioKm) VALUES (?, 18.2, -94.4, 10.0)")) {
+                String zonaPesqueraPrueba = "IF NOT EXISTS (SELECT 1 FROM ZonaPesquera WHERE claveGeolocalizacion = 'ZONA-ESP-01') "
+                                            + "INSERT INTO ZonaPesquera (claveGeolocalizacion, latitud, longitud, radioKm) "
+                                            + "VALUES (?, 18.2, -94.4, 10.0)";
+                try (PreparedStatement ps = con.prepareStatement(zonaPesqueraPrueba)){
+                        //"INSERT IGNORE INTO ZonaPesquera (claveGeolocalizacion, latitud, longitud, radioKm) VALUES (?, 18.2, -94.4, 10.0)")) {
                     ps.setString(1, claveZona);
                     ps.executeUpdate();
                 }

@@ -66,13 +66,23 @@ public class AtracoDAOTest {
         try (Connection con = ConexionBD.conectar()) {
             if (con != null) {
                 // Insertar Puerto de prueba
-                try (PreparedStatement psPuerto = con.prepareStatement(
-                        "INSERT IGNORE INTO Puerto (codigo, pais, cantidadBarcos, ciudad, nombre) VALUES ('PORT-TEST', 'Mexico', 1, 'Veracruz', 'Puerto Test')")) {
+                String puertoPrueba = "IF NOT EXISTS (SELECT 1 FROM Puerto WHERE codigo = 'PORT-TEST')"
+                                    + "BEGIN "
+                                    + "INSERT INTO Puerto (codigo, pais, cantidadBarcos, ciudad, nombre) "
+                                    + "VALUES ('PORT-TEST', 'Mexico', 1, 'Veracruz', 'Puerto Test') "
+                                    + "END";
+                try (PreparedStatement psPuerto = con.prepareStatement(puertoPrueba)){
+                        //"INSERT IGNORE INTO Puerto (codigo, pais, cantidadBarcos, ciudad, nombre) VALUES ('PORT-TEST', 'Mexico', 1, 'Veracruz', 'Puerto Test')")) {
                     psPuerto.executeUpdate();
                 }
                 // Insertar Barco de prueba
-                try (PreparedStatement psBarco = con.prepareStatement(
-                        "INSERT IGNORE INTO Barco (matricula, bandera, nombre, peso, botadura) VALUES ('TEST-BARCO', 'Mexicana', 'Barco Test', 1500.00, '2023-01-01')")) {
+                String barcoPrueba = "IF NOT EXISTS (SELECT 1 FROM Barco WHERE matricula = 'TEST-BARCO')"
+                                    + "BEGIN "
+                                    + "INSERT INTO Barco (matricula, bandera, nombre, peso, botadura) "
+                                    + "VALUES ('TEST-BARCO', 'Mexicana', 'Barco Test', 1500.00, '2023-01-01') "
+                                    + "END";
+                try (PreparedStatement psBarco = con.prepareStatement(barcoPrueba)){
+                        //"INSERT IGNORE INTO Barco (matricula, bandera, nombre, peso, botadura) VALUES ('TEST-BARCO', 'Mexicana', 'Barco Test', 1500.00, '2023-01-01')")) {
                     psBarco.executeUpdate();
                 }
             }

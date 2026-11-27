@@ -65,18 +65,28 @@ public class TransaccionDAOTest {
         int idAtraco = -1;
         try (Connection con = ConexionBD.conectar()) {
             if (con != null) {
-                try (PreparedStatement ps1 = con.prepareStatement(
-                        "INSERT IGNORE INTO Puerto (codigo, pais, cantidadBarcos, ciudad, nombre) VALUES (?, 'Mexico', 1, 'Veracruz', 'Puerto Test')")) {
+                String puertoPrueba = "IF NOT EXISTS (SELECT 1 FROM Puerto WHERE codigo = ?) "
+                                    + "INSERT INTO Puerto (codigo, pais, cantidadBarcos, ciudad, nombre) "
+                                    + "VALUES (?, 'Mexico', 1, 'Veracruz', 'Puerto Test')";
+                try (PreparedStatement ps1 = con.prepareStatement(puertoPrueba)){
+                        //"INSERT IGNORE INTO Puerto (codigo, pais, cantidadBarcos, ciudad, nombre) VALUES (?, 'Mexico', 1, 'Veracruz', 'Puerto Test')")) {
                     ps1.setString(1, codigoPuerto);
+                    ps1.setString(2, codigoPuerto);
                     ps1.executeUpdate();
                 }
-                try (PreparedStatement ps2 = con.prepareStatement(
-                        "INSERT IGNORE INTO Barco (matricula, bandera, nombre, peso, botadura) VALUES (?, 'Mexicana', 'Barco Test', 1500.00, '2023-01-01')")) {
+                String barcoPrueba = "IF NOT EXISTS (SELECT 1 FROM Barco WHERE matricula = ?) "
+                                    + "INSERT INTO Barco (matricula, bandera, nombre, peso, botadura) "
+                                    + "VALUES (?, 'Mexicana', 'Barco Test', 1500.00, '2023-01-01')";
+                try (PreparedStatement ps2 = con.prepareStatement(barcoPrueba)){
+                        //"INSERT IGNORE INTO Barco (matricula, bandera, nombre, peso, botadura) VALUES (?, 'Mexicana', 'Barco Test', 1500.00, '2023-01-01')")) {
                     ps2.setString(1, matricula);
+                    ps2.setString(2, matricula);
                     ps2.executeUpdate();
                 }
-                try (PreparedStatement ps3 = con.prepareStatement(
-                        "INSERT INTO Atraco (fecha, matricula_FK, codigo_FK) VALUES ('2023-01-01', ?, ?)", PreparedStatement.RETURN_GENERATED_KEYS)) {
+                String atracoPrueba ="INSERT INTO Atraco (fecha, matricula_FK, codigo_FK) "
+                                    + "VALUES ('2023-01-01', ?, ?)";
+                try (PreparedStatement ps3 = con.prepareStatement(atracoPrueba, PreparedStatement.RETURN_GENERATED_KEYS)){
+                        //"INSERT INTO Atraco (fecha, matricula_FK, codigo_FK) VALUES ('2023-01-01', ?, ?)", PreparedStatement.RETURN_GENERATED_KEYS)) {
                     ps3.setString(1, matricula);
                     ps3.setString(2, codigoPuerto);
                     ps3.executeUpdate();
